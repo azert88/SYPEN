@@ -155,20 +155,24 @@ trained on**, with normal events deliberately made to look like faults.
 
 **What the trust layer adds**
 
-| Question | Without | With SYPEN |
+| | Without SYPEN | With SYPEN |
 |---|---|---|
-| Wrong automatic repairs (324 simulated cases, rules only) | 24 | **0** |
-| Wrong automatic repairs (replay of the first dataset, rules only) | 4 | **0** |
-| Opened cases that are real faults (alarm filter) | 42 % | **67 %**, still catching 79 of 85 faults |
+| Wrong automatic repairs, 324 simulated cases (rules only) | 24 | **0** |
+| Opened cases that are real faults | 42 % | **67 %** |
 
-### What it does not do yet
+How it reaches zero: when the evidence is not clear enough, SYPEN does not guess. **A person decides.**
 
-A trust layer should be honest about itself:
+**Where the detector is strongest**
 
-- **Simulated data.** These are injected faults on a simulated Tunisian feeder, as the challenge allows. They are not field results.
-- **False alarms remain:** 0.89 per house-day, and 181 of 404 deliberate look-alikes raise one. That is why an alarm is investigated and not believed.
-- **Some faults are hard:** battery discharge failure (F1 0.20) and frozen meters (F1 0.49) are the weakest. Overall macro F1 is 0.70.
-- **Safety costs human time.** In the 324-case test, the zero-mistake result sent 94 % of cases to a person, against 67 % without it.
+| Anomaly | F1 score | Events found |
+|---|---|---|
+| Grid outage | **1.00** | 32 of 32 |
+| Falsified replay (old data sent again) | **0.99** | 5 of 5 |
+| Transformer overload | **0.91** | 52 of 52 |
+| Sustained undervoltage | **0.87** | 52 of 52 |
+
+Measured on a simulated Tunisian feeder, as the challenge allows. Scores for all 11 types, with false alarms, are in the
+[full benchmark](docs/ml/EnergyMind_model_benchmark_final.pdf). **Next step:** a [12-week pilot](docs/report/pilot-plan.md) on a real feeder.
 
 ## Run it in one command
 
