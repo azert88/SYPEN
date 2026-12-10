@@ -1,15 +1,179 @@
-# SYPEN (EnergyMind Tunisia): the trust layer (TSYP14 Phase 2)
+<div align="center">
 
-An AI that stands between a smart-metered low-voltage feeder and any automated action on it. **Our detector** flags a
-reading from the raw meter data; an **LLM agent** (Groq, `openai/gpt-oss-120b`) investigates it by choosing tools over
-the grid graph, the readings, the physical laws of the feeder and reviewed past cases; a **versioned policy**, never the
-model, decides what may run; an **operator** approves, rejects or questions the agent. Every step is in a hash-chained
-audit log.
+<img src="docs/images/hero.jpg" alt="SYPEN: the model proposes, the evidence confirms, people decide." width="100%">
 
-## Start it
+# SYPEN · EnergyMind Tunisia
 
-You need **Windows with [Python 3.14](https://www.python.org/downloads/), [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-(running) and git**, about 5 GB of disk, and a free Groq API key (https://console.groq.com/keys).
+### The trust layer between smart-meter data and automated action
+
+**The model proposes. The evidence confirms. People decide what matters.**
+
+![IEEE TSYP14](https://img.shields.io/badge/IEEE-TSYP14_Technical_Challenge-00629B)
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-platform-000000?logo=nextdotjs)
+![XGBoost](https://img.shields.io/badge/XGBoost-detector-EB5E28)
+![LangGraph](https://img.shields.io/badge/LangGraph-AI_agent-1C3C3C)
+![Docker](https://img.shields.io/badge/Docker-one_command-2496ED?logo=docker&logoColor=white)
+
+[**Watch the 3-minute demo**](docs/video/sypen-4-goals.mp4) ·
+[**Run it**](#run-it-in-one-command) ·
+[**The four goals**](#the-four-challenge-goals) ·
+[**Results**](#results-measured) ·
+[**Reports**](#reports)
+
+</div>
+
+---
+
+## The problem
+
+A smart meter suddenly reads zero. **Is the house without power, or is the meter lying?**
+
+- If it is a **real outage** and we ignore it, a family stays in the dark.
+- If it is a **broken sensor** and we believe it, a crew drives out for nothing.
+- If it is a **falsified reading** and we correct it automatically, the fraud disappears.
+
+The same number calls for three opposite responses. As Tunisia's grid adds solar roofs, smart meters and connected devices,
+the question is no longer only *"does the AI predict well?"* but **"can it be trusted, and who decides when it is wrong?"**
+
+## Our answer
+
+**SYPEN never acts on an alarm it has not checked.** It watches a smart-metered neighbourhood, and treats every alarm the
+way a good engineer would: suspect it, test it against the physics of the grid, explain it, and ask a person when it matters.
+
+```mermaid
+flowchart LR
+    A["<b>Meters</b><br/>13 houses,<br/>every 15 min"] --> B["<b>1 · Detect</b><br/>XGBoost flags<br/>and says why"]
+    B --> C["<b>2 · Investigate</b><br/>AI agent tests it with<br/>physics, neighbours,<br/>second meter"]
+    C --> D{"<b>3 · Policy</b><br/>who may<br/>decide?"}
+    D -- "safe, reversible<br/>or a check" --> E["AI acts alone"]
+    D -- "repairs, customers,<br/>equipment" --> F["A person decides"]
+    E --> G["<b>4 · Noosphere</b><br/>the approved lesson is shared,<br/>never the readings"]
+    F --> G
+    G -. "a hint for the<br/>next case" .-> C
+```
+
+<p align="center"><img src="docs/images/live.jpg" alt="The operator's live view of the neighbourhood" width="90%"><br>
+<em>The operator's live view: one transformer, 13 houses, and what the AI is checking right now.</em></p>
+
+## Why it is different
+
+| Usual anomaly detection | SYPEN |
+|---|---|
+| Raises an alarm and stops there | **Investigates each case**, using up to 11 checks and 17 physical laws of the grid |
+| Gives a score | **Gives a reason** in plain words, plus the SHAP values behind the alarm |
+| Lets the AI's text be believed | **Checks the AI's explanation**: a number or claim with no evidence behind it is rejected |
+| Always answers | **Says "I don't know"**: when the evidence cannot decide, it does not guess |
+| Trusts the model, or ignores it | **Guards against both**: over-trust and under-trust each have a rule |
+| Keeps its knowledge, or centralises your data | **Shares the lesson, sealed and anonymous**. Readings never leave the site |
+
+## The four challenge goals
+
+### Goal 1 · Anomaly and bias detection
+
+An **XGBoost** model reads voltage, current and power from every meter through 148 features that use only the past, and
+reports **11 anomaly types**:
+
+| Family | What it finds | The right response |
+|---|---|---|
+| **Real grid event** | Outage, sustained undervoltage, transformer overload | Act on the grid |
+| **Equipment failure** | Battery charge or discharge failure, shaded solar panels | Tell the customer |
+| **Data problem** | Frozen meter, missing data, biased, drifting or noisy sensor | Protect the data |
+| **Falsified reading** | Under-reported consumption, replayed old data | A person checks, without accusing |
+
+Telling a *real event* from a *data problem* is where the agent comes in. One simple idea does a lot of work: each house has
+a **second meter**. A real event moves both; a faulty meter moves alone.
+
+### Goal 2 · Confidence and explainability
+
+<p align="center"><img src="docs/images/case.jpg" alt="A case explained in plain words" width="90%"><br>
+<em>The detector was 99.7 % sure. The checks could not confirm it, so the agent said so, and a person decided.</em></p>
+
+Every case states **what raised the alarm, what is not normal, what was checked, what it could be, and what happens now**.
+
+<p align="center"><img src="docs/images/investigation.jpg" alt="The AI agent investigating a house step by step" width="90%"><br>
+<em>Nothing is hidden: follow the agent's reasoning, live, as causes are supported or ruled out.</em></p>
+
+Every step goes into a **hash-chained audit log**: what was detected, concluded and done, and why. Any change to it shows.
+
+### Goal 3 · Human-AI escalation and governance
+
+A versioned policy decides, **never the AI model**. It is deny-by-default: what is not allowed is refused.
+
+| The AI may do alone | A person must approve |
+|---|---|
+| Flag a suspicious reading (the original is always kept) | Send a repair crew |
+| Set aside a bad channel, if confidence is high enough | Notify customers |
+| Send a technician to look (can be cancelled) | Restart or recalibrate a meter |
+| Ask STEG to check seals or a bill (can be cancelled) | Disconnect a load, or relieve a transformer |
+
+- **Against over-trust:** if the model is over 90 % sure but has a single source of evidence, a person checks any data repair.
+- **Against under-trust:** if the same house is flagged three times with low confidence, an inspection is added.
+
+The operator can **approve, reject, propose another cause, or ask the AI to explain itself**, from one panel.
+
+### Goal 4 · Shared learning across the Noosphere
+
+<p align="center"><img src="docs/images/noosphere.jpg" alt="The Noosphere: one site learns, every site knows" width="90%"><br>
+<em>One site learns. Every site knows. The readings it came from never leave home.</em></p>
+
+| What travels | What never leaves |
+|---|---|
+| The confirmed cause | Meter readings, which reveal when people are home |
+| The checks that proved it | House identities and addresses |
+| A rounded signature of the case | Operator decisions and the audit trail |
+
+Every lesson is **approved by a person**, **made anonymous** (at least 3 houses or sites must match), **signed** (Ed25519) and
+**encrypted** for the sites chosen (AES-256-GCM). A tampered lesson is blocked and raises a security alert. The design goes
+beyond the brief: the sharing is built and working, with the receiving sites simulated.
+
+## One platform, three spaces
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/tunisia.jpg" alt="Operator space"><br><b>STEG operator</b>: from the map of Tunisia down to one house. Cases, decisions, work orders.</td>
+<td width="50%"><img src="docs/images/customer.jpg" alt="Customer space"><br><b>Customer</b>: their own home only, alerts in plain words, and control over who sees their data.</td>
+</tr>
+<tr>
+<td><img src="docs/images/customer-arabic.jpg" alt="Customer space in Arabic"><br><b>In three languages</b>: the customer space speaks English, French and Arabic.</td>
+<td><img src="docs/images/security.jpg" alt="Technical manager space"><br><b>Technical manager</b>: shared-knowledge security, the ledger and measured results.</td>
+</tr>
+</table>
+
+## Results, measured
+
+Every figure comes from a script and is stored in [`results/`](results). The detector was tested on **728 house-days it never
+trained on**, with normal events deliberately made to look like faults.
+
+| | |
+|---|---|
+| **193 of 201** | anomaly events found (96 %) |
+| **136 of 136** | grid events found: outages, undervoltages and overloads |
+| **11 of 11** | falsified-reading events found |
+| **79 %** precision, **84 %** recall | of alarms, for every 15-minute step |
+| **0** | suspect features in the data-leakage audit |
+
+**What the trust layer adds**
+
+| Question | Without | With SYPEN |
+|---|---|---|
+| Wrong automatic repairs (324 simulated cases, rules only) | 24 | **0** |
+| Wrong automatic repairs (replay of the first dataset, rules only) | 4 | **0** |
+| Opened cases that are real faults (alarm filter) | 42 % | **67 %**, still catching 79 of 85 faults |
+
+### What it does not do yet
+
+A trust layer should be honest about itself:
+
+- **Simulated data.** These are injected faults on a simulated Tunisian feeder, as the challenge allows. They are not field results.
+- **False alarms remain:** 0.89 per house-day, and 181 of 404 deliberate look-alikes raise one. That is why an alarm is investigated and not believed.
+- **Some faults are hard:** battery discharge failure (F1 0.20) and frozen meters (F1 0.49) are the weakest. Overall macro F1 is 0.70.
+- **Safety costs human time.** In the 324-case test, the zero-mistake result sent 94 % of cases to a person, against 67 % without it.
+
+## Run it in one command
+
+**You need:** Windows, [Python 3.14](https://www.python.org/downloads/), [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+(running), git, about 5 GB of disk, and a free [Groq API key](https://console.groq.com/keys) for the AI agent.
 
 ```powershell
 git clone https://github.com/azert88/SYPEN.git
@@ -17,172 +181,100 @@ cd SYPEN
 powershell -ExecutionPolicy Bypass -File scripts\up.ps1
 ```
 
-(Linux / macOS: `scripts/up.sh`.) The first run installs the packages, unpacks the dataset that ships with the repository
-(`services/data-v4.tar.xz`, with the calibration learned on it), asks once for your Groq key (stored in `.env`, never
-printed; press Enter to run without the model), starts the databases and every service, and opens
-**http://127.0.0.1:8000/platform**. Later runs start in about a minute; Ctrl+C stops it. `scripts\demo.ps1` is the same
-platform with a faster clock, for a demo.
+The script installs everything, unpacks the dataset, asks once for your Groq key, and opens
+**http://127.0.0.1:8000/platform**. Use `scripts\demo.ps1` for a faster clock during a demo, or `scripts/up.sh` on Linux and macOS.
 
-**Sign in** with a key from `agent/.stack.env` (generated on your machine the first time): `OPERATOR_KEY` (STEG operator),
-`CUSTOMER_KEY_1` to `_3` (clients: House 01, House 02 with solar and battery, House 03), `TECH_MANAGER_KEY` (technical manager).
+**Sign in** with a key generated on your machine, in `agent/.stack.env`:
 
-More model capacity: list several Groq keys in `.env` as `GROQ_API_KEYS=key1,key2,...` (one per account you are
-allowed to pool). The agent gives each call to a key with budget left; a key Groq reports as spent rests until its
-retry-after while the call moves on. The budget bar shows the pooled budget; its tooltip lists each key by its last
-four characters.
-
-A fresh clone is never empty: finished investigations recorded on this platform (`demo/store`, 26 November 2026) are
-copied in the first time, and the footer says so. The live stream then starts on a test block of the dataset (data the
-detector never trained on), and **Try it** lets you break a meter yourself and watch the detector and the agent handle it.
-
-## The four challenge goals, and where the platform answers them
-
-| Goal | What we built | Where to see it |
-|---|---|---|
-| 1. Anomaly and bias detection | XGBoost on 148 leakage-audited causal features from raw meter, transformer and reference readings (a second meter, a roof sensor), 14 anomaly types reported as 11 ([why XGBoost](docs/report/why-xgboost.md)), scored live every 15 minutes; the agent tells a real grid event from a measurement problem with the feeder's physics (18 laws, 10 checks, one of them the house's second meter) | Live: the feeder and the detected queue; Results: the detector on held-out blocks |
-| 2. Confidence and explainability | The model's probability and SHAP reasons on every verdict; the agent's explanation checked claim by claim against the evidence; a hash-chained audit trail | Live: the verdict, the agent's turns, the audit trail |
-| 3. Human-AI escalation | The model proposes, the evidence confirms, people decide what matters: a meter fault confirmed by a check closes alone with a reversible flag; a physical cause, a disagreement between the model and the evidence, or causes still open go to a person, whose approved inspection comes back (simulated) and closes the case. A deny-by-default policy decides every action | Live: the scoreline, "How it was settled", "You decide"; Results: the live scorecard |
-| 4. Shared learning | Reviewed cases become cards other sites retrieve as hints, never proof; raw readings never leave the house | Noosphere page |
-
-Numbered markers on the platform open each goal's card; **Guide** walks through the page in five steps.
-
-## The three spaces
-
-- **STEG operator**: the live neighbourhood (Tunis, feeder FDR-1; other regions are drawn but carry no live data),
-  cases with one *Your decision* panel (approve, reject, propose another cause, ask the agent), work orders (visits
-  waiting for approval are approved there in one click), Noosphere (approve decided anomalies, then publish), client
-  requests, history, test lab.
-- **Technical manager**: the security and pipeline view.
-- **Client** (a key bound to one house): alerts on their home with the agent's diagnosis, requests to STEG, declared
-  equipment, a weekly report, and the authorisation that lets STEG view their consumption (a refusal is enforced on the
-  server). See [the client space](docs/report/client-space.md).
-
-**Which alarms open a case.** A house's alarm opens a case only once it is flagged for 2 steps (30 min) and its shown
-confidence reaches 15 %; the case opens on its most confident step. Chosen on the validation blocks, checked once on the
-test blocks: cases that are real 42 % -> 67 %, faults caught 82 -> 79 of 85 (`services/configs/detector_runtime.yaml`,
-`stream:`). The model is untouched and still receives the 28 days before each step.
-
-## Measured
-
-- **Detector (v4)**, on the dataset's four test blocks (13 houses, 69,888 steps, labels opened after scoring, by our
-  own streaming runtime): macro F1 0.67 over the 14 types (0.66 measured on validation while it was tuned), alarm
-  precision 0.79, step recall 0.85, 87 % of events found, 0.89 false alarms per house-day. It raised an alarm on 181
-  of the 404 hard-negative windows (normal events made to look like faults): the reason the trust layer exists.
-  Leakage audit: 0 suspect features (the duration features and, for battery charge failures, the PV-against-roof-
-  sensor ratio are expected by definition; the latter is a dataset assumption: v4 injects a charge failure as PV the
-  inverter no longer harvests). `results/detector/v4_test.json`
-- **The second meter** (`check_meter_agreement`, v4 study on labelled events): it disagreed with the main meter on 14 of
-  18 definite tampering windows and 23 of 25 frozen or dropped-out ones, never under 48 outages; it also disagreed on
-  33 of 339 definite no-fault windows, so it weighs the evidence and rules out only an outage.
-  `results/services/check_power_v4.json`
-- **Agent with policy vs the Phase 1 rule** (v3, 26 November), same verdicts (5 events, free model tier): wrong automatic repairs 0 vs 1,
-  true cause never ruled out, kept open in every event, backed by evidence in 67 %. `results/agent/ml_impact_agent.json`
-- **Cost**: about 33k model tokens and 8 calls per investigation; the free tier (200k tokens a day) allows about
-  5 investigations a day. `results/agent/running_cost.json`
-
-## What is where
-
-| Folder | What it is |
+| Space | Key |
 |---|---|
-| `agent/` | The agent: `harness/` (Groq client and rate limiter, tools, case file, agent loop), `engine/` (one checkpointed agent turn per step, policy, approvals, executor), `service/` (HTTP API and the platform), `configs/` (`agent.yaml`, `policy.yaml`, `reasoning.yaml`, the measured `law_power.yaml` / `check_power.yaml`) |
-| `physics/` | The physical-law engine (L1-L18) on any node context |
-| `knowledge/` | The Neo4j grid graph and the Qdrant case index (multilingual-e5) |
-| `services/` | Measurement store, checks, case library, approvals, the detector runtime (`raw_stream`), Try it (`replay/tryit.py`, `detector/injector.py`), benchmarks |
-| `contracts/` | The typed messages every part speaks |
-| `detector/bundle_v4/` | Our detector (v4, the platform's): model exported without pickle, feature code, SHAP/LIME, leakage audit |
-| `detector/bundle/` | The v3 detector, kept: `services/configs/dataset_v3.yaml` runs it |
-| `detector/training/` | How the detector was trained and how the anomalies were injected (`scripts/02_inject.py`, `inject_lib.py`) |
-| `docs/ml/` | Reports: injection method, injection validation, benchmark, explainability, leakage audit |
-| `demo/store/` | Finished investigations recorded on this platform, copied into an empty stack |
-| `results/` | Every measured number the platform shows |
-| `compose.yaml` | Neo4j, Qdrant, PostgreSQL |
+| STEG operator | `OPERATOR_KEY` |
+| Technical manager | `TECH_MANAGER_KEY` |
+| Customer | `CUSTOMER_KEY_1` (or `_2`, with solar and battery, or `_3`) |
 
-The dataset (v4: 13 houses of a SimBench rural feeder adapted to Tunisia, 2018 at 15 minutes, 544 injected faults and
-454 hard negatives, i.e. normal events made to look like faults, a second meter on every house and a roof sensor on
-the PV houses, train/validation/test by 14-day blocks) ships as `services/data-v4.tar.xz`; `scripts/up.ps1` unpacks it
-into `services/data/v4` (built by `energymind_services.data.v4_setup`). The clean view the calibration learns on takes the clean
-folder's 9 grid-only houses; its 4 PV houses come from another simulation (up to 14 kW of PV on a 5 kWp roof), so
-those houses and the transformer use v4's measured series and calibration never samples the spans their injected
-events touch. v3 stays loadable (`dataset_v3.yaml`, its own detector).
+**Try this first**
 
-## How the agent works
+1. Sign in as the **operator** and watch the neighbourhood live.
+2. Open **Test lab** and **break a meter yourself**. Watch the detector and the agent react.
+3. Open the case, read the explanation, and **take the decision**.
+4. Go to **Noosphere**, then approve and publish the lesson.
 
-Every house is scored by the detector at every step of the feeder clock; its verdict shows on the house, live.
-
-1. A verdict (or a broken physical law) opens an incident; the engine validates it and reads the node's context.
-   The detector's suspected fault (e.g. a frozen meter) is given to the agent as a **lead**, with the check that tests
-   it (`frozen_run`, `replay_match`, `noise_level`, `phase_balance`). A lead is never evidence: the label rules
-   nothing out. On v4 every house also has a second, independent meter: `check_meter_agreement` compares it with the
-   main meter (a real event moves both, a fault of the main meter moves it alone).
-2. **Investigate**: each step is one model turn. The model reads the case file (incident, causes with the evidence
-   applied so far, tool results, budget) and calls a tool: `get_node_context`, `explore_grid`, `get_measurements`,
-   `evaluate_laws`, `run_check`, `simulate_hypothesis`, `search_cases`, `get_explanation`, `note`, or
-   `submit_proposal`. Tool results move causes only through study-backed rules (each measured on the dataset's
-   labelled events); text never does.
-   If the agent submits while a check it has could still rule out an open cause, it is sent back once to run it.
-3. **Propose**: the explanation must pass the claim checker (every number and id from the evidence); one repair turn,
-   else the template. A recommended action is kept only if the evidence allows it, and may only be more cautious.
-4. **Policy** decides per action; **a person** decides the rest, or asks the agent a question. A meter fault the
-   lead's check **confirmed** closes with the reversible flag alone and becomes a candidate card; a check that
-   **contradicts** the model sends the case to a person.
-5. **Inspection (simulated)**: an approved inspection is answered after a short delay by the inspection service, which
-   plays the inspector: it finds what is really wrong with that house in that case's window (the visitor's injection
-   for Try it, else the dataset's fault label). The finding closes the case, says whether it confirms the agent, and
-   becomes a card marked "from a simulated inspection". **It can never reach the investigation**: the labels are read
-   only by that service, the agent never calls it, the agent's conclusion is in the audit before the ticket opens, and
-   a test (`agent/tests/test_truth_never_reaches_the_agent.py`) guards it. Because the live range replays the same two
-   weeks, a published simulated-inspection card comes from the dataset's answer key; cards are hints, never evidence.
-6. No model key, or the quota spent: the case ends "agent could not conclude", readings flagged and an inspection
-   requested, the reason shown.
-
-## Weighing the evidence, and where the idea comes from
-
-Every case carries a probability per cause (shown on the case page as estimates): it starts from the detector's own
-per-cause probabilities and is updated by every check and law answer with how often that answer was measured under
-each cause in our studies on the dataset's labelled events (`agent/configs/check_power.yaml`, `law_power.yaml`). The
-agent is told which check would tell it the most. A frozen or dropped-out meter, or replayed data, closes alone with
-the reversible flag when the weighed evidence reaches the measured threshold and the check/law answers raised it above
-the detector's own start; everything else goes to a person. The threshold is measured on events the detector never
-trained on (`results/agent/belief_calibration.json`). On v3 it was 0.99 (21 closures, none wrong). On v4 the replay
-includes the hard negatives, and at every threshold about 4 in 10 automatic closures would be wrong (14 at 0.99, 6
-wrong): planned comms maintenance reads as a dropped-out meter, a cloud passage as replayed data; even counting comms
-maintenance as a real dropout, 2 of 10 would be wrong. So on v4 nothing closes on the weighing
-alone (close_min 1.0): the estimate is shown and a person decides. A check that confirms the model's suspect still
-closes a meter fault with the reversible flag. Every rule that rules a cause out was re-audited on v4's labelled
-events: `not_frozen` no longer rules a frozen meter out (seen 21 times under one), and the second meter's disagreement
-now rules an outage out; `neighbours_moved` and `upstream_moved` no longer rule a frozen meter out.
-
-### Inspiration (for the pitch)
-
-- Sequential diagnosis by value of information: Kalagnanam and Henrion, *A Comparison of Decision Analysis and Expert
-  Rules for Sequential Diagnosis*, https://arxiv.org/pdf/1304.2362
-- Information-value fault diagnosis of a train door system, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7412218/
-- Multistage decision optimisation for aircraft preflight dispatch (test sequencing and stopping),
-  https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7209814
-- Dayanik, Goulding and Poor, *Bayesian sequential change diagnosis*, https://arxiv.org/pdf/0710.4847
-- Wahl and Sheppard, extracting decision trees from diagnostic Bayesian networks (stopping criteria),
-  https://www.cs.montana.edu/sheppard/pubs/phm-2010.pdf
-- Diagnosing root causes of anomalous AMI (smart-meter) information, routing by likelihood to automation or review,
-  https://patents.google.com/patent/US11067618
-- Analysis of smart meter data based on frequency content (confidence-gated human review),
-  https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10690512
-- Actionable alerting and diagnostics for water metering (human-in-the-loop learning),
-  https://patents.google.com/patent/US11803778
-- A review of smart meter data analytics, https://arxiv.org/pdf/1802.04117
-
-## Tests
+<details>
+<summary><b>Run the tests</b> (more than 1,600 test functions)</summary>
 
 ```powershell
 .venv\Scripts\python -m pytest services\tests physics\tests -q
-```
-
-```powershell
 cd agent; ..\.venv\Scripts\python -m pytest tests -q --ignore=tests/test_live_groq.py --ignore=tests/test_groq_live.py
 ```
 
-## Credits
+</details>
 
-The detector, its training and injection code, the reports in `docs/ml` and the datasets were built by our ML
-teammate (v4: the improved XGBoost `improve_xgb` and the `dtstfinal` dataset). The
-platform runs their feature code unchanged, exports their model's weights to xgboost's own format, and measures it with
-its own scripts (`services/tests/test_v4_bundle.py` pins that the exported model gives their probabilities).
+## Inside the project
+
+```mermaid
+flowchart TB
+    subgraph UI["Platform · Next.js"]
+        O["Operator"] ~~~ M["Technical manager"] ~~~ C["Customer"]
+    end
+    subgraph AG["Agent service · FastAPI + LangGraph"]
+        L["AI investigator<br/>(Groq, gpt-oss-120b)"] ~~~ P["Policy, approvals<br/>and audit"] ~~~ N["Noosphere vault"]
+    end
+    subgraph SV["Services"]
+        DET["Detector<br/>XGBoost"] ~~~ PH["Physics laws<br/>and checks"] ~~~ DATA["Meter stream"]
+    end
+    subgraph DB["Databases · Docker"]
+        NEO["Neo4j<br/>grid map"] ~~~ QD["Qdrant<br/>past cases"] ~~~ PG["PostgreSQL<br/>sealed lessons"]
+    end
+    UI --> AG --> SV --> DB
+    AG --> DB
+```
+
+| Folder | What is inside | Goal |
+|---|---|---|
+| [`detector/`](detector) | Trained models, training code, anomaly injection | 1 |
+| [`services/`](services) | Live meter stream, detector runtime, checks, approvals, dataset | 1, 2, 3 |
+| [`physics/`](physics) | The physical laws of the grid | 2 |
+| [`agent/`](agent) | The AI investigator, the policy, the API and the [web platform](agent/platform-web) | 2, 3 |
+| [`knowledge/`](knowledge) | Grid map, past cases and the Noosphere vault | 4 |
+| [`contracts/`](contracts) | The message formats all parts share | All |
+| [`results/`](results) | The measured numbers | All |
+| [`docs/`](docs), [`paper/`](paper) | Reports and research paper | All |
+
+## Reports
+
+| What the challenge asks for | Where it is |
+|---|---|
+| Complete workflow and escalation logic | [Workflow and escalation](docs/report/workflow-and-escalation.md) |
+| Collective-defense and privacy design | [Privacy and cryptography](docs/report/privacy-and-cryptography.md) |
+| How the anomalies were generated | [Injection method (PDF)](docs/ml/EnergyMind_anomaly_injection_method.pdf) · [code](detector/training/scripts/inject_lib.py) |
+| Trained models and comparison | [Benchmark (PDF)](docs/ml/EnergyMind_model_benchmark_final.pdf) · [Why XGBoost](docs/report/why-xgboost.md) · [All models (PDF)](docs/ml/EnergyMind_model_benchmark_all_models.pdf) |
+| Explainability (SHAP and LIME) | [Explainability study](docs/ml/explainability.md) |
+| Business scope: deployment and cost | [12-week pilot plan](docs/report/pilot-plan.md) · [Actions and their value](docs/report/actions-and-value.md) |
+| Demo video | [3-minute demo](docs/video/sypen-4-goals.mp4) |
+| Bonus research paper | [Paper (PDF)](paper/main.pdf) |
+
+For engineers: [technical notes](docs/report/technical-notes.md) · [all reports](docs/REPORTS.md)
+
+## From prototype to the grid
+
+The software is built from open-source parts and the whole stack runs on one laptop. The proposed path is a **12-week pilot on one STEG feeder**: first
+in shadow mode, where the AI only observes, then with its reversible actions switched on.
+
+| Cost driver | What we know |
+|---|---|
+| Hardware | One small server (about 4 vCPU, 16 GB, estimated); the prototype uses meter data only |
+| AI model | About 33,000 tokens per investigation (median of 4); a free key covers about 5 a day |
+| Integration | The platform already loads a utility's own meter files ([how](docs/report/bring-your-own-data.md)) |
+| Continuous training | Retrain on new data, then pass the leakage audit before release |
+
+**Sustainable Development Goals:** SDG 7 (reliable energy) · SDG 9 (trustworthy infrastructure) · SDG 11 (resilient cities) · SDG 13 (more renewables)
+
+---
+
+<div align="center">
+
+**EnergyMind Tunisia** · IEEE TSYP14 Technical Challenge
+
+*Architects of the Energy Noosphere: a human-AI collective intelligence network for energy resilience*
+
+</div>

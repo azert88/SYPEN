@@ -6,7 +6,7 @@ Everything below is in this repository. Open the file; PDFs are rebuilt from the
 
 | Report | File | Source |
 |---|---|---|
-| Architecture report (36 pages) | [EnergyMind_Architecture.pdf](architecture/EnergyMind_Architecture.pdf) | [EnergyMind_Architecture.html](architecture/EnergyMind_Architecture.html) |
+| Architecture report | [EnergyMind_Architecture.html](architecture/EnergyMind_Architecture.html) | [EnergyMind_Architecture.html](architecture/EnergyMind_Architecture.html) |
 | Model benchmark, 11 anomaly types | [EnergyMind_model_benchmark_final.pdf](ml/EnergyMind_model_benchmark_final.pdf) | `detector/training/scripts/15_final_benchmark.py`, `results/detector/` |
 | **All models in one file** (8 pages: six models, then the improved XGBoost the platform runs) | [EnergyMind_model_benchmark_all_models.pdf](ml/EnergyMind_model_benchmark_all_models.pdf) | the two reports below, joined |
 | Model comparison, six models, 11 anomaly types (6 pages) | [EnergyMind_model_benchmark.pdf](ml/EnergyMind_model_benchmark.pdf) | `ml-github-update/` (scripts 23, 24), `results_11_types.json` |
