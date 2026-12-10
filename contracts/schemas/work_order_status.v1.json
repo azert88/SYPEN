@@ -1,0 +1,33 @@
+{
+  "$defs": {
+    "WorkOrderStatus": {
+      "enum": [
+        "open",
+        "in_progress",
+        "done",
+        "cancelled"
+      ],
+      "title": "WorkOrderStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "$ref": "#/$defs/WorkOrderStatus"
+    },
+    "note": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "title": "WorkOrderStatusIn",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/work_order_status.json",
+  "x-contract-version": "2.7.0"
+}

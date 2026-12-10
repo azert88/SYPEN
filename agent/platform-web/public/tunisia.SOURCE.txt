@@ -1,0 +1,4 @@
+tunisia.geojson: the outline of Tunisia (mainland and islands) from Natural Earth, 1:50m "Admin 0 - Countries"
+(https://www.naturalearthdata.com/, file ne_50m_admin_0_countries.geojson from github.com/nvkelso/natural-earth-vector).
+Natural Earth is in the PUBLIC DOMAIN: no permission needed, no attribution required (given here out of courtesy).
+Simplified with Douglas-Peucker at 0.004 degrees and rounded to 3 decimals (about 2.7 KB).

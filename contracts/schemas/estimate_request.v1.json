@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "channel": {
+      "title": "Channel",
+      "type": "string"
+    },
+    "start": {
+      "format": "date-time",
+      "title": "Start",
+      "type": "string"
+    },
+    "end": {
+      "format": "date-time",
+      "title": "End",
+      "type": "string"
+    },
+    "scope_token": {
+      "title": "Scope Token",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "channel",
+    "start",
+    "end",
+    "scope_token",
+    "idempotency_key"
+  ],
+  "title": "EstimateRequest",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/estimate_request.json",
+  "x-contract-version": "2.7.0"
+}

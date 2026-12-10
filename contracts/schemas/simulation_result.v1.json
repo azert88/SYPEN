@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "HypothesisKind": {
+      "description": "Closed list of causes the investigation can reason about.",
+      "enum": [
+        "grid_voltage_event",
+        "outage",
+        "demand_change",
+        "service_connection_fault",
+        "phase_imbalance",
+        "sensor_bias",
+        "sensor_drift",
+        "sensor_scale",
+        "sensor_noise",
+        "frozen_or_dropout",
+        "delay_or_replay",
+        "falsified_reporting",
+        "benign_new_load",
+        "benign_pv_ramp",
+        "transformer_overload",
+        "pv_underperformance",
+        "battery_charge_failure",
+        "battery_discharge_failure",
+        "model_mismatch"
+      ],
+      "title": "HypothesisKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "hypothesis": {
+      "$ref": "#/$defs/HypothesisKind"
+    },
+    "fit_residual": {
+      "description": "lower = hypothesis explains held-out observations better",
+      "title": "Fit Residual",
+      "type": "number"
+    },
+    "explained_observations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Explained Observations",
+      "type": "array"
+    },
+    "unexplained_observations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unexplained Observations",
+      "type": "array"
+    },
+    "solver_status": {
+      "title": "Solver Status",
+      "type": "string"
+    },
+    "sandbox": {
+      "default": true,
+      "title": "Sandbox",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "hypothesis",
+    "fit_residual",
+    "solver_status"
+  ],
+  "title": "SimulationResult",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/simulation_result.json",
+  "x-contract-version": "2.7.0"
+}

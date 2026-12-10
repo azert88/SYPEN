@@ -1,0 +1,102 @@
+{
+  "incident_id": "I17",
+  "node_id": "H12",
+  "start": "2026-07-14T17:00:00Z",
+  "end": "2026-07-14T17:15:00Z",
+  "probs": [
+    0.1,
+    0.45,
+    0.45
+  ],
+  "label": "unresolved",
+  "confidence": 0.45,
+  "channels": [
+    "v"
+  ],
+  "top_features": [
+    {
+      "feature": "v_mean_dev_7d",
+      "contribution": 0.31
+    }
+  ],
+  "physics_checks": [
+    {
+      "check_id": "apparent_power",
+      "supported": true,
+      "passed": true,
+      "observed": null,
+      "expected_lo": null,
+      "expected_hi": null,
+      "normalized_residual": 0.02,
+      "unit": null,
+      "note": ""
+    },
+    {
+      "check_id": "energy_counter",
+      "supported": false,
+      "passed": null,
+      "observed": null,
+      "expected_lo": null,
+      "expected_hi": null,
+      "normalized_residual": null,
+      "unit": null,
+      "note": "derived channel"
+    }
+  ],
+  "explanation": "Tension basse, demande normale ; biais capteur et défaut de branchement possibles.",
+  "model_version": "detector-v1",
+  "policy_version": "policy-1.0",
+  "proposed_action": "",
+  "window": {},
+  "window_id": "W44",
+  "content_hash": "sha256:2361ecde57ebc43f5434de3083662868b2402e0fb97e4ca94226f18e34bb6c3a",
+  "model_run_id": "M3",
+  "topology_snapshot_id": "G44",
+  "evidence_ids": [
+    "E92"
+  ],
+  "contradiction_ids": [],
+  "missing": [
+    "neighbour_voltage",
+    "upstream_voltage"
+  ],
+  "hypotheses": [
+    "sensor_bias:v",
+    "service_connection_fault",
+    "grid_voltage_event"
+  ],
+  "confidence_components": null,
+  "novel_regime": null,
+  "attribution": {
+    "artifact_id": "X17",
+    "incident_id": "I17",
+    "node_id": "H12",
+    "model_run_id": "M3",
+    "method": "shap",
+    "method_version": "shap-0.46",
+    "target": "unresolved",
+    "attributions": [
+      {
+        "feature": "v_mean_dev_7d",
+        "contribution": 0.31
+      },
+      {
+        "feature": "v_neighbour_gap",
+        "contribution": 0.22
+      },
+      {
+        "feature": "p_mean_dev_7d",
+        "contribution": -0.04
+      }
+    ],
+    "background": "train_median",
+    "fidelity": 0.97,
+    "stability": 0.88,
+    "limits": [
+      "relative to the stated background",
+      "not proof of a physical cause"
+    ],
+    "input_hash": "sha256:f6a5e7fb4b1593661e628988ef227f2c517ba6f9f2b6285a5f1dbe516b56438a",
+    "created_at": "2026-07-14T17:15:30Z"
+  }
+}

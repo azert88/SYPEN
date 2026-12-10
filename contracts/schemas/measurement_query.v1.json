@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "meter_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Meter Ids",
+      "type": "array"
+    },
+    "channels": {
+      "description": "empty = every channel the meters declare",
+      "items": {
+        "type": "string"
+      },
+      "title": "Channels",
+      "type": "array"
+    },
+    "start": {
+      "format": "date-time",
+      "title": "Start",
+      "type": "string"
+    },
+    "end": {
+      "format": "date-time",
+      "title": "End",
+      "type": "string"
+    },
+    "scope_token": {
+      "title": "Scope Token",
+      "type": "string"
+    },
+    "max_points": {
+      "default": 20000,
+      "minimum": 1,
+      "title": "Max Points",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "meter_ids",
+    "start",
+    "end",
+    "scope_token"
+  ],
+  "title": "MeasurementQuery",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/measurement_query.json",
+  "x-contract-version": "2.7.0"
+}

@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "execution_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "action_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Action Hash",
+      "type": "string"
+    },
+    "state": {
+      "pattern": "^(succeeded|failed|unknown|rejected_stale|rejected_expired)$",
+      "title": "State",
+      "type": "string"
+    },
+    "detail": {
+      "default": "",
+      "title": "Detail",
+      "type": "string"
+    },
+    "finished_at": {
+      "format": "date-time",
+      "title": "Finished At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "execution_id",
+    "action_hash",
+    "state",
+    "finished_at"
+  ],
+  "title": "ExecutionState",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/execution_state.json",
+  "x-contract-version": "2.7.0"
+}

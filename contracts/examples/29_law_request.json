@@ -1,0 +1,184 @@
+{
+  "asset_id": "H12",
+  "window_id": "W44",
+  "start": "2026-07-14T17:00:00Z",
+  "end": "2026-07-14T17:15:00Z",
+  "context": {
+    "asset": {
+      "asset_id": "H12",
+      "asset_type": "house",
+      "bus_id": null,
+      "phase_connection": null,
+      "feeder_id": null,
+      "zone_id": null,
+      "equipment_class": "",
+      "contracted_kw": null,
+      "breaker_a": null,
+      "pv_kwp": null,
+      "inverter_kva": null,
+      "battery_kwh": null,
+      "load_model": null,
+      "latitude": null,
+      "longitude": null,
+      "provenance": {
+        "source": "inventory",
+        "inferred": false,
+        "uncertainty": null
+      }
+    },
+    "meters": [
+      {
+        "meter_id": "meter:H12",
+        "location": {
+          "asset_id": "H12",
+          "bus_id": null,
+          "branch_id": null
+        },
+        "role": "customer",
+        "direction": "import_positive",
+        "channels": [
+          {
+            "channel": "v",
+            "phase": "L1",
+            "unit": "V",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "v",
+            "phase": "L2",
+            "unit": "V",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "v",
+            "phase": "L3",
+            "unit": "V",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "i",
+            "phase": "L1",
+            "unit": "A",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "i",
+            "phase": "L2",
+            "unit": "A",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "i",
+            "phase": "L3",
+            "unit": "A",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "p",
+            "phase": "L1",
+            "unit": "W",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "p",
+            "phase": "L2",
+            "unit": "W",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "p",
+            "phase": "L3",
+            "unit": "W",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "q",
+            "phase": "L1",
+            "unit": "var",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "q",
+            "phase": "L2",
+            "unit": "var",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "q",
+            "phase": "L3",
+            "unit": "var",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "s",
+            "phase": "L1",
+            "unit": "VA",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "s",
+            "phase": "L2",
+            "unit": "VA",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          },
+          {
+            "channel": "s",
+            "phase": "L3",
+            "unit": "VA",
+            "kind": "mean",
+            "net_of_pv": false,
+            "derived_from": []
+          }
+        ],
+        "cadence_s": null,
+        "meter_class": null,
+        "gateway_id": null,
+        "clock_source": null,
+        "firmware": null,
+        "provenance": {
+          "source": "inventory",
+          "inferred": false,
+          "uncertainty": null
+        }
+      }
+    ],
+    "boundary": null,
+    "supply_path": [],
+    "neighbours": [],
+    "zone": null,
+    "topology_snapshot_id": null,
+    "snapshot_hash": null,
+    "valid_from": null
+  },
+  "laws": [],
+  "scope_token": "scope.H12.feeder-F1.demo",
+  "idempotency_key": "I17:v3:laws"
+}

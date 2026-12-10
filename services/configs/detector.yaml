@@ -1,0 +1,21 @@
+# Reference detector: a STAND-IN for the detection teammate (Goal 1). Its numbers are never reported as Goal 1 results;
+# its job is to give the agent real, imperfect verdicts instead of a simulated detector.
+name: reference-detector-1
+window_steps: 3                # 45 min, ending at the scored instant (past data only)
+baseline_steps: 8
+held_out_houses: [house_12, house_13]
+split: [0.6, 0.15, 0.25]       # report 6.2: train / calibration / test by time
+purge_steps: 4                 # 60 min purge at block edges
+train_rate_per_day: 3.0        # incidents per day in the training scenario set
+negatives_per_positive: 3
+lightgbm:
+  n_estimators: 300
+  learning_rate: 0.05
+  num_leaves: 31
+  min_child_samples: 40
+  class_weight: balanced
+  random_state: 7
+relation_margin: 2.0            # S = V·I tolerance = 2 × worst clean training residual (learned)
+novelty_quantile: 0.995        # feature distance beyond this quantile of training = novel regime
+policy_path: ../agent/configs/policy.yaml   # abstention thresholds come from the policy, not from here
+alert_merge_steps: 2           # neighbouring alerts closer than this form one event

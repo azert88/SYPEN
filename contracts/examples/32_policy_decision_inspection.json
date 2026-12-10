@@ -1,0 +1,9 @@
+{
+  "request_id": "PR-I17-3-2",
+  "action_hash": "sha256:4b7b66579791625bf55c06097aaaaafd00cd940e146e5fe205e547ce16b42c1a",
+  "outcome": "review",
+  "authority": "human",
+  "reason": "request_inspection: authority human",
+  "policy_version": "policy-1.0",
+  "expires_at": "2026-07-15T17:15:30Z"
+}

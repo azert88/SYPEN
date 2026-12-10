@@ -1,0 +1,159 @@
+{
+ "dataset": "dataset-v3",
+ "model": "EnergyMind single-house xgboost",
+ "blocks": [
+  3,
+  9,
+  16,
+  22
+ ],
+ "houses": 13,
+ "per_type": {
+  "localized_grid_outage": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "steps_labelled": 215,
+   "steps_flagged": 215,
+   "events": 26,
+   "events_found": 26,
+   "alarm_runs": 26,
+   "alarm_runs_on_an_event": 26
+  },
+  "sustained_undervoltage": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "steps_labelled": 715,
+   "steps_flagged": 715,
+   "events": 52,
+   "events_found": 52,
+   "alarm_runs": 52,
+   "alarm_runs_on_an_event": 52
+  },
+  "transformer_overload": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "steps_labelled": 338,
+   "steps_flagged": 338,
+   "events": 52,
+   "events_found": 52,
+   "alarm_runs": 52,
+   "alarm_runs_on_an_event": 52
+  },
+  "battery_charge_failure": {
+   "precision": 0.8819875776397516,
+   "recall": 0.922077922077922,
+   "f1": 0.9015873015873016,
+   "steps_labelled": 308,
+   "steps_flagged": 322,
+   "events": 5,
+   "events_found": 5,
+   "alarm_runs": 30,
+   "alarm_runs_on_an_event": 14
+  },
+  "battery_discharge_failure": {
+   "precision": 0.9206349206349206,
+   "recall": 0.7945205479452054,
+   "f1": 0.8529411764705882,
+   "steps_labelled": 146,
+   "steps_flagged": 126,
+   "events": 8,
+   "events_found": 7,
+   "alarm_runs": 15,
+   "alarm_runs_on_an_event": 10
+  },
+  "pv_partial_shading": "disabled by the model",
+  "meter_frozen": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "steps_labelled": 142,
+   "steps_flagged": 142,
+   "events": 7,
+   "events_found": 7,
+   "alarm_runs": 7,
+   "alarm_runs_on_an_event": 7
+  },
+  "meter_dropout": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "steps_labelled": 151,
+   "steps_flagged": 151,
+   "events": 7,
+   "events_found": 7,
+   "alarm_runs": 7,
+   "alarm_runs_on_an_event": 7
+  },
+  "meter_drift": "disabled by the model",
+  "meter_noise": {
+   "precision": 0.9237079573420837,
+   "recall": 0.7602970965563808,
+   "f1": 0.8340740740740742,
+   "steps_labelled": 1481,
+   "steps_flagged": 1219,
+   "events": 5,
+   "events_found": 5,
+   "alarm_runs": 271,
+   "alarm_runs_on_an_event": 186
+  },
+  "meter_bias_current": "disabled by the model",
+  "voltage_sensor_fault": {
+   "precision": 0.9980338183248132,
+   "recall": 1.0,
+   "f1": 0.9990159417437512,
+   "steps_labelled": 2538,
+   "steps_flagged": 2543,
+   "events": 6,
+   "events_found": 6,
+   "alarm_runs": 10,
+   "alarm_runs_on_an_event": 5
+  },
+  "falsified_under_report": {
+   "precision": 0.9605734767025089,
+   "recall": 0.4654798089448545,
+   "f1": 0.6270839426732963,
+   "steps_labelled": 2303,
+   "steps_flagged": 1116,
+   "events": 5,
+   "events_found": 4,
+   "alarm_runs": 84,
+   "alarm_runs_on_an_event": 65
+  },
+  "falsified_replay": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "steps_labelled": 1056,
+   "steps_flagged": 1056,
+   "events": 5,
+   "events_found": 5,
+   "alarm_runs": 5,
+   "alarm_runs_on_an_event": 5
+  }
+ },
+ "macro_f1": 0.9286093124135465,
+ "macro_f1_all_types": 0.7296216026106437,
+ "detect": {
+  "precision": 0.9799695740365112,
+  "recall": 0.5217332613390929,
+  "f1": 0.6809372797744891
+ },
+ "event_recall_macro": 0.9704545454545456,
+ "event_precision_macro": 0.8266808836919538,
+ "false_alarms_per_house_day": 0.1401098901098901,
+ "steps": 69888,
+ "house_days": 728,
+ "training_report": {
+  "macro_f1": 0.7296,
+  "detect_precision": 0.98,
+  "detect_recall": 0.5217,
+  "detect_f1": 0.6809,
+  "event_recall_macro": 0.6932,
+  "event_precision_macro": 0.8267,
+  "false_alarms_per_house_day": 0.158
+ },
+ "note": "computed by our scripts from the platform's own streaming runtime on v3's test blocks; labels opened only after every step was scored. Simulated feeder, injected anomalies: not field performance."
+}

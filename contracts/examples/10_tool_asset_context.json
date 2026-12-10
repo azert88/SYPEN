@@ -1,0 +1,30 @@
+{
+  "asset_id": "H12",
+  "asset_type": "house",
+  "feeder_id": "F1",
+  "phase": "L1",
+  "meter_class": "smart-1ph",
+  "upstream_meter_id": "TR1-M",
+  "neighbours": [
+    {
+      "asset_id": "H11",
+      "relation": "SAME_FEEDER",
+      "phase": "L1",
+      "has_independent_meter": true,
+      "inferred": false
+    },
+    {
+      "asset_id": "H13",
+      "relation": "SAME_FEEDER",
+      "phase": "L1",
+      "has_independent_meter": true,
+      "inferred": false
+    }
+  ],
+  "topology_snapshot_id": "G44",
+  "supported_checks": [
+    "neighbour_voltage_consistency",
+    "upstream_voltage_consistency",
+    "apparent_power"
+  ]
+}

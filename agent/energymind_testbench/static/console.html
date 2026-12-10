@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnergyMind Test Bench</title>
+<link rel="stylesheet" href="/console/console.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span> EnergyMind <b>agent test bench</b></div>
+  <div class="hdr-right">
+    <span id="llm" class="pill">LLM ?</span>
+    <input id="key" type="password" placeholder="test bench key" autocomplete="off">
+  </div>
+</header>
+
+<main>
+  <section class="col left">
+    <h2>1 · Input</h2>
+    <label>Example <select id="examples"></select></label>
+    <textarea id="spec" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="run" class="primary">Run</button>
+      <button id="schemas" class="ghost">Show input schemas</button>
+    </div>
+    <p class="hint">Describe a <b>situation</b> (house, time, fault, severity, topology, chaos). The system computes
+      everything else: physics, detector verdict, checks, LLM choices, policy, execution. <code>expect</code> is graded after the run.</p>
+    <h2>Runs</h2>
+    <ul id="runs" class="runs"></ul>
+    <h2>Integrity</h2>
+    <div class="row"><button id="tamper" class="ghost">Tamper test (on a copy)</button></div>
+    <pre id="tamperOut" class="mini"></pre>
+  </section>
+
+  <section class="col center">
+    <h2>2 · Workflow <span id="runId" class="muted"></span> <span id="status" class="pill"></span></h2>
+    <svg id="graph" viewBox="0 0 860 120" role="img" aria-label="investigation workflow"></svg>
+    <div id="metrics" class="metrics"></div>
+    <h2>Timeline</h2>
+    <ol id="timeline" class="timeline"></ol>
+  </section>
+
+  <section class="col right">
+    <h2>3 · Causes</h2>
+    <div id="board" class="board"></div>
+    <h2>4 · Proposal and decisions</h2>
+    <div id="proposal"></div>
+    <h2>5 · Without the agent</h2>
+    <div id="baseline" class="mini"></div>
+    <h2>6 · Truth</h2>
+    <div class="row"><button id="reveal" class="ghost">Reveal the injected truth</button></div>
+    <div id="truth" class="mini"></div>
+    <h2>7 · Time travel</h2>
+    <input id="travel" type="range" min="0" max="0" value="0" disabled>
+    <div id="travelOut" class="mini"></div>
+  </section>
+</main>
+<script src="/console/console.js"></script>
+</body>
+</html>

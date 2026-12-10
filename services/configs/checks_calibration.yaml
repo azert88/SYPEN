@@ -1,0 +1,34 @@
+# How the checks are calibrated. NO threshold is written here: every threshold is a quantile of the check's own
+# statistic on CLEAN windows of the training slice (report 6.2: first 60 % of the year). Only the target false-positive
+# rate, the power gate and the design sizes of the checks are chosen.
+name: checks-calibration-1
+target_fpr: 0.01             # a clean window gives a definite "abnormal" outcome about 1 time in 100
+gate_factor: 2.0             # "normal" only if the suspect moved at least 2x the threshold (minimum detectable effect)
+train_fraction: 0.6
+windows_per_house: 150
+window_steps: [3, 12]        # 45 min to 3 h
+seed: 2026
+missing_share: 0.5           # half the window missing on a register = dropout
+noise_mde_frac: 0.012        # design target: see a sensor noise of 1.2 % of the median (the 0.3-severity injector size)
+phase_mde: 0.5               # design target: see a change of 0.5 in the phase-current unbalance
+load_context_q: 0.10          # 'within the known pattern' = inside the house's 10-90 % band at that time of day
+                              # (measured: a 1 % band let real demand steps pass as known; doubt keeps the event open)
+# A learned threshold never goes below what the instrument can resolve: v4's check meter reads in 0.01 kWh steps
+# (40 W over 15 min); against the 200 W floor of the comparison that is 0.2, rounding up to half of it is 0.1. Measured
+# 2026-11-30: a PV house at zero net load 86 % of the time learned 0.0 and then disagreed on 17 % of clean windows.
+min_threshold:
+  check_meter_agreement: 0.1
+params:
+  baseline_steps: 8          # 2 h before the window
+  min_reporting_neighbours: 2
+  min_samples: 3
+  min_level_frac: 0.05       # below 5 % of the house's typical level, a replay match means nothing
+  noise_min_samples: 6
+  history_days: 28
+  min_history_samples: 40
+  replay_days: 7
+  delay_steps: 4
+  daylight_pv_w: 100
+  pv_typical_days: 7
+  min_current_a: 0.5
+  check_meter_floor_w: 200     # check_meter_agreement: a house at rest is compared on at least 200 W (v4)

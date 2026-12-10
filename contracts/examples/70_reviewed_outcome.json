@@ -1,0 +1,13 @@
+{
+  "outcome_id": "O17",
+  "incident_id": "I17",
+  "incident_version": 3,
+  "verified_cause": "sensor_bias",
+  "evidence_ids": [
+    "E92",
+    "E94"
+  ],
+  "reviewer_id": "op-01",
+  "source": "inspection",
+  "decided_at": "2026-07-15T17:15:30Z"
+}

@@ -1,0 +1,313 @@
+{
+ "dropped": [
+  "ref_meter_lr_1h",
+  "ref_meter_lr_24h",
+  "ref_meter_lr_7d",
+  "ref_meter_lr_abs_24h",
+  "ref_meter_lr_24h_vs_1d",
+  "ref_meter_lr_24h_vs_3d",
+  "ref_meter_lr_24h_vs_7d",
+  "inverter_status_code",
+  "transformer_loading_percent",
+  "battery_I_consistency"
+ ],
+ "full": {
+  "macro_f1": 0.6578559403549031,
+  "detect_precision": 0.686115064037406,
+  "detect_recall": 0.8459706730166687,
+  "detect_f1": 0.7577033170567435,
+  "macro_pr_auc": 0.6081107694766301,
+  "event_recall_macro": 0.8878401360544218,
+  "event_precision_detection": 0.3432203389830508,
+  "false_alarms_per_house_day": 0.929945054945055,
+  "median_delay_h": 0.0,
+  "hn_false_alarm_rate": 0.1322967117002294,
+  "ordinary_false_alarm_rate": 0.03791872445110334,
+  "hn_fa_per_kind": {
+   "hn_appliance_failure": 0.021853146853146852,
+   "hn_cloud_passage": 0.05025125628140704,
+   "hn_comms_maintenance": 0.4074074074074074,
+   "hn_heavy_load_day": 0.009523809523809525,
+   "hn_holiday_absence": 0.007376185458377239,
+   "hn_meter_exchange": 0.21195402298850574,
+   "hn_new_appliance": 0.0,
+   "hn_overload_transient": 0.6310679611650486,
+   "hn_voltage_dip_ok": 0.38773006134969323,
+   "hn_voltage_transient": 0.5108695652173914
+  },
+  "per_type_f1": {
+   "localized_grid_outage": 0.9815950920245399,
+   "sustained_undervoltage": 0.7586558044806517,
+   "transformer_overload": 0.9374478732276897,
+   "battery_charge_failure": 0.7509578544061303,
+   "battery_discharge_failure": 0.33497536945812806,
+   "pv_partial_shading": 0.4251497005988024,
+   "meter_frozen": 0.5234899328859061,
+   "meter_dropout": 0.6590909090909091,
+   "meter_drift": 0.37705918242830994,
+   "meter_noise": 0.7884476534296029,
+   "meter_bias_current": 0.28043724085940447,
+   "voltage_sensor_fault": 0.8626320845341018,
+   "falsified_under_report": 0.6180555555555556,
+   "falsified_replay": 0.911988911988912
+  },
+  "per_type_precision": {
+   "localized_grid_outage": 0.963855421686747,
+   "sustained_undervoltage": 0.6223893065998329,
+   "transformer_overload": 0.8963317384370016,
+   "battery_charge_failure": 0.7205882352941176,
+   "battery_discharge_failure": 0.3333333333333333,
+   "pv_partial_shading": 0.45806451612903226,
+   "meter_frozen": 0.582089552238806,
+   "meter_dropout": 0.5178571428571429,
+   "meter_drift": 0.48738170347003157,
+   "meter_noise": 0.896551724137931,
+   "meter_bias_current": 0.18397626112759644,
+   "voltage_sensor_fault": 0.9655913978494624,
+   "falsified_under_report": 0.48695286195286197,
+   "falsified_replay": 0.8534370946822308
+  },
+  "per_type_recall": {
+   "localized_grid_outage": 1.0,
+   "sustained_undervoltage": 0.9713168187744459,
+   "transformer_overload": 0.9825174825174825,
+   "battery_charge_failure": 0.784,
+   "battery_discharge_failure": 0.33663366336633666,
+   "pv_partial_shading": 0.39664804469273746,
+   "meter_frozen": 0.47560975609756095,
+   "meter_dropout": 0.90625,
+   "meter_drift": 0.3074626865671642,
+   "meter_noise": 0.7036082474226805,
+   "meter_bias_current": 0.589540412044374,
+   "voltage_sensor_fault": 0.7795138888888888,
+   "falsified_under_report": 0.8457602339181286,
+   "falsified_replay": 0.9791666666666666
+  },
+  "thresholds": [
+   0.02,
+   0.04,
+   0.25000000000000006,
+   0.6500000000000001,
+   0.04,
+   0.06,
+   0.1,
+   0.7500000000000002,
+   0.5500000000000002,
+   0.25000000000000006,
+   0.06,
+   0.20000000000000004,
+   0.08,
+   0.40000000000000013
+  ],
+  "disabled": []
+ },
+ "ablated": {
+  "macro_f1": 0.5856274308655286,
+  "detect_precision": 0.6811308349769888,
+  "detect_recall": 0.5193633287379371,
+  "detect_f1": 0.5893479342956695,
+  "macro_pr_auc": 0.5460559617102391,
+  "event_recall_macro": 0.774234693877551,
+  "event_precision_detection": 0.43387470997679817,
+  "false_alarms_per_house_day": 0.6881868131868132,
+  "median_delay_h": 0.0,
+  "hn_false_alarm_rate": 0.09941371399439204,
+  "ordinary_false_alarm_rate": 0.0214564489576975,
+  "hn_fa_per_kind": {
+   "hn_appliance_failure": 0.18706293706293706,
+   "hn_cloud_passage": 0.0,
+   "hn_comms_maintenance": 0.4444444444444444,
+   "hn_heavy_load_day": 0.006349206349206349,
+   "hn_holiday_absence": 0.0,
+   "hn_meter_exchange": 0.0073563218390804595,
+   "hn_new_appliance": 0.0052238805970149255,
+   "hn_overload_transient": 0.6796116504854369,
+   "hn_voltage_dip_ok": 0.39631901840490796,
+   "hn_voltage_transient": 0.532608695652174
+  },
+  "per_type_f1": {
+   "localized_grid_outage": 0.9815950920245399,
+   "sustained_undervoltage": 0.7677386421643696,
+   "transformer_overload": 0.93255620316403,
+   "battery_charge_failure": 0.888,
+   "battery_discharge_failure": 0.3675675675675676,
+   "pv_partial_shading": 0.5477707006369427,
+   "meter_frozen": 0.4533333333333333,
+   "meter_dropout": 0.6492537313432836,
+   "meter_drift": 0.0,
+   "meter_noise": 0.774617067833698,
+   "meter_bias_current": 0.0,
+   "voltage_sensor_fault": 0.7704347826086957,
+   "falsified_under_report": 0.19022630370613317,
+   "falsified_replay": 0.8756906077348067
+  },
+  "per_type_precision": {
+   "localized_grid_outage": 0.963855421686747,
+   "sustained_undervoltage": 0.6308724832214765,
+   "transformer_overload": 0.890302066772655,
+   "battery_charge_failure": 0.888,
+   "battery_discharge_failure": 0.40476190476190477,
+   "pv_partial_shading": 0.8669354838709677,
+   "meter_frozen": 0.5,
+   "meter_dropout": 0.5058139534883721,
+   "meter_drift": 0.0,
+   "meter_noise": 0.892436974789916,
+   "meter_bias_current": 0.0,
+   "voltage_sensor_fault": 0.7717770034843205,
+   "falsified_under_report": 0.17251635930993456,
+   "falsified_replay": 0.8170103092783505
+  },
+  "per_type_recall": {
+   "localized_grid_outage": 1.0,
+   "sustained_undervoltage": 0.9804432855280313,
+   "transformer_overload": 0.9790209790209791,
+   "battery_charge_failure": 0.888,
+   "battery_discharge_failure": 0.33663366336633666,
+   "pv_partial_shading": 0.40037243947858475,
+   "meter_frozen": 0.4146341463414634,
+   "meter_dropout": 0.90625,
+   "meter_drift": 0.0,
+   "meter_noise": 0.6842783505154639,
+   "meter_bias_current": 0.0,
+   "voltage_sensor_fault": 0.7690972222222222,
+   "falsified_under_report": 0.21198830409356725,
+   "falsified_replay": 0.9434523809523809
+  },
+  "thresholds": [
+   0.02,
+   0.04,
+   0.25000000000000006,
+   0.20000000000000004,
+   0.04,
+   0.45000000000000007,
+   0.08,
+   0.6000000000000002,
+   1.01,
+   0.30000000000000004,
+   1.01,
+   0.15000000000000002,
+   0.15000000000000002,
+   0.20000000000000004
+  ],
+  "disabled": [
+   "meter_drift",
+   "meter_bias_current"
+  ]
+ },
+ "per_type": [
+  {
+   "type": "localized_grid_outage",
+   "full": 0.9815950920245399,
+   "ablated": 0.9815950920245399,
+   "delta": 0.0,
+   "expected_dependent_on": "-",
+   "unexpected_drop": false
+  },
+  {
+   "type": "sustained_undervoltage",
+   "full": 0.7586558044806517,
+   "ablated": 0.7677386421643696,
+   "delta": 0.00908283768371787,
+   "expected_dependent_on": "-",
+   "unexpected_drop": false
+  },
+  {
+   "type": "transformer_overload",
+   "full": 0.9374478732276897,
+   "ablated": 0.93255620316403,
+   "delta": -0.004891670063659759,
+   "expected_dependent_on": "transformer_loading_percent",
+   "unexpected_drop": false
+  },
+  {
+   "type": "battery_charge_failure",
+   "full": 0.7509578544061303,
+   "ablated": 0.888,
+   "delta": 0.13704214559386974,
+   "expected_dependent_on": "inverter / battery channels",
+   "unexpected_drop": false
+  },
+  {
+   "type": "battery_discharge_failure",
+   "full": 0.33497536945812806,
+   "ablated": 0.3675675675675676,
+   "delta": 0.03259219810943953,
+   "expected_dependent_on": "inverter / battery channels",
+   "unexpected_drop": false
+  },
+  {
+   "type": "pv_partial_shading",
+   "full": 0.4251497005988024,
+   "ablated": 0.5477707006369427,
+   "delta": 0.12262100003814025,
+   "expected_dependent_on": "-",
+   "unexpected_drop": false
+  },
+  {
+   "type": "meter_frozen",
+   "full": 0.5234899328859061,
+   "ablated": 0.4533333333333333,
+   "delta": -0.07015659955257275,
+   "expected_dependent_on": "ref_meter_*",
+   "unexpected_drop": false
+  },
+  {
+   "type": "meter_dropout",
+   "full": 0.6590909090909091,
+   "ablated": 0.6492537313432836,
+   "delta": -0.009837177747625492,
+   "expected_dependent_on": "-",
+   "unexpected_drop": false
+  },
+  {
+   "type": "meter_drift",
+   "full": 0.37705918242830994,
+   "ablated": 0.0,
+   "delta": -0.37705918242830994,
+   "expected_dependent_on": "ref_meter_*",
+   "unexpected_drop": false
+  },
+  {
+   "type": "meter_noise",
+   "full": 0.7884476534296029,
+   "ablated": 0.774617067833698,
+   "delta": -0.013830585595904887,
+   "expected_dependent_on": "ref_meter_*",
+   "unexpected_drop": false
+  },
+  {
+   "type": "meter_bias_current",
+   "full": 0.28043724085940447,
+   "ablated": 0.0,
+   "delta": -0.28043724085940447,
+   "expected_dependent_on": "ref_meter_*",
+   "unexpected_drop": false
+  },
+  {
+   "type": "voltage_sensor_fault",
+   "full": 0.8626320845341018,
+   "ablated": 0.7704347826086957,
+   "delta": -0.0921973019254061,
+   "expected_dependent_on": "-",
+   "unexpected_drop": true
+  },
+  {
+   "type": "falsified_under_report",
+   "full": 0.6180555555555556,
+   "ablated": 0.19022630370613317,
+   "delta": -0.42782925184942244,
+   "expected_dependent_on": "ref_meter_*",
+   "unexpected_drop": false
+  },
+  {
+   "type": "falsified_replay",
+   "full": 0.911988911988912,
+   "ablated": 0.8756906077348067,
+   "delta": -0.036298304254105296,
+   "expected_dependent_on": "-",
+   "unexpected_drop": false
+  }
+ ],
+ "verdict": "possible shortcut: unexpected drop on ['voltage_sensor_fault']",
+ "noise_eps": 0.002922502230086499
+}

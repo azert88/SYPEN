@@ -1,0 +1,333 @@
+{
+  "$defs": {
+    "LawResult": {
+      "additionalProperties": false,
+      "properties": {
+        "law_id": {
+          "description": "e.g. L1_meter_consistency, L6_branch_kvl",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Law Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/LawStatus"
+        },
+        "check": {
+          "$ref": "#/$defs/PhysicsCheckV1",
+          "description": "observed vs expected interval, residual and unit"
+        },
+        "missing": {
+          "description": "what prevented the evaluation (not_applicable)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "meters": {
+          "description": "meters whose data were used",
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:\\-]+$",
+            "type": "string"
+          },
+          "title": "Meters",
+          "type": "array"
+        },
+        "fallback": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "a weaker source used for a requirement, e.g. 'neighbours:grid_context'",
+          "title": "Fallback"
+        }
+      },
+      "required": [
+        "law_id",
+        "status",
+        "check"
+      ],
+      "title": "LawResult",
+      "type": "object"
+    },
+    "LawStatus": {
+      "enum": [
+        "verified",
+        "violated",
+        "not_applicable"
+      ],
+      "title": "LawStatus",
+      "type": "string"
+    },
+    "Phase": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "total"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "PhysicsCheckV1": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Check Id",
+          "type": "string"
+        },
+        "supported": {
+          "description": "False = could not be evaluated, NEVER counted as passed",
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passed"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "expected_lo": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Lo"
+        },
+        "expected_hi": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Hi"
+        },
+        "normalized_residual": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Residual"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "unit of observed/expected, e.g. V, W, 1 (2.2.0)",
+          "title": "Unit"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "supported"
+      ],
+      "title": "PhysicsCheckV1",
+      "type": "object"
+    },
+    "SymptomFinding": {
+      "additionalProperties": false,
+      "description": "2.4.0: what the symptom screen saw on one channel of the node's meter, against the node's own baseline. Evidence\nfrom the suspect's own meter: it may support a cause, never rule one out.",
+      "properties": {
+        "channel": {
+          "title": "Channel",
+          "type": "string"
+        },
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        },
+        "finding": {
+          "enum": [
+            "level_shift",
+            "zero",
+            "missing",
+            "repeats",
+            "ramp"
+          ],
+          "title": "Finding",
+          "type": "string"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "how far beyond its bound, in units of the bound",
+          "title": "Score"
+        }
+      },
+      "required": [
+        "channel",
+        "phase",
+        "finding"
+      ],
+      "title": "SymptomFinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/LawResult"
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "source_lineage": {
+      "description": "every meter, window and snapshot the report rests on",
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "title": "Source Lineage",
+      "type": "array"
+    },
+    "measurement_gaps": {
+      "description": "series missing or of unusable quality",
+      "items": {
+        "type": "string"
+      },
+      "title": "Measurement Gaps",
+      "type": "array"
+    },
+    "topology_snapshot_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Topology Snapshot Id"
+    },
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "symptoms": {
+      "description": "2.4.0: the symptom screen of the window",
+      "items": {
+        "$ref": "#/$defs/SymptomFinding"
+      },
+      "title": "Symptoms",
+      "type": "array"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "asset_id",
+    "results",
+    "source_lineage",
+    "duration_ms"
+  ],
+  "title": "LawReport",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/law_report.json",
+  "x-contract-version": "2.7.0"
+}

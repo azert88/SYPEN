@@ -1,0 +1,47 @@
+# Parameters of the VALUE a proposed action is worth (coordination/value.py, docs/report/actions-and-value.md).
+# Every figure the agent shows as a value is computed from evidence it gathered in the case and from the numbers below.
+# The content hash of this file is pinned (with actions.yaml) in each investigation, like policy.yaml and agent.yaml.
+#
+# EVERY MONEY AND WEIGHT PARAMETER BELOW IS AN ASSUMPTION (assumption: true), a round placeholder chosen to be easy to
+# replace, NOT a STEG figure. They exist so that a value reads in dinars; they must be confirmed by STEG (tariff, crew and
+# truck costs) and by the operator (what a customer-minute of outage is worth) before any dinar figure is quoted as more
+# than an order of magnitude. A value that cites an assumption lists its key in `assumptions`, so the console can show it.
+version: value-1
+
+parameters:
+  tariff_tnd_per_kwh:
+    value: 0.30
+    unit: TND/kWh
+    assumption: true
+    source: "PLACEHOLDER, a round figure, not the official tariff. STEG's residential price per kWh depends on the
+      consumption tranche and changes by decree: STEG must confirm the figure before it is shown as more than an order
+      of magnitude."
+  truck_roll_cost_tnd:
+    value: 150.0
+    unit: TND per dispatch
+    assumption: true
+    source: "PLACEHOLDER: fuel, vehicle and call-out of one field dispatch (a round guess, to be confirmed by the STEG
+      distribution operator)."
+  crew_hour_cost_tnd:
+    value: 40.0
+    unit: TND per crew-hour
+    assumption: true
+    source: "PLACEHOLDER: loaded hourly cost of a two-person line crew (a round guess, to be confirmed by STEG)."
+  crew_hours_per_truck_roll:
+    value: 2.0
+    unit: crew-hours per dispatch
+    assumption: true
+    source: "PLACEHOLDER: crew time one dispatch to a house or a section takes, travel included (a guess)."
+  customer_minute_weight_tnd:
+    value: 0.05
+    unit: TND per customer-minute without supply
+    assumption: true
+    source: "PLACEHOLDER: what one customer-minute of interruption is worth when ranking actions against each other (a
+      reliability-index weight, not a tariff). Used to compare actions only; the figure itself stays in customer-minutes."
+
+# Definitions, not tunables: the unit conversions the formulas use.
+conversions:
+  minutes_per_hour: 60
+  w_per_kw: 1000
+  percent: 100
+  digits: 3                  # figures are rounded to this many decimals

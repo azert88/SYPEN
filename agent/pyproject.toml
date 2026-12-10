@@ -1,0 +1,32 @@
+[project]
+name = "energymind-agent"
+version = "1.0.0"
+description = "EnergyMind agentic layer: bounded, durable, evidence-first investigation between detector and policy"
+requires-python = ">=3.11"
+dependencies = ["energymind-contracts>=2.0.0", "pydantic>=2.7", "pydantic-settings>=2.4", "pyyaml>=6",
+                "langgraph>=1.2", "langgraph-checkpoint-sqlite>=3", "groq>=1.0", "httpx>=0.27",
+                "fastapi>=0.115", "uvicorn>=0.30", "prometheus-client>=0.20", "tzdata>=2024.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6"]
+postgres = ["langgraph-checkpoint-postgres", "psycopg[binary,pool]"]
+noosphere = ["energymind-knowledge", "cryptography>=42", "psycopg[binary]>=3.2"]   # secure cards (EM_NOOSPHERE_DSN)
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["energymind_agent*", "energymind_testbench*"]
+
+[tool.setuptools.package-data]
+energymind_agent = ["llm/prompts/*.md", "service/static/*", "service/static/platform-classic/*", "service/static/platform-classic/js/*",
+                    "service/static/platform-classic/fonts/*", "service/static/platform/**/*"]
+energymind_testbench = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: runs against the real Groq API (needs GROQ_API_KEY)",
+           "autonomy: runs with the shipped policy's auto_dispatch (the agent sends a technician alone)"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning:langsmith.*"]

@@ -1,0 +1,37 @@
+# The v3 detector runtime (kept: EMS_DETECTOR_RUNTIME=detector_runtime_v3.yaml with dataset_v3.yaml): the v3 folder run as a plugin over RAW readings
+# of the measurement source, and the stream to the agent. A new delivery of their folder is a change here, never in
+# code. The old LightGBM hand-over and its feature table: detector_runtime_lgbm.yaml (test fixture).
+name: detector-runtime-v3
+plugin:
+  kind: raw_stream
+  dir: ../detector/bundle                      # EMS_DETECTOR_DIR overrides
+  history_steps: 2688                          # the teammate's MIN_HISTORY_STEPS (28 days of 15-min steps)
+  unresolved_margin: 0.15                      # both families' probabilities within 15 % of each other -> unresolved
+  constant_model_run_id: run-1                 # minted per run by the stream (RunIdentity)
+  leakage_gate: refuse                         # refuse | warn (Task 5)
+features:
+  kind: raw_stream
+stream:
+  chunk: 1D                     # measured 2026-11-25: one day for 13 houses with 28 days of history = 21.5 s
+  max_gap_steps: 1              # a node's windows separated by at most this many normal steps are one episode
+  event_margin_minutes: 30      # episodes of different nodes this close in time form one event (one incident)
+  windows_posted_per_node: 1    # newest windows of each house per event
+  explain: {methods: [shap], attach: best_fidelity}      # SHAP rides on each alarm; LIME on demand
+  wait: {poll_s: 2, wait_s: 720,   # sypen: the LLM agent on the free Groq tier needs up to deadline_s (600 s)
+         settled: [awaiting_approval, closed, unresolved, superseded, rejected_input]}
+clock:                          # the live stream's feeder clock (stream.clock_mode)
+  quiet_step_s: 5               # one 15-min step every 5 s while no case is open or waiting
+  pace_floor_s: 120             # while a case runs: the median of the last pace_window investigation times,
+  pace_ceiling_s: 600           # never under the floor nor over the ceiling (one slow case cannot freeze the clock)
+  pace_default_s: 400           # before any investigation is measured
+  pace_window: 5
+  strip_steps: 24               # the platform's strip of recent steps
+  min_remaining_hours: 48       # a run starts at a random step of the live range, leaving at least this much of it
+  restart_at_end: true          # at the end of the range the stream starts again at a new random step (never ends)
+  restart_pause_s: 2            # the pause between two runs (a run that ends at once can never spin)
+try_it:                         # the platform's "Try it": a visitor's measurement fault on one house
+  window_hours: 6               # the fault lasts from the stream's position for this long (data time)
+  window_hours_by_fault:        # measured 2026-11-26 on v3 with the real model: tampering over 6 h was not flagged,
+    falsified_under_report: 24  # over 24 h it was (4 of 4); the dataset's own tampering events last days
+  cooldown_s: 120               # between two visitor injections
+  daily_cap: 20                 # keeps model quota for the live stream

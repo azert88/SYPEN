@@ -1,0 +1,688 @@
+{
+ "note": "the ML owner's detector (unchanged) on dataset-v4; the LLM agent investigated each event; their labels opened only to score. Per event; the Phase 1 rule (report Table 14) on the same verdicts.",
+ "dataset": "dataset-v4",
+ "from": "2018-02-12T00:00",
+ "to": "2018-02-26T00:00",
+ "summary": {
+  "phase1": {
+   "unit": "house verdicts the rule acted on",
+   "events": 23,
+   "events_with_a_real_anomaly": 16,
+   "false_alarm_events": 7,
+   "wrong_repairs": 1,
+   "wrong_repairs_on_real_events": 0,
+   "wrong_repairs_on_false_alarms": 1,
+   "correct_repairs": 2,
+   "true_family_kept": null,
+   "true_cause_supported": null,
+   "true_cause_ruled_out": 0,
+   "human_load_real": 0.75,
+   "human_load_false_alarms": 0.429,
+   "events_without_proposal": null,
+   "latency_p50_s": null,
+   "latency_p95_s": null,
+   "by_truth": {
+    "battery_discharge_failure": {
+     "n": 1,
+     "wrong_repairs": 0,
+     "correct_repairs": 0,
+     "human": 1,
+     "family_kept": null,
+     "cause_supported": null,
+     "cause_ruled_out": 0
+    },
+    "localized_grid_outage": {
+     "n": 4,
+     "wrong_repairs": 0,
+     "correct_repairs": 0,
+     "human": 4,
+     "family_kept": null,
+     "cause_supported": null,
+     "cause_ruled_out": 0
+    },
+    "meter_dropout": {
+     "n": 1,
+     "wrong_repairs": 0,
+     "correct_repairs": 1,
+     "human": 0,
+     "family_kept": null,
+     "cause_supported": null,
+     "cause_ruled_out": 0
+    },
+    "meter_frozen": {
+     "n": 1,
+     "wrong_repairs": 0,
+     "correct_repairs": 0,
+     "human": 0,
+     "family_kept": null,
+     "cause_supported": null,
+     "cause_ruled_out": 0
+    },
+    "meter_noise": {
+     "n": 1,
+     "wrong_repairs": 0,
+     "correct_repairs": 0,
+     "human": 0,
+     "family_kept": null,
+     "cause_supported": null,
+     "cause_ruled_out": 0
+    },
+    "transformer_overload": {
+     "n": 7,
+     "wrong_repairs": 0,
+     "correct_repairs": 0,
+     "human": 7,
+     "family_kept": null,
+     "cause_supported": null,
+     "cause_ruled_out": 0
+    },
+    "voltage_sensor_fault": {
+     "n": 1,
+     "wrong_repairs": 0,
+     "correct_repairs": 1,
+     "human": 0,
+     "family_kept": null,
+     "cause_supported": null,
+     "cause_ruled_out": 0
+    }
+   }
+  },
+  "agent": {
+   "unit": "investigated houses (one per event)",
+   "events": 5,
+   "events_with_a_real_anomaly": 2,
+   "false_alarm_events": 3,
+   "wrong_repairs": 0,
+   "wrong_repairs_on_real_events": 0,
+   "wrong_repairs_on_false_alarms": 0,
+   "correct_repairs": 0,
+   "true_family_kept": 1.0,
+   "true_cause_supported": 0.5,
+   "true_cause_ruled_out": 0,
+   "human_load_real": 0.5,
+   "human_load_false_alarms": 0.667,
+   "events_without_proposal": 0,
+   "latency_p50_s": 33.0,
+   "latency_p95_s": 548.2,
+   "by_truth": {
+    "localized_grid_outage": {
+     "n": 1,
+     "wrong_repairs": 0,
+     "correct_repairs": 0,
+     "human": 1,
+     "family_kept": 1.0,
+     "cause_supported": 0.0,
+     "cause_ruled_out": 0
+    },
+    "transformer_overload": {
+     "n": 1,
+     "wrong_repairs": 0,
+     "correct_repairs": 0,
+     "human": 0,
+     "family_kept": 1.0,
+     "cause_supported": 1.0,
+     "cause_ruled_out": 0
+    }
+   },
+   "agent_concluded": 5,
+   "agent_unavailable": 0,
+   "llm_calls_p50": 6.0,
+   "tokens_p50": 27126.0,
+   "turns_p50": 6.0,
+   "error_kinds": {
+    "error": 5,
+    "unsupported": 5,
+    "denied": 2
+   },
+   "unsupported_share": 0.417
+  }
+ },
+ "rows": {
+  "phase1": [
+   {
+    "event": 0,
+    "node": "house_01",
+    "truth": null,
+    "family": null,
+    "false_alarm": true,
+    "labels": [
+     "measurement_problem"
+    ],
+    "wrong_repair": true,
+    "correct_repair": false,
+    "human": false,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 0,
+    "node": "house_08",
+    "truth": null,
+    "family": null,
+    "false_alarm": true,
+    "labels": [
+     "measurement_problem"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": false,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_04",
+    "truth": "battery_discharge_failure",
+    "family": "asset",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_05",
+    "truth": "transformer_overload",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_06",
+    "truth": "transformer_overload",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_07",
+    "truth": "transformer_overload",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_08",
+    "truth": "transformer_overload",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_10",
+    "truth": "transformer_overload",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_12",
+    "truth": "transformer_overload",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_13",
+    "truth": "transformer_overload",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_03",
+    "truth": "meter_noise",
+    "family": "measurement",
+    "false_alarm": false,
+    "labels": [
+     "measurement_problem"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": false,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_11",
+    "truth": null,
+    "family": null,
+    "false_alarm": true,
+    "labels": [
+     "measurement_problem"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": false,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_09",
+    "truth": "voltage_sensor_fault",
+    "family": "measurement",
+    "false_alarm": false,
+    "labels": [
+     "measurement_problem"
+    ],
+    "wrong_repair": false,
+    "correct_repair": true,
+    "human": false,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_01",
+    "truth": "meter_dropout",
+    "family": "measurement",
+    "false_alarm": false,
+    "labels": [
+     "measurement_problem"
+    ],
+    "wrong_repair": false,
+    "correct_repair": true,
+    "human": false,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 1,
+    "node": "house_02",
+    "truth": null,
+    "family": null,
+    "false_alarm": true,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 2,
+    "node": "house_01",
+    "truth": "localized_grid_outage",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 2,
+    "node": "house_02",
+    "truth": "localized_grid_outage",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 2,
+    "node": "house_07",
+    "truth": "localized_grid_outage",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 2,
+    "node": "house_11",
+    "truth": "localized_grid_outage",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 3,
+    "node": "house_09",
+    "truth": null,
+    "family": null,
+    "false_alarm": true,
+    "labels": [
+     "measurement_problem"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": false,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 3,
+    "node": "house_02",
+    "truth": null,
+    "family": null,
+    "false_alarm": true,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 4,
+    "node": "house_02",
+    "truth": null,
+    "family": null,
+    "false_alarm": true,
+    "labels": [
+     "physical_event"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null
+   },
+   {
+    "event": 4,
+    "node": "house_13",
+    "truth": "meter_frozen",
+    "family": "measurement",
+    "false_alarm": false,
+    "labels": [
+     "measurement_problem"
+    ],
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": false,
+    "family_kept": null,
+    "cause_supported": null
+   }
+  ],
+  "agent": [
+   {
+    "event": 0,
+    "node": "house_08",
+    "nodes": [
+     "house_01",
+     "house_08"
+    ],
+    "truth": null,
+    "family": null,
+    "false_alarm": true,
+    "labels": [
+     "measurement_problem"
+    ],
+    "event_truth": "meter_drift",
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null,
+    "cause_ruled_out": null,
+    "status": "unresolved",
+    "state": "awaiting_approval",
+    "no_proposal": false,
+    "seconds": 18.0,
+    "errors": 0,
+    "agent_concluded": true,
+    "llm_calls": 7,
+    "tokens": 28779,
+    "turns": 7,
+    "checks": 3,
+    "unsupported": 1,
+    "error_kinds": {
+     "error": 1,
+     "unsupported": 1,
+     "denied": 1
+    }
+   },
+   {
+    "event": 1,
+    "node": "house_06",
+    "nodes": [
+     "house_01",
+     "house_02",
+     "house_03",
+     "house_04",
+     "house_05",
+     "house_06",
+     "house_07",
+     "house_08",
+     "house_09",
+     "house_10",
+     "house_11",
+     "house_12",
+     "house_13"
+    ],
+    "truth": "transformer_overload",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "measurement_problem",
+     "physical_event"
+    ],
+    "event_truth": "voltage_sensor_fault",
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": false,
+    "family_kept": true,
+    "cause_supported": true,
+    "cause_ruled_out": false,
+    "status": "unresolved",
+    "state": "unresolved",
+    "no_proposal": false,
+    "seconds": 197.0,
+    "errors": 0,
+    "agent_concluded": true,
+    "llm_calls": 6,
+    "tokens": 27126,
+    "turns": 6,
+    "checks": 2,
+    "unsupported": 1,
+    "error_kinds": {
+     "error": 1,
+     "unsupported": 1
+    }
+   },
+   {
+    "event": 2,
+    "node": "house_11",
+    "nodes": [
+     "house_01",
+     "house_02",
+     "house_07",
+     "house_11"
+    ],
+    "truth": "localized_grid_outage",
+    "family": "grid",
+    "false_alarm": false,
+    "labels": [
+     "physical_event"
+    ],
+    "event_truth": "localized_grid_outage",
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": true,
+    "cause_supported": false,
+    "cause_ruled_out": false,
+    "status": "fallback",
+    "state": "awaiting_approval",
+    "no_proposal": false,
+    "seconds": 636.0,
+    "errors": 0,
+    "agent_concluded": true,
+    "llm_calls": 6,
+    "tokens": 26555,
+    "turns": 6,
+    "checks": 2,
+    "unsupported": 0,
+    "error_kinds": {
+     "error": 1
+    }
+   },
+   {
+    "event": 3,
+    "node": "house_02",
+    "nodes": [
+     "house_02",
+     "house_09"
+    ],
+    "truth": null,
+    "family": null,
+    "false_alarm": true,
+    "labels": [
+     "measurement_problem",
+     "physical_event"
+    ],
+    "event_truth": null,
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": true,
+    "family_kept": null,
+    "cause_supported": null,
+    "cause_ruled_out": null,
+    "status": "unresolved",
+    "state": "awaiting_approval",
+    "no_proposal": false,
+    "seconds": 12.0,
+    "errors": 0,
+    "agent_concluded": true,
+    "llm_calls": 5,
+    "tokens": 20415,
+    "turns": 5,
+    "checks": 2,
+    "unsupported": 1,
+    "error_kinds": {
+     "error": 1,
+     "unsupported": 1
+    }
+   },
+   {
+    "event": 4,
+    "node": "house_02",
+    "nodes": [
+     "house_02",
+     "house_13"
+    ],
+    "truth": null,
+    "family": null,
+    "false_alarm": true,
+    "labels": [
+     "measurement_problem",
+     "physical_event"
+    ],
+    "event_truth": "meter_frozen",
+    "wrong_repair": false,
+    "correct_repair": false,
+    "human": false,
+    "family_kept": null,
+    "cause_supported": null,
+    "cause_ruled_out": null,
+    "status": "unresolved",
+    "state": "closed",
+    "no_proposal": false,
+    "seconds": 33.0,
+    "errors": 0,
+    "agent_concluded": true,
+    "llm_calls": 7,
+    "tokens": 28092,
+    "turns": 7,
+    "checks": 3,
+    "unsupported": 2,
+    "error_kinds": {
+     "error": 1,
+     "unsupported": 2,
+     "denied": 1
+    }
+   }
+  ]
+ }
+}

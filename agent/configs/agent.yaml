@@ -1,0 +1,81 @@
+# EnergyMind agent: runtime values. Every number the agent acts on lives here or in policy.yaml, never in code.
+# The content hash of this file is pinned in each investigation: an approval given under other values is refused.
+# Report values are marked; changing them changes the behaviour the report describes.
+name: agent-config-2
+
+identity:
+  agent_version: investigator-1.0.0
+  workflow_version: wf-3     # wf-3 (2026-11-10): context + assess steps
+
+investigation:
+  deadline_s: 600            # report 1.2 asks three minutes (180 s): met on a paid Groq tier; the free tier
+                             # (8k tokens/min, ~2 agent turns/min) needs ~10 min for a full investigation
+  reserve_s: 30              # below this time left, no new check starts
+  unfinished_nudges: 1       # design 2026-11-27: a submission while a check could still rule out a cause is returned once
+  check_window_steps: 6      # 2026-11-28 live walk: a check over the alarm's one 15-min step "could not be evaluated"
+                             # (157 of 165); the checks need >= 3 samples (noise 6) and were calibrated on 3-12 steps
+  data_step_minutes: 15      # one data step of the served readings (v3); a check spans its flagged span, or
+                             # check_window_steps of these when shorter, never more (final review 2026-11-28)
+  belief_alpha: 1.0          # design 2026-11-28: Laplace smoothing of the measured outcome counts (check/law_power)
+  belief_prior_floor: 0.01   # the starting weight of a cause the detector does not name (never impossible)
+  watchdog_margin_s: 30      # a thread past deadline + margin gets its fallback proposal
+  max_checks: 3              # report 8.1: at most three approved checks (contract ceiling)
+  max_attempts: 5            # failed tool calls per investigation
+  recursion_limit: 40        # graph steps per invocation
+  retrieval_top_k: 3         # past cases asked for (hints only)
+
+coordination:
+  group_margin_s: 900        # verdict windows within 15 minutes belong to the same incident
+  repeat_window_h: 24        # window for repeated low-confidence detections (report 8.3 under-trust)
+  scope_ttl_extra_s: 600     # scope token lifetime beyond the deadline
+  episode:                   # 2026-11-13: one verdict per house and 15-minute window; a drift lasts days
+    growth_factor: 2.0       # a house's episode is re-investigated when it has doubled since its last investigation
+    confidence_step: 0.2     # ... or when the detector's confidence moved by 0.2 (a label change always is)
+    policy_lines: [abstain_below, advisory_min, auto_quarantine_min]   # ... or crossed a line of policy.yaml thresholds
+
+leases:
+  ttl_s: 60                  # wall-clock: a dead worker's lease expires after this
+  wait_s: 10                 # how long a worker waits for a busy investigation
+
+claims:
+  rel_tol: 0.01              # a number in an explanation must match the evidence within 1 %
+  top_attributions: 3        # strongest model attributions (SHAP/LIME) shown, labelled as model behaviour
+
+curation:
+  card_ttl_days: 30          # report 9 (Phase 1 prototype: 30-day expiry of shared cards)
+
+retention:
+  checkpoint_days: 90        # finished investigations keep their step-by-step replay detail this long; the
+                             # audit log stays forever (waiting ones are never pruned)
+
+footprint:
+  zone_share: 0.5            # half the zone's houses alarming in one incident = the shared grid is the likely place
+
+laws:
+  min_neighbours: 2          # verified neighbours with a voltage meter needed for the neighbour laws (L7)
+
+api:
+  events_page: 100           # default page of GET /v1/events
+  events_page_max: 500
+  operator_queue: 100        # incidents listed in the operator interface
+
+watch:                       # 2026-11-18: the physics watch evaluates every house every window and opens a case on a broken law
+  enabled: false             # off until switched on: it calls the law service once per house per window
+  window_s: 900              # one evaluated window = the detector's 15 minutes (at least 60)
+  min_consecutive: 1         # windows in a row with a violated law before a case opens (not_applicable and symptoms never count)
+  keep_windows: 8            # reports kept per house in memory (at least min_consecutive)
+  nodes: []                  # house ids to watch; empty with enabled: true refuses to start (run_stack fills it from EM_WATCH_NODES)
+
+llm:                         # sypen 2026-11-20: the agent loop's model (harness/groq_client.py). Limits are only the
+  provider: groq             # starting assumption: Groq's x-ratelimit-* headers replace them on the first reply
+  model: openai/gpt-oss-120b
+  fallback_model: qwen/qwen3.8-27b
+  reasoning_effort: medium
+  temperature: 0.2
+  max_completion_tokens: 2048
+  assumed_tpm: 8000          # measured 2026-11-20 on the team key (free tier), every model
+  assumed_rpd: 1000
+  max_wait_s: 90
+  transient_retries: 3
+  min_rest_s: 2              # a 429 rests that key at least this long, even when Groq's retry-after says 0
+  timeout_s: 60

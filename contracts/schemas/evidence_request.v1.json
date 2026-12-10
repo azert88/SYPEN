@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "evidence_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "scope_token": {
+      "title": "Scope Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_ids",
+    "scope_token"
+  ],
+  "title": "EvidenceRequest",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/evidence_request.json",
+  "x-contract-version": "2.7.0"
+}

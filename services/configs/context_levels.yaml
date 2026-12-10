@@ -1,0 +1,18 @@
+version: context-levels-1
+# Benchmark / test-bench only: how much of the NodeContext the graph stand-in serves, so the benchmark can measure the
+# agent on partial inputs. Levels follow NODE_CONTEXT_CONTRACT.md section 2 (priority 1 = identity ... 7 = zone).
+# keep: top-level NodeContext fields served ("all" = unchanged); clear: nested fields set to null, "<list>.<field>"
+# applies to every item of that list. Snapshot pinning is kept at every level: it costs the graph nothing.
+default: full
+levels:
+  full:
+    keep: all
+  partial:                 # priorities 1-3: identity, meters, neighbours; no boundary, impedances, ratings or zone
+    keep: [asset, meters, neighbours, topology_snapshot_id, snapshot_hash, valid_from]
+    clear: [asset.contracted_kw, asset.breaker_a, asset.pv_kwp, asset.inverter_kva, asset.load_model,
+            neighbours.r_common_ohm, neighbours.x_common_ohm]
+  identity:                # priority 1 only
+    keep: [asset, topology_snapshot_id, snapshot_hash, valid_from]
+    clear: [asset.contracted_kw, asset.breaker_a, asset.pv_kwp, asset.inverter_kva, asset.load_model]
+  absent:                  # the graph has nothing for this node: 404, the agent falls back to GridContext
+    serve: false

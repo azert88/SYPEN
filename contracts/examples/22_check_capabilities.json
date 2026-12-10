@@ -1,0 +1,26 @@
+{
+  "asset_id": "H12",
+  "topology_snapshot_id": "G44",
+  "calibration_version": "sha256:de45f649c57355330a9fcddb53f541480fe77ff9ac31517b4b06179d3e51deac",
+  "checks": [
+    {
+      "check_id": "neighbour_voltage_consistency",
+      "runnable": true,
+      "needs": [
+        "2 reporting neighbour meters"
+      ],
+      "missing": []
+    },
+    {
+      "check_id": "neighbour_pv_consistency",
+      "runnable": false,
+      "needs": [
+        "2 PV neighbours",
+        "daylight"
+      ],
+      "missing": [
+        "2 PV neighbours"
+      ]
+    }
+  ]
+}

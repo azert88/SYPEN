@@ -1,0 +1,8 @@
+{
+  "check_id": "neighbour_voltage_consistency",
+  "window_id": "W44",
+  "target_asset_id": "H12",
+  "parameters": {},
+  "scope_token": "scope.H12.feeder-F1.demo",
+  "idempotency_key": "I17:v3:check:1"
+}

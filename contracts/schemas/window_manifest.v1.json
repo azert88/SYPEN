@@ -1,0 +1,66 @@
+{
+  "additionalProperties": false,
+  "description": "Payload of measurement.window.ready.v1: the window exists, by content hash, before anyone analyses it.",
+  "properties": {
+    "window_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Window Id",
+      "type": "string"
+    },
+    "node_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Node Id",
+      "type": "string"
+    },
+    "start": {
+      "format": "date-time",
+      "title": "Start",
+      "type": "string"
+    },
+    "end": {
+      "format": "date-time",
+      "title": "End",
+      "type": "string"
+    },
+    "rows": {
+      "minimum": 0,
+      "title": "Rows",
+      "type": "integer"
+    },
+    "channels": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Channels",
+      "type": "array"
+    },
+    "content_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "dataset": {
+      "default": "",
+      "description": "source and version of the raw data",
+      "title": "Dataset",
+      "type": "string"
+    }
+  },
+  "required": [
+    "window_id",
+    "node_id",
+    "start",
+    "end",
+    "rows",
+    "channels",
+    "content_hash"
+  ],
+  "title": "WindowManifest",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/window_manifest.json",
+  "x-contract-version": "2.7.0"
+}

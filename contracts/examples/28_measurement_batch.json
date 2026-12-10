@@ -1,0 +1,53 @@
+{
+  "series": [
+    {
+      "meter_id": "meter:H12",
+      "channel": "v",
+      "phase": "L1",
+      "unit": "V",
+      "kind": "mean",
+      "cadence_s": 60,
+      "timestamps": [
+        "2026-07-14T17:00:00Z",
+        "2026-07-14T17:01:00Z",
+        "2026-07-14T17:02:00Z"
+      ],
+      "values": [
+        221.9,
+        null,
+        222.3
+      ],
+      "quality": [
+        "measured",
+        "missing",
+        "interpolated"
+      ]
+    },
+    {
+      "meter_id": "meter:J1",
+      "channel": "v",
+      "phase": "L1",
+      "unit": "V",
+      "kind": "mean",
+      "cadence_s": 60,
+      "timestamps": [
+        "2026-07-14T17:00:00Z",
+        "2026-07-14T17:01:00Z",
+        "2026-07-14T17:02:00Z"
+      ],
+      "values": [
+        229.0,
+        229.1,
+        228.9
+      ],
+      "quality": [
+        "measured",
+        "measured",
+        "measured"
+      ]
+    }
+  ],
+  "unavailable": [
+    "meter:H11/q"
+  ]
+}

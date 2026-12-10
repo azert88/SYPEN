@@ -1,0 +1,24 @@
+# FIXTURE: the old LightGBM hand-over (detector/legacy_lgbm) over its precomputed feature table; tests only.
+# The detector runtime (spec 4.2): the ML owner's hand-over folder run as a plugin, a feature source, and the stream to
+# the agent. A new delivery of their folder is a change here, never in code.
+name: detector-runtime-1
+plugin:
+  dir: ../detector/legacy_lgbm                  # EMS_DETECTOR_DIR overrides
+  score: {file: to_verdict.py, function: build}          # build(rows, tzinfo) -> [VerdictV1 dict]
+  explain: {file: explain.py, function: run}             # run(rows, methods) -> [ExplanationArtifact dict]; [ml] extra
+  feature_columns: {file: feature_columns.json, key: feature_columns}
+  id_columns: {node: house_id, time: timestamp}
+  constant_model_run_id: run-1                 # a producer writing this on every verdict gets a minted run id
+features:
+  kind: table                                  # table | builder
+  table: {path: ../data/lightgbm_ready/features_all_houses.parquet}    # EMS_FEATURES_PATH overrides
+  builder: {file: null, function: null, history_hours: 168}                       # their feature builder, once delivered
+stream:
+  chunk: 1D                     # scoring chunk (pandas offset)
+  max_gap_steps: 1              # a node's windows separated by at most this many normal steps are one episode
+  event_margin_minutes: 30      # episodes of different nodes this close in time form one event (one incident)
+  windows_posted_per_node: 1    # newest windows of each house per event; every post is an incident version (an
+                                # investigation, maybe LLM calls) until sub-project 3 adds episode memory
+  explain: {methods: [shap], attach: best_fidelity}      # methods: [] = no explanations
+  wait: {poll_s: 2, wait_s: 720,   # sypen: the LLM agent on the free Groq tier needs up to deadline_s (600 s)
+         settled: [awaiting_approval, closed, unresolved, superseded, rejected_input]}

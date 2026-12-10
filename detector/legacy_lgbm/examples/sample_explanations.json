@@ -1,0 +1,622 @@
+[
+  {
+    "artifact_id": "X-I-house_11-20181225T1345-shap",
+    "incident_id": "I-house_11-20181225T1345",
+    "node_id": "house_11",
+    "model_run_id": "run-1",
+    "method": "shap",
+    "method_version": "shap-0.51.0",
+    "target": "physical_event",
+    "attributions": [
+      {
+        "feature": "battery_soc_percent",
+        "contribution": 3.710236
+      },
+      {
+        "feature": "charge_deficit_w",
+        "contribution": 2.236601
+      },
+      {
+        "feature": "battery_voltage_v",
+        "contribution": 0.843194
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.528084
+      },
+      {
+        "feature": "P_TOT",
+        "contribution": 0.463599
+      },
+      {
+        "feature": "network_U_pu_min",
+        "contribution": -0.401837
+      },
+      {
+        "feature": "pv_clear_sky_ratio",
+        "contribution": 0.39642
+      },
+      {
+        "feature": "charge_deficit_run",
+        "contribution": 0.247108
+      },
+      {
+        "feature": "P_2",
+        "contribution": 0.227892
+      },
+      {
+        "feature": "I_3",
+        "contribution": 0.221338
+      }
+    ],
+    "background": "TreeSHAP, tree_path_dependent (training cover of the train_balanced set); base value -4.722 log-odds of 'physical_event'",
+    "fidelity": 1.0,
+    "stability": 0.7319,
+    "limits": [
+      "relative to the stated background (training cover); not proof of a physical cause",
+      "explains the raw LightGBM log-odds, before calibration",
+      "attributions are additive per feature and ignore interactions between features",
+      "rolling features (\u2026_mean_8, \u2026_trend_96) summarise past windows, not only this timestamp"
+    ],
+    "input_hash": "sha256:876ff82c17118d047ae8393174bfed02e6314c1c6753d153f0f3c7c34ab4747e",
+    "created_at": "2026-11-12T10:18:20Z"
+  },
+  {
+    "artifact_id": "X-I-house_11-20181225T1345-lime",
+    "incident_id": "I-house_11-20181225T1345",
+    "node_id": "house_11",
+    "model_run_id": "run-1",
+    "method": "lime",
+    "method_version": "lime-0.2.0.1",
+    "target": "physical_event",
+    "attributions": [
+      {
+        "feature": "charge_deficit_w > 0.00",
+        "contribution": 0.971199
+      },
+      {
+        "feature": "P_TOT <= -684.13",
+        "contribution": 0.741954
+      },
+      {
+        "feature": "P_PV_W > 2789.79",
+        "contribution": 0.734471
+      },
+      {
+        "feature": "P_2 <= -199.56",
+        "contribution": 0.725893
+      },
+      {
+        "feature": "I_3 > 5.85",
+        "contribution": 0.71199
+      },
+      {
+        "feature": "U_std_4 > 0.33",
+        "contribution": 0.696141
+      },
+      {
+        "feature": "P_residual_rel > 0.00",
+        "contribution": 0.692409
+      },
+      {
+        "feature": "1.03 < network_U_pu_min <= 1.03",
+        "contribution": 0.627141
+      },
+      {
+        "feature": "S_pq_residual <= -0.00",
+        "contribution": 0.618046
+      },
+      {
+        "feature": "pv_clear_sky_ratio <= 0.96",
+        "contribution": 0.131406
+      }
+    ],
+    "background": "LIME tabular (kernel width 1.5), 2000 perturbed samples drawn around the training distribution (1500-row train_balanced sample); weights are on the calibrated log-odds of 'physical_event'",
+    "fidelity": 0.3762,
+    "stability": 0.6317,
+    "limits": [
+      "local linear approximation: valid only near this row; fidelity is the local R2 (typically 0.2-0.5: the model is step-like, so trust SHAP for the exact attribution and LIME as a readable rule view)",
+      "NaN features are median-imputed for LIME (the model itself handles NaN natively)",
+      "weights are on discretised feature ranges and can change between random seeds (see stability)",
+      "not proof of a physical cause"
+    ],
+    "input_hash": "sha256:876ff82c17118d047ae8393174bfed02e6314c1c6753d153f0f3c7c34ab4747e",
+    "created_at": "2026-11-12T10:18:21Z"
+  },
+  {
+    "artifact_id": "X-I-house_02-20181225T1245-shap",
+    "incident_id": "I-house_02-20181225T1245",
+    "node_id": "house_02",
+    "model_run_id": "run-1",
+    "method": "shap",
+    "method_version": "shap-0.51.0",
+    "target": "physical_event",
+    "attributions": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 3.433319
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 1.914838
+      },
+      {
+        "feature": "battery_soc_percent",
+        "contribution": 1.084311
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.620411
+      },
+      {
+        "feature": "PF_2",
+        "contribution": 0.591061
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.446149
+      },
+      {
+        "feature": "U_2",
+        "contribution": 0.406687
+      },
+      {
+        "feature": "dU_mean",
+        "contribution": 0.358933
+      },
+      {
+        "feature": "battery_voltage_v",
+        "contribution": 0.2397
+      },
+      {
+        "feature": "pv_clear_sky_ratio",
+        "contribution": 0.206084
+      }
+    ],
+    "background": "TreeSHAP, tree_path_dependent (training cover of the train_balanced set); base value -4.722 log-odds of 'physical_event'",
+    "fidelity": 1.0,
+    "stability": 0.8667,
+    "limits": [
+      "relative to the stated background (training cover); not proof of a physical cause",
+      "explains the raw LightGBM log-odds, before calibration",
+      "attributions are additive per feature and ignore interactions between features",
+      "rolling features (\u2026_mean_8, \u2026_trend_96) summarise past windows, not only this timestamp"
+    ],
+    "input_hash": "sha256:2bd6d79d2b7a6cc64cf539bf673bdc47c581ecdb492298f46601c0f4157f9b11",
+    "created_at": "2026-11-12T10:18:21Z"
+  },
+  {
+    "artifact_id": "X-I-house_02-20181225T1245-lime",
+    "incident_id": "I-house_02-20181225T1245",
+    "node_id": "house_02",
+    "model_run_id": "run-1",
+    "method": "lime",
+    "method_version": "lime-0.2.0.1",
+    "target": "physical_event",
+    "attributions": [
+      {
+        "feature": "U_mean <= 236.19",
+        "contribution": 0.194513
+      },
+      {
+        "feature": "network_U_pu_min <= 1.03",
+        "contribution": 0.186781
+      },
+      {
+        "feature": "U_2 <= 236.12",
+        "contribution": 0.186492
+      },
+      {
+        "feature": "U_pu <= 1.03",
+        "contribution": 0.182821
+      },
+      {
+        "feature": "network_U_pu_mean <= 1.03",
+        "contribution": 0.182311
+      },
+      {
+        "feature": "U_1 <= 236.07",
+        "contribution": 0.179205
+      },
+      {
+        "feature": "dU_mean <= -0.22",
+        "contribution": 0.179054
+      },
+      {
+        "feature": "U_3 <= 236.14",
+        "contribution": 0.174704
+      },
+      {
+        "feature": "PF_TOT <= 0.97",
+        "contribution": 0.173368
+      },
+      {
+        "feature": "U_std_4 > 0.33",
+        "contribution": 0.171427
+      }
+    ],
+    "background": "LIME tabular (kernel width 1.5), 2000 perturbed samples drawn around the training distribution (1500-row train_balanced sample); weights are on the calibrated log-odds of 'physical_event'",
+    "fidelity": 0.1147,
+    "stability": 0.4652,
+    "limits": [
+      "local linear approximation: valid only near this row; fidelity is the local R2 (typically 0.2-0.5: the model is step-like, so trust SHAP for the exact attribution and LIME as a readable rule view)",
+      "NaN features are median-imputed for LIME (the model itself handles NaN natively)",
+      "weights are on discretised feature ranges and can change between random seeds (see stability)",
+      "not proof of a physical cause"
+    ],
+    "input_hash": "sha256:2bd6d79d2b7a6cc64cf539bf673bdc47c581ecdb492298f46601c0f4157f9b11",
+    "created_at": "2026-11-12T10:18:21Z"
+  },
+  {
+    "artifact_id": "X-I-house_10-20181221T0000-shap",
+    "incident_id": "I-house_10-20181221T0000",
+    "node_id": "house_10",
+    "model_run_id": "run-1",
+    "method": "shap",
+    "method_version": "shap-0.51.0",
+    "target": "measurement_problem",
+    "attributions": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 3.960257
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 1.096613
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.338759
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.219922
+      },
+      {
+        "feature": "doy_cos",
+        "contribution": 0.147351
+      },
+      {
+        "feature": "P_resid_rel_mean_96",
+        "contribution": 0.139653
+      },
+      {
+        "feature": "P_resid_rel_trend_96",
+        "contribution": 0.121156
+      },
+      {
+        "feature": "doy_sin",
+        "contribution": -0.068168
+      },
+      {
+        "feature": "hour_cos",
+        "contribution": 0.057431
+      },
+      {
+        "feature": "PF_TOT",
+        "contribution": 0.056006
+      }
+    ],
+    "background": "TreeSHAP, tree_path_dependent (training cover of the train_balanced set); base value -2.361 log-odds of 'measurement_problem'",
+    "fidelity": 1.0,
+    "stability": 0.5421,
+    "limits": [
+      "relative to the stated background (training cover); not proof of a physical cause",
+      "explains the raw LightGBM log-odds, before calibration",
+      "attributions are additive per feature and ignore interactions between features",
+      "rolling features (\u2026_mean_8, \u2026_trend_96) summarise past windows, not only this timestamp"
+    ],
+    "input_hash": "sha256:57dbfe8d5b701247de6f306739a90d621f53db1126b0ce774bd21effeaa2153b",
+    "created_at": "2026-11-12T10:18:22Z"
+  },
+  {
+    "artifact_id": "X-I-house_10-20181221T0000-lime",
+    "incident_id": "I-house_10-20181221T0000",
+    "node_id": "house_10",
+    "model_run_id": "run-1",
+    "method": "lime",
+    "method_version": "lime-0.2.0.1",
+    "target": "measurement_problem",
+    "attributions": [
+      {
+        "feature": "P_residual_rel > 0.00",
+        "contribution": 1.258155
+      },
+      {
+        "feature": "1.03 < network_U_pu_min <= 1.03",
+        "contribution": 1.180007
+      },
+      {
+        "feature": "P_TOT > 969.29",
+        "contribution": 1.168885
+      },
+      {
+        "feature": "P_residual_W > 17.08",
+        "contribution": 1.151429
+      },
+      {
+        "feature": "S_pq_residual <= -0.00",
+        "contribution": 1.151283
+      },
+      {
+        "feature": "P_2 > 192.91",
+        "contribution": 1.148069
+      },
+      {
+        "feature": "236.07 < U_1 <= 236.71",
+        "contribution": 1.125427
+      },
+      {
+        "feature": "1.03 < network_U_pu_mean <= 1.03",
+        "contribution": 1.112113
+      },
+      {
+        "feature": "U_mean <= 236.19",
+        "contribution": 1.021811
+      },
+      {
+        "feature": "meter_n_missing_6h <= 0.00",
+        "contribution": 0.098232
+      }
+    ],
+    "background": "LIME tabular (kernel width 1.5), 2000 perturbed samples drawn around the training distribution (1500-row train_balanced sample); weights are on the calibrated log-odds of 'measurement_problem'",
+    "fidelity": 0.5852,
+    "stability": 0.3968,
+    "limits": [
+      "local linear approximation: valid only near this row; fidelity is the local R2 (typically 0.2-0.5: the model is step-like, so trust SHAP for the exact attribution and LIME as a readable rule view)",
+      "NaN features are median-imputed for LIME (the model itself handles NaN natively)",
+      "weights are on discretised feature ranges and can change between random seeds (see stability)",
+      "not proof of a physical cause"
+    ],
+    "input_hash": "sha256:57dbfe8d5b701247de6f306739a90d621f53db1126b0ce774bd21effeaa2153b",
+    "created_at": "2026-11-12T10:18:22Z"
+  },
+  {
+    "artifact_id": "X-I-house_09-20181122T1600-shap",
+    "incident_id": "I-house_09-20181122T1600",
+    "node_id": "house_09",
+    "model_run_id": "run-1",
+    "method": "shap",
+    "method_version": "shap-0.51.0",
+    "target": "measurement_problem",
+    "attributions": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 3.394041
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 1.07247
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.928387
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.222387
+      },
+      {
+        "feature": "meter_repeat_run",
+        "contribution": 0.204566
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.094026
+      },
+      {
+        "feature": "E_PV_kWh",
+        "contribution": -0.093586
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 0.079653
+      },
+      {
+        "feature": "U_mean",
+        "contribution": 0.079296
+      },
+      {
+        "feature": "dI_mean",
+        "contribution": 0.07042
+      }
+    ],
+    "background": "TreeSHAP, tree_path_dependent (training cover of the train_balanced set); base value -2.361 log-odds of 'measurement_problem'",
+    "fidelity": 1.0,
+    "stability": 0.7636,
+    "limits": [
+      "relative to the stated background (training cover); not proof of a physical cause",
+      "explains the raw LightGBM log-odds, before calibration",
+      "attributions are additive per feature and ignore interactions between features",
+      "rolling features (\u2026_mean_8, \u2026_trend_96) summarise past windows, not only this timestamp"
+    ],
+    "input_hash": "sha256:a32368b16420422c47dc23e9b992aea225ec561601e8c57d1552fff0278db98d",
+    "created_at": "2026-11-12T10:18:22Z"
+  },
+  {
+    "artifact_id": "X-I-house_09-20181122T1600-lime",
+    "incident_id": "I-house_09-20181122T1600",
+    "node_id": "house_09",
+    "model_run_id": "run-1",
+    "method": "lime",
+    "method_version": "lime-0.2.0.1",
+    "target": "measurement_problem",
+    "attributions": [
+      {
+        "feature": "battery_voltage_v > 57.60",
+        "contribution": 0.950586
+      },
+      {
+        "feature": "P_TOT_repeat_run > 0.00",
+        "contribution": 0.826988
+      },
+      {
+        "feature": "P_resid_rel_mean_8 <= -0.00",
+        "contribution": 0.68787
+      },
+      {
+        "feature": "PF_3 > 1.00",
+        "contribution": 0.685407
+      },
+      {
+        "feature": "P_residual_rel <= -0.00",
+        "contribution": 0.6814
+      },
+      {
+        "feature": "U_std_4 <= 0.14",
+        "contribution": 0.678524
+      },
+      {
+        "feature": "U_1 > 237.62",
+        "contribution": 0.676432
+      },
+      {
+        "feature": "1.03 < network_U_pu_mean <= 1.03",
+        "contribution": 0.676386
+      },
+      {
+        "feature": "P_3 <= -270.07",
+        "contribution": 0.656747
+      },
+      {
+        "feature": "P_TOT <= -684.13",
+        "contribution": 0.599745
+      }
+    ],
+    "background": "LIME tabular (kernel width 1.5), 2000 perturbed samples drawn around the training distribution (1500-row train_balanced sample); weights are on the calibrated log-odds of 'measurement_problem'",
+    "fidelity": 0.449,
+    "stability": 0.3373,
+    "limits": [
+      "local linear approximation: valid only near this row; fidelity is the local R2 (typically 0.2-0.5: the model is step-like, so trust SHAP for the exact attribution and LIME as a readable rule view)",
+      "NaN features are median-imputed for LIME (the model itself handles NaN natively)",
+      "weights are on discretised feature ranges and can change between random seeds (see stability)",
+      "not proof of a physical cause"
+    ],
+    "input_hash": "sha256:a32368b16420422c47dc23e9b992aea225ec561601e8c57d1552fff0278db98d",
+    "created_at": "2026-11-12T10:18:23Z"
+  },
+  {
+    "artifact_id": "X-I-house_09-20181108T1415-shap",
+    "incident_id": "I-house_09-20181108T1415",
+    "node_id": "house_09",
+    "model_run_id": "run-1",
+    "method": "shap",
+    "method_version": "shap-0.51.0",
+    "target": "normal",
+    "attributions": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 1.762367
+      },
+      {
+        "feature": "U_mean",
+        "contribution": 0.599241
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 0.381859
+      },
+      {
+        "feature": "U_pu",
+        "contribution": 0.179948
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": -0.16114
+      },
+      {
+        "feature": "hour_sin",
+        "contribution": 0.154095
+      },
+      {
+        "feature": "P_2",
+        "contribution": -0.148342
+      },
+      {
+        "feature": "U_2",
+        "contribution": 0.138182
+      },
+      {
+        "feature": "S_pq_residual",
+        "contribution": 0.125482
+      },
+      {
+        "feature": "Q_3",
+        "contribution": 0.099837
+      }
+    ],
+    "background": "TreeSHAP, tree_path_dependent (training cover of the train_balanced set); base value -0.850 log-odds of 'normal'",
+    "fidelity": 1.0,
+    "stability": 0.5641,
+    "limits": [
+      "relative to the stated background (training cover); not proof of a physical cause",
+      "explains the raw LightGBM log-odds, before calibration",
+      "attributions are additive per feature and ignore interactions between features",
+      "rolling features (\u2026_mean_8, \u2026_trend_96) summarise past windows, not only this timestamp"
+    ],
+    "input_hash": "sha256:902d39712900b87da33003a66d64a1123ef5abc0011a722c1abc1980a00c4184",
+    "created_at": "2026-11-12T10:18:23Z"
+  },
+  {
+    "artifact_id": "X-I-house_09-20181108T1415-lime",
+    "incident_id": "I-house_09-20181108T1415",
+    "node_id": "house_09",
+    "model_run_id": "run-1",
+    "method": "lime",
+    "method_version": "lime-0.2.0.1",
+    "target": "normal",
+    "attributions": [
+      {
+        "feature": "0.00 < P_residual_rel <= 0.00",
+        "contribution": 0.407314
+      },
+      {
+        "feature": "0.40 < P_residual_W <= 17.08",
+        "contribution": 0.333062
+      },
+      {
+        "feature": "236.19 < U_mean <= 236.64",
+        "contribution": 0.322462
+      },
+      {
+        "feature": "1.03 < network_U_pu_min <= 1.03",
+        "contribution": 0.314909
+      },
+      {
+        "feature": "-0.00 < S_pq_residual <= 0.00",
+        "contribution": 0.311877
+      },
+      {
+        "feature": "0.75 < I_3 <= 5.85",
+        "contribution": 0.282991
+      },
+      {
+        "feature": "P_TOT <= -684.13",
+        "contribution": 0.26191
+      },
+      {
+        "feature": "P_2 <= -199.56",
+        "contribution": 0.22832
+      },
+      {
+        "feature": "meter_repeat_run <= 0.00",
+        "contribution": 0.051098
+      },
+      {
+        "feature": "pv_clear_sky_ratio <= 0.96",
+        "contribution": 0.028675
+      }
+    ],
+    "background": "LIME tabular (kernel width 1.5), 2000 perturbed samples drawn around the training distribution (1500-row train_balanced sample); weights are on the calibrated log-odds of 'normal'",
+    "fidelity": 0.2063,
+    "stability": 0.4652,
+    "limits": [
+      "local linear approximation: valid only near this row; fidelity is the local R2 (typically 0.2-0.5: the model is step-like, so trust SHAP for the exact attribution and LIME as a readable rule view)",
+      "NaN features are median-imputed for LIME (the model itself handles NaN natively)",
+      "weights are on discretised feature ranges and can change between random seeds (see stability)",
+      "not proof of a physical cause"
+    ],
+    "input_hash": "sha256:902d39712900b87da33003a66d64a1123ef5abc0011a722c1abc1980a00c4184",
+    "created_at": "2026-11-12T10:18:24Z"
+  }
+]

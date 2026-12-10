@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "ActionType": {
+      "description": "Mirror of configs/policy.yaml `actions`. policy.yaml is the source of truth.",
+      "enum": [
+        "flag_sample",
+        "advisory_estimate",
+        "quarantine_channel",
+        "request_inspection",
+        "recalibrate_meter",
+        "isolate_load",
+        "dispatch_crew",
+        "notify_customers",
+        "billing_review",
+        "security_check",
+        "relief_plan",
+        "remote_meter_restart"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "WorkOrderStatus": {
+      "enum": [
+        "open",
+        "in_progress",
+        "done",
+        "cancelled"
+      ],
+      "title": "WorkOrderStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Created when an approver approves (or overrides to) an action that has a work-order template.",
+  "properties": {
+    "work_order_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Work Order Id",
+      "type": "string"
+    },
+    "investigation_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Investigation Id"
+    },
+    "incident_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "incident_version": {
+      "minimum": 1,
+      "title": "Incident Version",
+      "type": "integer"
+    },
+    "action": {
+      "$ref": "#/$defs/ActionType"
+    },
+    "action_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Action Hash",
+      "type": "string"
+    },
+    "approval_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approval Id"
+    },
+    "approver_id": {
+      "description": "from the approver's key, never from a request body",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Approver Id",
+      "type": "string"
+    },
+    "node_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Node Id",
+      "type": "string"
+    },
+    "who": {
+      "title": "Who",
+      "type": "string"
+    },
+    "what": {
+      "title": "What",
+      "type": "string"
+    },
+    "where": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Where",
+      "type": "string"
+    },
+    "due": {
+      "format": "date-time",
+      "title": "Due",
+      "type": "string"
+    },
+    "checklist": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Checklist",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/WorkOrderStatus",
+      "default": "open"
+    },
+    "outcome_note": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Outcome Note",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "work_order_id",
+    "incident_id",
+    "incident_version",
+    "action",
+    "action_hash",
+    "approver_id",
+    "node_id",
+    "who",
+    "what",
+    "where",
+    "due",
+    "created_at",
+    "updated_at"
+  ],
+  "title": "WorkOrder",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/work_order.json",
+  "x-contract-version": "2.7.0"
+}

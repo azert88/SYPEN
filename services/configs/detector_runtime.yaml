@@ -1,0 +1,53 @@
+# The detector runtime (spec 4.2, v4 plan Task 2): the ML teammate's v4 detector (improve_xgb final model, exported
+# by `python -m energymind_services.detector.v4_export`) run as a plugin over RAW readings of the measurement source
+# (dataset_v4.yaml, with the reference readings), and the stream to the agent. A new delivery of their folder is a
+# change here, never in code. The v3 detector: detector_runtime_v3.yaml; the old LightGBM: detector_runtime_lgbm.yaml.
+name: detector-runtime-v4
+plugin:
+  kind: raw_stream
+  dir: ../detector/bundle_v4                   # EMS_DETECTOR_DIR overrides
+  modules: {features: v4_features, explain: v4_explain, predict: v4_predict}
+  model_version_prefix: xgb-v4
+  history_steps: 2688                          # the teammate's MIN_HISTORY_STEPS (28 days; they ask for at least 21)
+  unresolved_margin: 0.15                      # both families' probabilities within 15 % of each other -> unresolved
+  constant_model_run_id: run-1                 # minted per run by the stream (RunIdentity)
+  leakage_gate: refuse                         # refuse | warn (Task 5)
+merge:                          # types the platform reports as one, merged on the model's OUTPUT (the model is untouched;
+                                # detector/merge.py). The teammate's sensor_degradation + sensor_gain_bias: one operator action.
+                                # No `merge` key = nothing merged (the old 14 types). meter_frozen and meter_dropout stay apart.
+  sensor_fault: [meter_drift, meter_noise, meter_bias_current, voltage_sensor_fault]
+features:
+  kind: raw_stream
+stream:
+  chunk: 1D                     # measured 2026-11-25: one day for 13 houses with 28 days of history = 21.5 s
+  min_case_confidence: 0.15     # an alarm whose shown confidence never reaches 15% opens no case and is not shown
+                                # (a visitor's Try-it fault always is). Test blocks 3/9/16/22, with min_alarm_steps 2:
+                                # hides 53 of 532 cases, 51 of them false; faults caught stay 79/85; cases real 60% -> 67%.
+  max_gap_steps: 1              # a node's windows separated by at most this many normal steps are one episode
+  min_alarm_steps: 2            # a house's alarm opens a case only once it is flagged this many steps (2 = 30 min);
+                                # shorter alarms are dropped, a visitor's Try-it fault never. Chosen 2026-12-09 on the
+                                # VALIDATION blocks 6/12/19/24: the longest wait that misses no injected fault there
+                                # (72/85 caught, as with 1) while dropping 241 of 447 false alarms. Test blocks, checked
+                                # once: cases that are real 42% -> 60%, faults caught 82/85 -> 79/85. The case opens on the
+                                # alarm's most confident step so far (stream._strongest), a real verdict of the model.
+  event_margin_minutes: 30      # episodes of different nodes this close in time form one event (one incident)
+  windows_posted_per_node: 1    # newest windows of each house per event
+  explain: {methods: [shap], attach: best_fidelity}      # SHAP rides on each alarm; LIME on demand
+  wait: {poll_s: 2, wait_s: 720,   # sypen: the LLM agent on the free Groq tier needs up to deadline_s (600 s)
+         settled: [awaiting_approval, closed, unresolved, superseded, rejected_input]}
+clock:                          # the live stream's feeder clock (stream.clock_mode)
+  quiet_step_s: 5               # one 15-min step every 5 s while no case is open or waiting
+  pace_floor_s: 120             # while a case runs: the median of the last pace_window investigation times,
+  pace_ceiling_s: 600           # never under the floor nor over the ceiling (one slow case cannot freeze the clock)
+  pace_default_s: 400           # before any investigation is measured
+  pace_window: 5
+  strip_steps: 24               # the platform's strip of recent steps
+  min_remaining_hours: 48       # a run starts at a random step of the live range, leaving at least this much of it
+  restart_at_end: true          # at the end of the range the stream starts again at a new random step (never ends)
+  restart_pause_s: 2            # the pause between two runs (a run that ends at once can never spin)
+try_it:                         # the platform's "Try it": a visitor's measurement fault on one house
+  window_hours: 6               # the fault lasts from the stream's position for this long (data time)
+  window_hours_by_fault:        # measured 2026-11-26 on v3 with the real model: tampering over 6 h was not flagged,
+    falsified_under_report: 24  # over 24 h it was (4 of 4); the dataset's own tampering events last days
+  cooldown_s: 120               # between two visitor injections
+  daily_cap: 20                 # keeps model quota for the live stream

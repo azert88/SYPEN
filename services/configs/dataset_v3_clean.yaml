@@ -1,0 +1,7 @@
+# The v3 dataset before injection: the view the law tolerances are learned on (v3 plan Task 6). Never served to the
+# agent's checks as measurements of the live feeder.
+extends: dataset_v3.yaml
+name: dataset-v3-clean
+layout:
+  measured_dir: 3_clean_data_without_anomalies/houses
+  boundary_file: 3_clean_data_without_anomalies/transformer.csv

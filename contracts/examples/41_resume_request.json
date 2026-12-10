@@ -1,0 +1,8 @@
+{
+  "approval_id": "A17",
+  "action_hash": "sha256:4b7b66579791625bf55c06097aaaaafd00cd940e146e5fe205e547ce16b42c1a",
+  "expected_incident_version": 3,
+  "decision": "approved",
+  "reason": "",
+  "override_action": null
+}

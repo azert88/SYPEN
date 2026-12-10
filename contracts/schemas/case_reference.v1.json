@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "HypothesisKind": {
+      "description": "Closed list of causes the investigation can reason about.",
+      "enum": [
+        "grid_voltage_event",
+        "outage",
+        "demand_change",
+        "service_connection_fault",
+        "phase_imbalance",
+        "sensor_bias",
+        "sensor_drift",
+        "sensor_scale",
+        "sensor_noise",
+        "frozen_or_dropout",
+        "delay_or_replay",
+        "falsified_reporting",
+        "benign_new_load",
+        "benign_pv_ramp",
+        "transformer_overload",
+        "pv_underperformance",
+        "battery_charge_failure",
+        "battery_discharge_failure",
+        "model_mismatch"
+      ],
+      "title": "HypothesisKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Payload of case.approved.v1 / case.revoked.v1. A revocation blocks retrieval before the index entry goes.",
+  "properties": {
+    "case_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "case_version": {
+      "minimum": 1,
+      "title": "Case Version",
+      "type": "integer"
+    },
+    "status": {
+      "pattern": "^(approved|revoked)$",
+      "title": "Status",
+      "type": "string"
+    },
+    "verified_cause": {
+      "$ref": "#/$defs/HypothesisKind"
+    },
+    "equipment_class": {
+      "title": "Equipment Class",
+      "type": "string"
+    },
+    "scope": {
+      "title": "Scope",
+      "type": "string"
+    },
+    "reviewer_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Reviewer Id",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "title": "Reason",
+      "type": "string"
+    },
+    "source_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    },
+    "valid_until": {
+      "format": "date-time",
+      "title": "Valid Until",
+      "type": "string"
+    },
+    "origin": {
+      "default": "reviewed",
+      "description": "2.6.0: where the card's verified cause came from",
+      "pattern": "^(reviewed|simulated_inspection|check_confirmed|weighed)$",
+      "title": "Origin",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "case_version",
+    "status",
+    "verified_cause",
+    "equipment_class",
+    "scope",
+    "reviewer_id",
+    "source_hash",
+    "valid_until"
+  ],
+  "title": "CaseReference",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/case_reference.json",
+  "x-contract-version": "2.7.0"
+}

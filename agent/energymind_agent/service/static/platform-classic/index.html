@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnergyMind</title>
+  <link rel="preload" href="/platform-classic/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/platform-classic/tokens.css">
+  <link rel="stylesheet" href="/platform-classic/app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="mark">
+    <a class="wordmark" href="#live">EnergyMind</a>
+    <span class="place" id="place">Low-voltage feeder</span>
+  </div>
+  <nav class="pages" aria-label="Pages">
+    <a href="#live" data-page="live">Live</a>
+    <a href="#results" data-page="results">Results</a>
+    <a href="#inside" data-page="inside">Inside</a>
+    <a href="#noosphere" data-page="noosphere">Noosphere</a>
+    <a href="#guide" id="guideLink" class="guide-link">Guide</a>
+  </nav>
+  <div class="vitals">
+    <span id="link" class="link" data-state="connecting">Connecting</span>
+    <span id="agentState" class="agent-state"></span>
+    <div class="budget" id="budget" title="Tokens the agent may still send to the model this minute">
+      <span class="budget-label">Model budget</span>
+      <span class="budget-bar" aria-hidden="true"><i id="budgetFill"></i></span>
+      <span class="budget-num" id="budgetNum"></span>
+    </div>
+  </div>
+</header>
+
+<p class="now-line" id="nowLine" aria-live="polite"></p>
+<p class="scoreline" id="scoreline" aria-live="polite"></p>
+<main>
+  <!-- the stage -->
+  <section id="page-live" class="page stage" aria-label="Live">
+    <aside class="rail" aria-label="Incidents">
+      <section class="queue" id="queue" aria-label="Detected, waiting for the agent" hidden></section>
+      <h2>Incidents</h2>
+      <p class="rail-empty" id="railEmpty">No incident yet. The detector's verdicts open one as they arrive.</p>
+      <ol id="incidentList" class="incident-list"></ol>
+    </aside>
+
+    <div class="board">
+      <figure class="drawing">
+        <svg id="feeder" role="img" aria-label="One-line diagram of the feeder, drawn from the grid graph"></svg>
+        <figcaption class="title-block" id="titleBlock"></figcaption>
+        <div class="strip" id="strip" aria-label="Recent steps of the feeder clock" hidden></div>
+      </figure>
+      <section class="causes" id="causes" aria-label="Possible causes"></section>
+      <section class="tryit sheet" id="tryit" aria-label="Try it"></section>
+    </div>
+
+    <section class="case" id="case" aria-live="polite">
+      <div class="case-empty">
+        <p class="lede">Pick an incident, or wait for the next one.</p>
+        <p>Each one is investigated by the agent: you will see what it chooses to look at, what it finds, and who
+          decides what happens next.</p>
+      </div>
+    </section>
+  </section>
+
+  <section id="page-results" class="page results" aria-label="Results" hidden></section>
+  <section id="page-inside" class="page inside" aria-label="Inside" hidden></section>
+  <section id="page-noosphere" class="page inside" aria-label="Noosphere" hidden></section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+
+<dialog id="signin" class="signin">
+  <form method="dialog" id="signinForm">
+    <h2>Sign in to the control room</h2>
+    <p>Use the operator key to read and decide, or the ops key to read and send verdicts.</p>
+    <label for="keyIn">Key</label>
+    <input id="keyIn" type="password" autocomplete="off" required>
+    <p class="signin-error" id="keyErr" role="alert"></p>
+    <button class="primary" value="ok">Sign in</button>
+  </form>
+</dialog>
+
+<script type="module" src="/platform-classic/js/main.js"></script>
+</body>
+</html>

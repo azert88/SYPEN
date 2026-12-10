@@ -1,0 +1,56 @@
+/* EnergyMind platform: design tokens (docs/superpowers/specs/2026-11-22-platform-design.md section 4).
+   A distribution utility's mimic board: drawn on vellum, each colour carries one meaning everywhere. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/platform-classic/fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/platform-classic/fonts/source-serif-4-latin.woff2") format("woff2");
+  font-weight: 200 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/platform-classic/fonts/source-serif-4-latin-italic.woff2") format("woff2");
+  font-weight: 200 900; font-style: italic; font-display: swap;
+}
+
+:root {
+  /* palette: one meaning per colour */
+  --vellum: #EDF0EA;      /* the drawing paper */
+  --ink: #16232D;         /* text and drawn conductors */
+  --cable: #2F6690;       /* the grid: lines, buses, the graph */
+  --probe: #C98A00;       /* the agent is looking here */
+  --fault: #C0392B;       /* violated law, alarm, ruled-out cause */
+  --held: #2E7D4F;        /* verified law, supported cause, approved */
+  --human: #6A4C93;       /* a person decides */
+
+  /* derived tints (the same hues, never new meanings) */
+  --sheet: #F6F8F4;
+  --rule: #C9D0C6;
+  --ink-2: #4A5862;
+  --ink-3: #75828A;
+  --cable-tint: #DCE6EE;
+  --probe-tint: #F5E7C2;
+  --fault-tint: #F3D9D5;
+  --held-tint: #D6EADC;
+  --human-tint: #E4DDF0;
+
+  /* type: Archivo for the interface, Source Serif 4 only for the agent's own words */
+  --ui: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --voice: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --fs-0: 12.5px;
+  --fs-1: 14px;
+  --fs-2: 16px;
+  --fs-3: 20px;
+  --fs-4: 26px;
+  --fs-5: 34px;
+
+  /* space: a 4 px rhythm */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+
+  --radius-control: 6px;
+  --radius-sheet: 2px;
+}

@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "topology_snapshot_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Topology Snapshot Id"
+    },
+    "scope_token": {
+      "title": "Scope Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "scope_token"
+  ],
+  "title": "AssetContextRequest",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/asset_context_request.json",
+  "x-contract-version": "2.7.0"
+}

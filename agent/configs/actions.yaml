@@ -1,0 +1,154 @@
+# The concrete, field-useful actions the agent may propose, what each one answers, the evidence that must be on file
+# before it is proposed, the value model that prices it, and the work order it opens when a person approves it.
+# Versioned: the content hash of this file and value.yaml is pinned in each investigation (like policy.yaml, agent.yaml).
+# Authority, expiry and "mutates an asset" stay in policy.yaml (the single source of truth); this file never grants any.
+# Texts (titles, roles, work-order sentences, checklist steps) live in locales/<lang>.yaml under `actions` and
+# `work_order`; this file holds only their keys. Numbers come from the evidence; the money parameters from value.yaml.
+#
+# select:   when the field planner may ADD the action to a proposal. `status`: the cause must be `supported` or merely
+#           `live` (open or supported). Per cause, `requires_any` / `requires_all` list observations that must be on
+#           file, each citing its evidence id: {law: ID, status: violated|verified}, {check: ID, outcome: X},
+#           {footprint: [outcomes]}. `exclusive`: the answered cause must be the only live cause (the contract refuses
+#           an asset-mutating action while several causes are open).
+# value:    cause -> value model of coordination/value.py that prices the action for that cause. Without an entry the
+#           value is reported as not computable, never as a guess.
+# value_keys: value model -> the quantity it measures. Two actions priced by models with the same key (the crew and the
+#           customer notice both price the same outage's customer-minutes; a billing review and a security check both price
+#           the same billing gap) deliver that quantity ONCE: the scorecard's value_delivered counts each (case, key) once,
+#           however many of those actions are approved. A model without a key is its own quantity.
+# work_order: who (role key), where (the node of the action), due_minutes after the approval, checklist (step keys).
+name: actions-1
+
+ranking:
+  max_actions: 4             # ranked actions attached to one proposal (contract ceiling 4)
+
+actions:
+  dispatch_crew:
+    select:
+      status: supported
+      causes:
+        outage:
+          requires_any:
+            - {footprint: [footprint_single, footprint_several, footprint_zone]}
+            - {law: L6_branch_kvl, status: violated}
+        service_connection_fault:
+          requires_any:
+            - {law: L6_branch_kvl, status: violated}
+            - {law: L7_voltage_sensitivity, status: violated}
+        transformer_overload:
+          requires_any:
+            - {law: L12_thermal_loading, status: violated}
+    value:
+      outage: outage_customer_minutes
+      service_connection_fault: outage_customer_minutes
+      transformer_overload: overload_exposure
+    work_order: {who: field_crew, due_minutes: 240,
+                 checklist: [confirm_on_site, secure_area, locate_fault, restore_supply, report_cause]}
+
+  notify_customers:
+    select:
+      status: supported
+      causes:
+        outage:
+          requires_all:
+            - {footprint: [footprint_single, footprint_several, footprint_zone]}
+    value:
+      outage: outage_customer_minutes
+    work_order: {who: customer_service, due_minutes: 120,
+                 checklist: [list_affected, send_notice, give_restoration_status, log_contacts]}
+
+  billing_review:
+    select:
+      status: live
+      causes:
+        falsified_reporting: &billing_evidence
+          requires_any:
+            - {law: L4_zone_balance_p, status: violated}
+            - {check: check_meter_agreement, outcome: meters_disagree}
+            - {check: feeder_power_balance, outcome: balance_broken}
+        sensor_bias: *billing_evidence
+        sensor_drift: *billing_evidence
+        sensor_scale: *billing_evidence
+        frozen_or_dropout: *billing_evidence
+        delay_or_replay: *billing_evidence
+    value:
+      falsified_reporting: billing_gap_tnd
+      sensor_bias: billing_gap_tnd
+      sensor_drift: billing_gap_tnd
+      sensor_scale: billing_gap_tnd
+      frozen_or_dropout: billing_gap_tnd
+      delay_or_replay: billing_gap_tnd
+    work_order: {who: billing_office, due_minutes: 10080,
+                 checklist: [pull_register_history, compare_second_meter, estimate_unbilled, decide_correction, record_decision]}
+
+  security_check:
+    select:
+      status: live
+      causes:
+        falsified_reporting:
+          requires_any:
+            - {check: check_meter_agreement, outcome: meters_disagree}
+            - {check: feeder_power_balance, outcome: balance_broken}
+            - {law: L4_zone_balance_p, status: violated}
+    value:
+      falsified_reporting: billing_gap_tnd
+    work_order: {who: metering_security, due_minutes: 1440,
+                 checklist: [inspect_seals, check_enclosure, compare_registers, check_communication, record_findings]}
+
+  relief_plan:
+    select:
+      status: supported
+      causes:
+        transformer_overload:
+          requires_any:
+            - {law: L12_thermal_loading, status: violated}
+    value:
+      transformer_overload: overload_exposure
+    work_order: {who: operations_planner, due_minutes: 120,
+                 checklist: [list_pv_battery_houses, hold_on_battery, advise_load_shift, watch_loading, release_plan]}
+
+  remote_meter_restart:
+    select:
+      status: supported
+      exclusive: true
+      causes:
+        frozen_or_dropout:
+          requires_any:
+            - {check: frozen_run, outcome: frozen_confirmed}
+            - {law: L18_data_completeness, status: violated}
+        delay_or_replay:
+          requires_any:
+            - {check: replay_match, outcome: replay_confirmed}
+    value:
+      frozen_or_dropout: meter_misbilling_kwh
+      delay_or_replay: meter_misbilling_kwh
+    work_order: {who: metering_operator, due_minutes: 480,
+                 checklist: [confirm_meter_online, send_restart, check_fresh_readings, rollback_if_silent]}
+
+  # the generic actions: no selection rule here (the case builder proposes them); a work order and, where a model applies,
+  # a value
+  request_inspection:
+    work_order: {who: field_inspector, due_minutes: 1440,
+                 checklist: [go_to_site, measure_on_site, compare_with_remote, report_finding]}
+
+  recalibrate_meter:
+    value:
+      sensor_bias: meter_misbilling_kwh
+      sensor_drift: meter_misbilling_kwh
+      sensor_scale: meter_misbilling_kwh
+    work_order: {who: metering_operator, due_minutes: 480,
+                 checklist: [record_constants, apply_correction, verify_against_second_meter, rollback_if_worse]}
+
+  isolate_load:
+    work_order: {who: field_crew, due_minutes: 120,
+                 checklist: [confirm_precondition, open_supply, verify_isolation, record_rollback]}
+
+value_keys:
+  outage_customer_minutes: outage_customer_minutes
+  billing_gap_tnd: billing_gap          # the same unbilled energy, in dinars ...
+  meter_misbilling_kwh: billing_gap     # ... or in kWh: one gap, counted once whichever action prices it
+  overload_exposure: overload_exposure
+
+# the value the case itself delivers without any action: the benign event told apart from a fault (no dispatch needed)
+case_value:
+  benign_separated: avoided_truck_roll

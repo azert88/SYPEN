@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnergyMind Operator</title>
+<link rel="stylesheet" href="/operator/operator.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><strong>EnergyMind</strong> <span>operator</span></div>
+  <label class="key">Operator key <input id="key" type="password" autocomplete="off" placeholder="paste your key"></label>
+  <span id="conn" class="pill muted">not connected</span>
+</header>
+<main class="layout">
+  <section class="queue" aria-label="Incident queue">
+    <h2>Incidents <span class="hint">waiting for you first</span></h2>
+    <ul id="queue" class="rows"><li class="empty">Enter your operator key to load the queue.</li></ul>
+  </section>
+  <section class="detail" id="detail" aria-live="polite">
+    <p class="empty">Select an incident.</p>
+  </section>
+</main>
+<script src="/operator/operator.js"></script>
+</body>
+</html>

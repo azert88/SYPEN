@@ -1,0 +1,17 @@
+{
+  "window_id": "W44",
+  "node_id": "H12",
+  "start": "2026-07-14T17:00:00Z",
+  "end": "2026-07-14T17:15:00Z",
+  "rows": 1,
+  "channels": [
+    "v",
+    "i",
+    "p",
+    "q",
+    "s",
+    "pf"
+  ],
+  "content_hash": "sha256:2361ecde57ebc43f5434de3083662868b2402e0fb97e4ca94226f18e34bb6c3a",
+  "dataset": "dataset-1:d45e1efa0d98"
+}

@@ -1,0 +1,4 @@
+# The simulated inspector (design 2026-11-27, 5.5): an approved inspection is reported after delay_s; open tickets are
+# looked at every poll_s. The finding is labelled "simulated" everywhere it is shown.
+delay_s: 90
+poll_s: 10

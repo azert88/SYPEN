@@ -1,0 +1,61 @@
+# The ML teammate's v3 dataset (teammate repo commit ed34ccd): the same SimBench feeder and 13 houses as dataset.yaml,
+# 2018 at 15 min, 492 injected events, and a MEASURED transformer meter. It states only what differs from dataset.yaml.
+# Set up once with `python -m energymind_services.data.v3_setup --from <dataset dir>` (copies into services/data/v3).
+extends: dataset.yaml
+name: dataset-v3
+detector_runtime: detector_runtime_v3.yaml   # the v3 detector (configs/detector_runtime.yaml runs v4's)
+source:
+  kaggle: null              # the published link is an open question for the user (spec section 8)
+  url: null
+  archive_sha256: null
+  teammate_commit: ed34ccd
+layout:
+  root: data/v3                                       # EMS_DATA_ROOT overrides
+  measured_dir: 1_data_with_anomalies/houses          # what the checks and the detector may read
+  ground_truth_dir: 3_clean_data_without_anomalies/houses   # benchmark / tolerance learning ONLY, never a check
+  inventory: house_inventory.csv                      # built by v3_setup from the feeder inventory + v3 PV/battery sizes
+  boundary_file: 1_data_with_anomalies/transformer.csv
+  bus_voltage: null                                   # the boundary meter is measured: no power-flow view is needed
+  transformer: null
+  meter_calibration: meter_calibration.json        # the published WPuQ meter model v3 was built on (copied by v3_setup)
+replay:
+  anchor: "2018-02-12T00:00:00+01:00"
+  live_range: {from: "2018-02-12T00:00", to: "2018-02-26T00:00"}    # v3 test block 3: data the model never trained on
+channels:
+  map:                      # added to the default map
+    pv_energy:       {column: E_PV_kWh, channel: pv_energy, phase: total, unit: Wh, kind: register, scale: 1000}
+    grid_available:  {column: grid_available, channel: grid_available, phase: total, unit: "1", kind: instantaneous}
+    soc:             {column: battery_soc_percent, channel: soc, phase: total, unit: "1", kind: instantaneous, scale: 0.01}
+    batt_v:          {column: battery_voltage_v, channel: batt_v, phase: total, unit: V, kind: instantaneous}
+    batt_i:          {column: battery_current_a, channel: batt_i, phase: total, unit: A, kind: instantaneous}
+    p_charge:        {column: battery_charge_power_w, channel: p_charge, phase: total, unit: W}
+    p_discharge:     {column: battery_discharge_power_w, channel: p_discharge, phase: total, unit: W}
+    backup_demand:   {column: backup_load_demand_w, channel: backup_demand, phase: total, unit: W}
+    backup_served:   {column: backup_load_served_w, channel: backup_served, phase: total, unit: W}
+    unmet_backup:    {column: unmet_backup_demand_w, channel: unmet_backup, phase: total, unit: W}
+    backup_mode:     {column: backup_mode_active, channel: backup_mode, phase: total, unit: "1", kind: instantaneous}
+    inverter_out:    {column: inverter_ac_output_w, channel: inverter_out, phase: total, unit: W}
+  # transfer_switch_status (GRID/BATTERY) and inverter_status (inverting, ...) are text in v3: not served as channels;
+  # battery_capacity_kwh / battery_energy_kwh are equipment state already stated by the inventory
+# Paths a source may never open: v3 keeps labels, events and its split calendar in 2_labels.
+never_read: ["**/2_labels/**", "*anomaly_events*", "*split_calendar*", "*anomaly_types*"]
+# The transformer also feeds other feeders (other_feeders_P_kw, ~78 % of its power): this feeder's boundary power is
+# the transformer's minus theirs. Their reactive power is not published, so q is NOT declared (L5 says unsupported).
+boundary:
+  simulated: []
+  map:
+    v:       {column: transformer_U_pu, channel: v, phase: total, unit: V, scale: 230}
+    p:       {column: transformer_P_kw, minus: other_feeders_P_kw, channel: p, phase: total, unit: W, scale: 1000}
+    loading: {column: transformer_loading_percent, channel: loading, phase: total, unit: "1", scale: 0.01}
+calibration:
+  dir: data/work/calibration-v3
+  trim_mad_k: null          # learned on the clean view (dataset_v3_clean.yaml): no injected event to trim
+# BENCHMARK ONLY: how the scoring scripts read this source's labels (benchmark/v3_labels.py); no service reads them
+labels:
+  kind: v3
+# BENCHMARK ONLY (benchmark/truth.py): the true loads of the power flow, from the clean view. v3's P_TOT is net of PV.
+ground_truth:
+  p_load: P_TOT
+  q: Q_TOT
+  pv: P_PV_W
+  p_net_of_pv: true

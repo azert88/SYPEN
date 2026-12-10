@@ -1,0 +1,3 @@
+150 features, data built in 7s (train 73,620 balanced rows, val 69,888, test 69,888)
+temperature T = 1.016: top-label ECE 0.0170 -> 0.0179, NLL 0.2575 -> 0.2574, val macro F1 0.6579 -> 0.6593 -> not retained
+abstention band delta = 0.25 (largest within the 2% review budget): 1.77% of rows to review, of which 36% truly anomalous and 14% hard negatives | macro F1 on decided rows 0.6627 vs 0.6579 on all rows

@@ -1,0 +1,29 @@
+# The ML teammate's v4 dataset (dtstfinal/data): the same SimBench feeder, 13 houses, 14 anomaly types, 26 two-week
+# blocks and test blocks 3/9/16/22 as v3, with harder injection (998 events: 544 faults, 454 HARD NEGATIVES, normal
+# events that look like faults) and two reference readings per house (05_references: a second, check meter; on PV
+# houses an irradiance and module-temperature sensor). Laid out exactly like v3 by
+# `python -m energymind_services.data.v4_setup --from <dtstfinal/data> --clean <Cleandt/_baseline_measured_with_battery>`
+# (copies into services/data/v4), so every reader of v3 reads it unchanged. It states only what differs from v3.
+extends: dataset_v3.yaml
+name: dataset-v4
+detector_runtime: detector_runtime.yaml       # the v4 detector (the teammate's improve_xgb final model)
+source:
+  teammate_commit: null       # delivered as a folder (dtstfinal), not a commit
+layout:
+  root: data/v4                                       # EMS_DATA_ROOT overrides
+  references_dir: references                         # the check meter and roof sensor: measurements, readable live
+replay:
+  anchor: "2018-02-12T00:00:00+01:00"
+  live_range: {from: "2018-02-12T00:00", to: "2018-02-26T00:00"}    # v4 test block 3: data the model never trained on
+channels:
+  map:                      # added to v3's map: the house's reference readings (layout.references_dir)
+    # the check meter's energy per 15-min step (kWh) as its mean power (W), beside the main meter's p
+    meter2:       {column: check_meter_energy_kwh, channel: meter2, phase: total, unit: W, scale: 4000}
+    irradiance:   {column: irradiance_w_m2, channel: irradiance, phase: total, unit: "1", kind: instantaneous}
+    module_temp:  {column: module_temp_c, channel: module_temp, phase: total, unit: "1", kind: instantaneous}
+# the planned-maintenance calendar (an operational record, not a label): services/scripts/build_maintenance_calendar.py
+operations:
+  maintenance_calendar: data/work/operations/maintenance_calendar.csv
+calibration:
+  dir: data/work/calibration-v4
+  trim_mad_k: null

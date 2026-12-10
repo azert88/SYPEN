@@ -1,0 +1,65 @@
+best_iter 369 rounds run 369
+
+=== val-Oct(cal, optimistic)  n=38697  anomalies=3.78%
+logloss raw 0.0139 -> calibrated 0.0120; ECE raw 0.0006 -> cal 0.0002
+PR-AUC  meas 0.964  phys 1.000  any-anomaly 0.972
+                     precision    recall  f1-score   support
+
+             normal      0.998     1.000     0.999     37236
+measurement_problem      0.998     0.941     0.969      1184
+     physical_event      1.000     1.000     1.000       277
+
+           accuracy                          0.998     38697
+          macro avg      0.999     0.980     0.989     38697
+       weighted avg      0.998     0.998     0.998     38697
+
+[[37234     2     0]
+ [   70  1114     0]
+ [    0     0   277]]
+
+=== TEST  n=76119  anomalies=2.29%
+logloss raw 0.0054 -> calibrated 0.0060; ECE raw 0.0007 -> cal 0.0014
+PR-AUC  meas 0.970  phys 1.000  any-anomaly 0.981
+                     precision    recall  f1-score   support
+
+             normal      0.999     1.000     1.000     74375
+measurement_problem      0.994     0.950     0.971      1165
+     physical_event      1.000     1.000     1.000       579
+
+           accuracy                          0.999     76119
+          macro avg      0.998     0.983     0.990     76119
+       weighted avg      0.999     0.999     0.999     76119
+
+[[74368     7     0]
+ [   58  1107     0]
+ [    0     0   579]]
+
+TEST detection rate by anomaly_type (pred != normal):
+battery_charge_failure       1.000
+battery_discharge_failure    1.000
+localized_grid_outage        1.000
+meter_bias                   0.998
+meter_drift                  0.874
+meter_dropout                1.000
+meter_frozen                 0.989
+normal                       0.000
+pv_partial_shading           1.000
+sustained_undervoltage       1.000
+transformer_overload         1.000
+
+Top 15 gain:
+ P_residual_rel                 0.265
+network_U_pu_min               0.141
+P_resid_rel_mean_8             0.078
+network_U_pu_mean              0.074
+S_pq_residual                  0.073
+U_mean                         0.067
+P_residual_W                   0.058
+charge_deficit_w               0.044
+U_pu                           0.027
+PF_TOT                         0.019
+PF_2                           0.015
+battery_soc_percent            0.014
+P_resid_rel_trend_96           0.013
+transformer_loading_percent    0.011
+U_1                            0.009

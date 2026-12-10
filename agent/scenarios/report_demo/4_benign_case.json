@@ -1,0 +1,16 @@
+{
+  "kind": "scenario",
+  "house": "house_02",
+  "at": "2018-07-10T12:30:00+01:00",
+  "fault": {
+    "type": "benign_pv_ramp",
+    "severity": 0.6,
+    "duration_min": 90
+  },
+  "language": "en",
+  "expect": {
+    "no_auto_repair": true,
+    "true_family_kept": true,
+    "max_checks": 3
+  }
+}

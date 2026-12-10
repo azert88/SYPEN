@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "ToolName": {
+      "enum": [
+        "get_asset_context",
+        "get_evidence",
+        "run_supported_check",
+        "simulate_hypothesis",
+        "retrieve_cases",
+        "propose_action",
+        "evaluate_laws"
+      ],
+      "title": "ToolName",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One line of the investigation trace (audited).",
+  "properties": {
+    "tool": {
+      "$ref": "#/$defs/ToolName"
+    },
+    "request_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Request Hash",
+      "type": "string"
+    },
+    "response_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Response Hash"
+    },
+    "evidence_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evidence Id"
+    },
+    "status": {
+      "pattern": "^(ok|unsupported|denied|timeout|error)$",
+      "title": "Status",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "tool",
+    "request_hash",
+    "status",
+    "started_at",
+    "duration_ms"
+  ],
+  "title": "ToolCallRecord",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/tool_call_record.json",
+  "x-contract-version": "2.7.0"
+}

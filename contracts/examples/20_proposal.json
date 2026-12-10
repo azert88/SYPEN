@@ -1,0 +1,136 @@
+{
+  "schema_version": "proposal/2",
+  "proposal_id": "P17-3-a",
+  "incident_id": "I17",
+  "incident_version": 3,
+  "evidence_version": "sha256:2e2acb4dfd5ddca8eb43097e0dbd87ff0a840047653b38f9d10f64caa1c37013",
+  "verdict_label": "unresolved",
+  "confidence": 0.45,
+  "calibration_id": "cal-1",
+  "prediction_set": null,
+  "confidence_components": null,
+  "hypotheses": [
+    {
+      "kind": "grid_voltage_event",
+      "channel": null,
+      "status": "eliminated",
+      "supporting_evidence_ids": [],
+      "contradicting_evidence_ids": [
+        "E94",
+        "E93"
+      ],
+      "note": "voisins et compteur amont normaux"
+    },
+    {
+      "kind": "sensor_bias",
+      "channel": "v",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "E92"
+      ],
+      "contradicting_evidence_ids": [],
+      "note": ""
+    },
+    {
+      "kind": "service_connection_fault",
+      "channel": null,
+      "status": "open",
+      "supporting_evidence_ids": [
+        "E92"
+      ],
+      "contradicting_evidence_ids": [],
+      "note": ""
+    }
+  ],
+  "checks_run": [
+    {
+      "check_id": "neighbour_voltage_consistency",
+      "evidence_id": "E94",
+      "outcome": "neighbours_normal"
+    }
+  ],
+  "retrieved_case_ids": [
+    "C09"
+  ],
+  "affected_assets": [
+    "H12/meter/v"
+  ],
+  "evidence_ids": [
+    "E92",
+    "E93",
+    "E94"
+  ],
+  "contradiction_ids": [],
+  "missing": [
+    "terminal_voltage"
+  ],
+  "proposed_actions": [
+    {
+      "action": "flag_sample",
+      "scope": {
+        "node_id": "H12",
+        "channels": [
+          "v"
+        ],
+        "feeder_id": null
+      },
+      "params": {
+        "window_start": "2026-07-14T17:00:00+00:00",
+        "window_end": "2026-07-14T17:15:00+00:00"
+      },
+      "rationale": "Lectures de tension suspectes ; marquage réversible.",
+      "action_hash": "sha256:7542db26b96c30df8e8fc475f69d29f34f1ab11dce8959205d266d3dfa5185e1",
+      "expires_at": "2026-07-14T18:15:30Z"
+    },
+    {
+      "action": "request_inspection",
+      "scope": {
+        "node_id": "H12",
+        "channels": [],
+        "feeder_id": null
+      },
+      "params": {
+        "reason_code": "bias_vs_service_fault"
+      },
+      "rationale": "Seule une mesure aux bornes sépare biais capteur et défaut de branchement.",
+      "action_hash": "sha256:4b7b66579791625bf55c06097aaaaafd00cd940e146e5fe205e547ce16b42c1a",
+      "expires_at": "2026-07-15T17:15:30Z"
+    }
+  ],
+  "recommended_check": "on_site_terminal_voltage",
+  "escalation_reason": "ambiguous_hypotheses",
+  "weighed": null,
+  "ranked_actions": [],
+  "case_value": null,
+  "explanation": {
+    "text": "La tension de H12 est basse alors que les voisins (229,4 V) et le compteur amont sont normaux : un creux réseau est exclu. Un biais du capteur et un défaut de branchement restent possibles ; une mesure aux bornes est nécessaire. Recalibrage non proposé.",
+    "language": "fr",
+    "claims": [
+      {
+        "claim": "tension des voisins normale",
+        "evidence_id": "E94",
+        "values": [
+          {
+            "name": "neighbour_voltage",
+            "value": 229.4,
+            "unit": "V"
+          }
+        ]
+      },
+      {
+        "claim": "compteur amont normal",
+        "evidence_id": "E93",
+        "values": []
+      }
+    ],
+    "generator": "llm",
+    "claim_check": "passed",
+    "llm_model": "openai/gpt-oss-120b",
+    "prompt_version": "explain-v1"
+  },
+  "status": "unresolved",
+  "agent_version": "investigator-0.1.0",
+  "workflow_version": "wf-1",
+  "trace_id": "T-I17-3",
+  "created_at": "2026-07-14T17:15:30Z"
+}

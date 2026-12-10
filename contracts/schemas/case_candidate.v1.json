@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "HypothesisKind": {
+      "description": "Closed list of causes the investigation can reason about.",
+      "enum": [
+        "grid_voltage_event",
+        "outage",
+        "demand_change",
+        "service_connection_fault",
+        "phase_imbalance",
+        "sensor_bias",
+        "sensor_drift",
+        "sensor_scale",
+        "sensor_noise",
+        "frozen_or_dropout",
+        "delay_or_replay",
+        "falsified_reporting",
+        "benign_new_load",
+        "benign_pv_ramp",
+        "transformer_overload",
+        "pv_underperformance",
+        "battery_charge_failure",
+        "battery_discharge_failure",
+        "model_mismatch"
+      ],
+      "title": "HypothesisKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Reduced card proposed for sharing. No house id, no timestamp (docs/SHARED_LEARNING.md).",
+  "properties": {
+    "candidate_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "outcome_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Outcome Id",
+      "type": "string"
+    },
+    "equipment_class": {
+      "title": "Equipment Class",
+      "type": "string"
+    },
+    "verified_cause": {
+      "$ref": "#/$defs/HypothesisKind"
+    },
+    "supported_checks": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "title": "Supported Checks",
+      "type": "array"
+    },
+    "proposed_scope": {
+      "description": "e.g. 'epoch:2026-Q4/equipment:meter_1ph'",
+      "title": "Proposed Scope",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "origin": {
+      "default": "reviewed",
+      "description": "2.6.0: where the verified cause came from; shown on the card",
+      "enum": [
+        "reviewed",
+        "simulated_inspection",
+        "check_confirmed",
+        "weighed"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "signature": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "standardised, rounded numerical signature (report Table 17); keys never contain an asset id or a timestamp (2.1.0)",
+      "title": "Signature",
+      "type": "object"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "outcome_id",
+    "equipment_class",
+    "verified_cause",
+    "proposed_scope",
+    "expires_at"
+  ],
+  "title": "CaseCandidate",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/case_candidate.json",
+  "x-contract-version": "2.7.0"
+}

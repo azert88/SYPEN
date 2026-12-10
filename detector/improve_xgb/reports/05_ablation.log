@@ -1,0 +1,22 @@
+150 features, data built in 35s (train 73,620 balanced rows, val 69,888, test 69,888)
+best version          : val macro F1 0.6579 | FA/house-day 0.930
+without the 10 columns: val macro F1 0.5856 | FA/house-day 0.688
+dropped: ['ref_meter_lr_1h', 'ref_meter_lr_24h', 'ref_meter_lr_7d', 'ref_meter_lr_abs_24h', 'ref_meter_lr_24h_vs_1d', 'ref_meter_lr_24h_vs_3d', 'ref_meter_lr_24h_vs_7d', 'inverter_status_code', 'transformer_loading_percent', 'battery_I_consistency']
+
+type                           full  ablated   delta  expected to depend on
+localized_grid_outage         0.982    0.982  +0.000  -
+sustained_undervoltage        0.759    0.768  +0.009  -
+transformer_overload          0.937    0.933  -0.005  transformer_loading_percent
+battery_charge_failure        0.751    0.888  +0.137  inverter / battery channels
+battery_discharge_failure     0.335    0.368  +0.033  inverter / battery channels
+pv_partial_shading            0.425    0.548  +0.123  -
+meter_frozen                  0.523    0.453  -0.070  ref_meter_*
+meter_dropout                 0.659    0.649  -0.010  -
+meter_drift                   0.377    0.000  -0.377  ref_meter_*
+meter_noise                   0.788    0.775  -0.014  ref_meter_*
+meter_bias_current            0.280    0.000  -0.280  ref_meter_*
+voltage_sensor_fault          0.863    0.770  -0.092  -  <- drop on a type with NO physical link to the removed columns
+falsified_under_report        0.618    0.190  -0.428  ref_meter_*
+falsified_replay              0.912    0.876  -0.036  -
+
+verdict: possible shortcut: unexpected drop on ['voltage_sensor_fault']

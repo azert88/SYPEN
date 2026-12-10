@@ -1,0 +1,13 @@
+# The view the testbed's law tolerances and check thresholds are learned on: v4's CLEAN folder, unchanged
+# (dataset_v4_clean.yaml: 3_clean_data_without_anomalies, with the spans its injected events touch never sampled).
+#
+# Why not the testbed's own readings: they hold only 168 days (the test blocks and their history) and carry the
+# scenarios' faults, so a tolerance learned there would be learned on the very faults the jury is about to watch. The
+# clean view covers January to August with no fault in it. The learning input is therefore identical to v4's: this file
+# only gives the result its own directory (a source never borrows another's calibration), and `scripts/up.ps1 | up.sh`
+# copy calibration-v4 over instead of learning it a second time when it already exists.
+extends: dataset_v4_clean.yaml
+name: dataset-testbed-clean
+calibration:
+  dir: data/work/calibration-testbed
+  trim_mad_k: null

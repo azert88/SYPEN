@@ -1,0 +1,37 @@
+# The jury testbed: easy / medium / hard houses cut from v4's TEST blocks, stored in the compose PostgreSQL (database
+# energymind, schema `testbed`) and read through `PostgresSource`. Built by
+# `python detector/training/scripts/16_build_testbed.py` and loaded by `python scripts/db/load_testbed.py`
+# (`scripts/up.ps1 -Dataset testbed` does both). Select it like any dataset:
+#
+#     EMS_DATASET_CONFIG=configs/dataset_testbed.yaml          (the services)
+#     EM_STACK_DATASET_CONFIG=configs/dataset_testbed.yaml     (agent/scripts/run_stack.py)
+#     EM_DATASET=testbed|v4  ->  configs/dataset_{name}.yaml    (up.ps1 / up.sh: `data/datasets.py` is the one mapping)
+#
+# Everything v4 states stays (the houses, the channel map, the v4 detector over RAW readings, the check meter and roof
+# sensor); only the source of the readings and the live range change. The inventory and the meter model are still read
+# from layout.root (equipment facts, not measurements).
+extends: dataset_v4.yaml
+name: dataset-testbed
+detector_report: v4     # cut from v4's test blocks and scored by the v4 detector: its test report is v4_test.json
+measured:
+  format: postgres
+  postgres:
+    readings: testbed.readings            # schema-qualified: an unqualified name would follow the search path
+    boundary: testbed.boundary
+    houses: testbed.houses
+    dsn_role: em_app                      # the role every service but the inspection service connects with
+    reference_columns: [check_meter_energy_kwh, irradiance_w_m2, module_temp_c]
+# R10, added to v4's list (a child may only add): the truth lives in the schema testbed_truth, which em_inspector alone reads
+never_read: ["testbed_truth.*", "*testbed_truth*"]
+replay:
+  anchor: "2018-02-12T00:00:00+01:00"
+  # the stream's range: the four v4 test blocks (3, 9, 16, 22), data the detector never trained on. `blocks` are the
+  # contiguous runs inside it: a stream never crosses the gap between two of them (the testbed holds no row there).
+  live_range: {from: "2018-02-12T00:00", to: "2018-11-19T00:00"}
+  blocks:
+    - {block: 3,  from: "2018-02-12T00:00", to: "2018-02-26T00:00"}
+    - {block: 9,  from: "2018-05-07T00:00", to: "2018-05-21T00:00"}
+    - {block: 16, from: "2018-08-13T00:00", to: "2018-08-27T00:00"}
+    - {block: 22, from: "2018-11-05T00:00", to: "2018-11-19T00:00"}
+calibration:
+  dir: data/work/calibration-testbed      # learned on the CLEAN view (dataset_testbed_clean.yaml), see there

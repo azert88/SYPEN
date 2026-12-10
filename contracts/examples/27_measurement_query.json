@@ -1,0 +1,16 @@
+{
+  "meter_ids": [
+    "meter:H12",
+    "meter:J1",
+    "meter:H11"
+  ],
+  "channels": [
+    "v",
+    "p",
+    "q"
+  ],
+  "start": "2026-07-14T15:00:00Z",
+  "end": "2026-07-14T17:15:00Z",
+  "scope_token": "scope.H12.feeder-F1.demo",
+  "max_points": 20000
+}

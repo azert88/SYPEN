@@ -1,0 +1,763 @@
+{
+  "asset": {
+    "asset_id": "H12",
+    "asset_type": "house",
+    "bus_id": "b9",
+    "phase_connection": "3PH",
+    "feeder_id": "F1",
+    "zone_id": "Z-J1",
+    "equipment_class": "smart-3ph",
+    "contracted_kw": 12.0,
+    "breaker_a": 40.0,
+    "pv_kwp": null,
+    "inverter_kva": null,
+    "battery_kwh": null,
+    "load_model": {
+      "z_percent": 40.0,
+      "i_percent": 20.0,
+      "p_percent": 40.0
+    },
+    "latitude": 36.81,
+    "longitude": 10.18,
+    "provenance": {
+      "source": "inventory",
+      "inferred": false,
+      "uncertainty": null
+    }
+  },
+  "meters": [
+    {
+      "meter_id": "meter:H12",
+      "location": {
+        "asset_id": "H12",
+        "bus_id": null,
+        "branch_id": null
+      },
+      "role": "customer",
+      "direction": "import_positive",
+      "channels": [
+        {
+          "channel": "v",
+          "phase": "L1",
+          "unit": "V",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "v",
+          "phase": "L2",
+          "unit": "V",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "v",
+          "phase": "L3",
+          "unit": "V",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "i",
+          "phase": "L1",
+          "unit": "A",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "i",
+          "phase": "L2",
+          "unit": "A",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "i",
+          "phase": "L3",
+          "unit": "A",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "p",
+          "phase": "L1",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "p",
+          "phase": "L2",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "p",
+          "phase": "L3",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "q",
+          "phase": "L1",
+          "unit": "var",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "q",
+          "phase": "L2",
+          "unit": "var",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "q",
+          "phase": "L3",
+          "unit": "var",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "s",
+          "phase": "L1",
+          "unit": "VA",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "s",
+          "phase": "L2",
+          "unit": "VA",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "s",
+          "phase": "L3",
+          "unit": "VA",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "e_import",
+          "phase": "total",
+          "unit": "Wh",
+          "kind": "register",
+          "net_of_pv": false,
+          "derived_from": []
+        }
+      ],
+      "cadence_s": 60,
+      "meter_class": {
+        "accuracy_percent": 1.0,
+        "q_pf_usable": true
+      },
+      "gateway_id": "gw-7",
+      "clock_source": null,
+      "firmware": null,
+      "provenance": {
+        "source": "inventory",
+        "inferred": false,
+        "uncertainty": null
+      }
+    },
+    {
+      "meter_id": "meter:J1",
+      "location": {
+        "asset_id": null,
+        "bus_id": "b4",
+        "branch_id": "L4-1"
+      },
+      "role": "junction",
+      "direction": "import_positive",
+      "channels": [
+        {
+          "channel": "v",
+          "phase": "L1",
+          "unit": "V",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "p",
+          "phase": "total",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "q",
+          "phase": "total",
+          "unit": "var",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        }
+      ],
+      "cadence_s": 60,
+      "meter_class": null,
+      "gateway_id": "gw-2",
+      "clock_source": null,
+      "firmware": null,
+      "provenance": {
+        "source": "inventory",
+        "inferred": false,
+        "uncertainty": null
+      }
+    },
+    {
+      "meter_id": "meter:H11",
+      "location": {
+        "asset_id": "H11",
+        "bus_id": null,
+        "branch_id": null
+      },
+      "role": "customer",
+      "direction": "import_positive",
+      "channels": [
+        {
+          "channel": "v",
+          "phase": "L1",
+          "unit": "V",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "v",
+          "phase": "L2",
+          "unit": "V",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "v",
+          "phase": "L3",
+          "unit": "V",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "i",
+          "phase": "L1",
+          "unit": "A",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "i",
+          "phase": "L2",
+          "unit": "A",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "i",
+          "phase": "L3",
+          "unit": "A",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "p",
+          "phase": "L1",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "p",
+          "phase": "L2",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "p",
+          "phase": "L3",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "q",
+          "phase": "L1",
+          "unit": "var",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "q",
+          "phase": "L2",
+          "unit": "var",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "q",
+          "phase": "L3",
+          "unit": "var",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "s",
+          "phase": "L1",
+          "unit": "VA",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "s",
+          "phase": "L2",
+          "unit": "VA",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "s",
+          "phase": "L3",
+          "unit": "VA",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        }
+      ],
+      "cadence_s": 60,
+      "meter_class": null,
+      "gateway_id": "gw-7",
+      "clock_source": null,
+      "firmware": null,
+      "provenance": {
+        "source": "inventory",
+        "inferred": false,
+        "uncertainty": null
+      }
+    },
+    {
+      "meter_id": "meter:H13",
+      "location": {
+        "asset_id": "H13",
+        "bus_id": null,
+        "branch_id": null
+      },
+      "role": "customer",
+      "direction": "import_positive",
+      "channels": [
+        {
+          "channel": "v",
+          "phase": "L1",
+          "unit": "V",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "v",
+          "phase": "L2",
+          "unit": "V",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "v",
+          "phase": "L3",
+          "unit": "V",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "i",
+          "phase": "L1",
+          "unit": "A",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "i",
+          "phase": "L2",
+          "unit": "A",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "i",
+          "phase": "L3",
+          "unit": "A",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "p",
+          "phase": "L1",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "p",
+          "phase": "L2",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "p",
+          "phase": "L3",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "q",
+          "phase": "L1",
+          "unit": "var",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "q",
+          "phase": "L2",
+          "unit": "var",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "q",
+          "phase": "L3",
+          "unit": "var",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "s",
+          "phase": "L1",
+          "unit": "VA",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "s",
+          "phase": "L2",
+          "unit": "VA",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "s",
+          "phase": "L3",
+          "unit": "VA",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        },
+        {
+          "channel": "pv",
+          "phase": "total",
+          "unit": "W",
+          "kind": "mean",
+          "net_of_pv": false,
+          "derived_from": []
+        }
+      ],
+      "cadence_s": 60,
+      "meter_class": null,
+      "gateway_id": "gw-8",
+      "clock_source": null,
+      "firmware": null,
+      "provenance": {
+        "source": "inventory",
+        "inferred": false,
+        "uncertainty": null
+      }
+    }
+  ],
+  "boundary": {
+    "meter_id": "meter:J1",
+    "zone_members": [
+      "H11",
+      "H12",
+      "H13"
+    ],
+    "fully_metered": true
+  },
+  "supply_path": [
+    {
+      "branch_id": "L9-6",
+      "type": "line",
+      "from_bus": "b9",
+      "to_bus": "b6",
+      "r_ohm": 0.0207,
+      "x_ohm": 0.008,
+      "length_km": 0.1,
+      "max_i_a": 270.0,
+      "sn_kva": null,
+      "in_service": true,
+      "closed": null,
+      "provenance": {
+        "source": "inventory",
+        "inferred": false,
+        "uncertainty": null
+      }
+    },
+    {
+      "branch_id": "L6-4",
+      "type": "line",
+      "from_bus": "b6",
+      "to_bus": "b4",
+      "r_ohm": 0.0311,
+      "x_ohm": 0.012,
+      "length_km": 0.15,
+      "max_i_a": 270.0,
+      "sn_kva": null,
+      "in_service": true,
+      "closed": null,
+      "provenance": {
+        "source": "inventory",
+        "inferred": false,
+        "uncertainty": null
+      }
+    },
+    {
+      "branch_id": "L4-1",
+      "type": "line",
+      "from_bus": "b4",
+      "to_bus": "b1",
+      "r_ohm": 0.0414,
+      "x_ohm": 0.016,
+      "length_km": 0.2,
+      "max_i_a": 270.0,
+      "sn_kva": null,
+      "in_service": true,
+      "closed": null,
+      "provenance": {
+        "source": "inventory",
+        "inferred": false,
+        "uncertainty": null
+      }
+    },
+    {
+      "branch_id": "TR1",
+      "type": "trafo",
+      "from_bus": "b1",
+      "to_bus": "b0",
+      "r_ohm": 0.0048,
+      "x_ohm": 0.0235,
+      "length_km": null,
+      "max_i_a": null,
+      "sn_kva": 160.0,
+      "in_service": true,
+      "closed": null,
+      "provenance": {
+        "source": "inventory",
+        "inferred": false,
+        "uncertainty": null
+      }
+    }
+  ],
+  "neighbours": [
+    {
+      "asset_id": "H11",
+      "meter_id": "meter:H11",
+      "relation": "SAME_SECTION",
+      "phase": "3PH",
+      "same_zone": true,
+      "r_common_ohm": 0.0773,
+      "x_common_ohm": 0.0515,
+      "electrical_distance_ohm": 0.022,
+      "has_independent_meter": true,
+      "has_pv": false,
+      "pv_kwp": null,
+      "gateway_id": "gw-7",
+      "inferred": false
+    },
+    {
+      "asset_id": "H13",
+      "meter_id": "meter:H13",
+      "relation": "SAME_SECTION",
+      "phase": "3PH",
+      "same_zone": true,
+      "r_common_ohm": 0.0462,
+      "x_common_ohm": 0.0395,
+      "electrical_distance_ohm": 0.056,
+      "has_independent_meter": true,
+      "has_pv": true,
+      "pv_kwp": null,
+      "gateway_id": "gw-8",
+      "inferred": false
+    },
+    {
+      "asset_id": "P7",
+      "meter_id": null,
+      "relation": "SAME_FEEDER",
+      "phase": null,
+      "same_zone": false,
+      "r_common_ohm": null,
+      "x_common_ohm": null,
+      "electrical_distance_ohm": null,
+      "has_independent_meter": false,
+      "has_pv": true,
+      "pv_kwp": null,
+      "gateway_id": null,
+      "inferred": true
+    }
+  ],
+  "zone": {
+    "buses": [
+      {
+        "bus_id": "b1",
+        "vn_kv": 0.4
+      },
+      {
+        "bus_id": "b4",
+        "vn_kv": 0.4
+      },
+      {
+        "bus_id": "b6",
+        "vn_kv": 0.4
+      },
+      {
+        "bus_id": "b9",
+        "vn_kv": 0.4
+      },
+      {
+        "bus_id": "b0",
+        "vn_kv": 20.0
+      }
+    ],
+    "branches": [
+      {
+        "branch_id": "L9-6",
+        "type": "line",
+        "from_bus": "b9",
+        "to_bus": "b6",
+        "r_ohm": 0.0207,
+        "x_ohm": 0.008,
+        "length_km": 0.1,
+        "max_i_a": 270.0,
+        "sn_kva": null,
+        "in_service": true,
+        "closed": null,
+        "provenance": {
+          "source": "inventory",
+          "inferred": false,
+          "uncertainty": null
+        }
+      },
+      {
+        "branch_id": "L6-4",
+        "type": "line",
+        "from_bus": "b6",
+        "to_bus": "b4",
+        "r_ohm": 0.0311,
+        "x_ohm": 0.012,
+        "length_km": 0.15,
+        "max_i_a": 270.0,
+        "sn_kva": null,
+        "in_service": true,
+        "closed": null,
+        "provenance": {
+          "source": "inventory",
+          "inferred": false,
+          "uncertainty": null
+        }
+      },
+      {
+        "branch_id": "L4-1",
+        "type": "line",
+        "from_bus": "b4",
+        "to_bus": "b1",
+        "r_ohm": 0.0414,
+        "x_ohm": 0.016,
+        "length_km": 0.2,
+        "max_i_a": 270.0,
+        "sn_kva": null,
+        "in_service": true,
+        "closed": null,
+        "provenance": {
+          "source": "inventory",
+          "inferred": false,
+          "uncertainty": null
+        }
+      },
+      {
+        "branch_id": "TR1",
+        "type": "trafo",
+        "from_bus": "b1",
+        "to_bus": "b0",
+        "r_ohm": 0.0048,
+        "x_ohm": 0.0235,
+        "length_km": null,
+        "max_i_a": null,
+        "sn_kva": 160.0,
+        "in_service": true,
+        "closed": null,
+        "provenance": {
+          "source": "inventory",
+          "inferred": false,
+          "uncertainty": null
+        }
+      }
+    ],
+    "ext_grids": [
+      {
+        "bus_id": "b0",
+        "vm_pu": 1.0
+      }
+    ],
+    "asset_buses": {
+      "H11": "b6",
+      "H12": "b9",
+      "H13": "b4"
+    }
+  },
+  "topology_snapshot_id": "G44",
+  "snapshot_hash": "sha256:8bfec6d7ec7f492984970ee3daf60aaad5fef25270383a56588660b5e1ccf75d",
+  "valid_from": "2026-06-14T17:00:00Z"
+}

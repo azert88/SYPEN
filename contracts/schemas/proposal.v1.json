@@ -1,0 +1,1064 @@
+{
+  "$defs": {
+    "ActionScope": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "feeder_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feeder Id"
+        }
+      },
+      "required": [
+        "node_id"
+      ],
+      "title": "ActionScope",
+      "type": "object"
+    },
+    "ActionType": {
+      "description": "Mirror of configs/policy.yaml `actions`. policy.yaml is the source of truth.",
+      "enum": [
+        "flag_sample",
+        "advisory_estimate",
+        "quarantine_channel",
+        "request_inspection",
+        "recalibrate_meter",
+        "isolate_load",
+        "dispatch_crew",
+        "notify_customers",
+        "billing_review",
+        "security_check",
+        "relief_plan",
+        "remote_meter_restart"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "ActionValue": {
+      "additionalProperties": false,
+      "properties": {
+        "value_model": {
+          "description": "name in configs/actions.yaml",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Value Model",
+          "type": "string"
+        },
+        "computable": {
+          "title": "Computable",
+          "type": "boolean"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "customer_minutes | kWh | TND | truck_rolls_avoided | peak_loading_pct",
+          "title": "Unit"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        },
+        "tnd_equivalent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ranking aid only; rests on `assumptions`",
+          "title": "Tnd Equivalent"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. 'avoided cost (assumption)'",
+          "title": "Label"
+        },
+        "figures": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "named intermediate numbers (customers, kWh...)",
+          "title": "Figures",
+          "type": "object"
+        },
+        "drivers": {
+          "items": {
+            "$ref": "#/$defs/ValueDriver"
+          },
+          "title": "Drivers",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "description": "the evidence the figure rests on",
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:\\-]+$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "assumptions": {
+          "description": "keys of configs/value.yaml the figure used",
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "notes": {
+          "description": "what is deliberately NOT claimed",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Notes",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "why it cannot be computed (or was dropped)",
+          "title": "Reason"
+        },
+        "text": {
+          "default": "",
+          "description": "the value in words; its numbers are claim-checked",
+          "maxLength": 600,
+          "title": "Text",
+          "type": "string"
+        },
+        "claim_check": {
+          "default": "not_run",
+          "enum": [
+            "passed",
+            "failed",
+            "not_run"
+          ],
+          "title": "Claim Check",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value_model",
+        "computable"
+      ],
+      "title": "ActionValue",
+      "type": "object"
+    },
+    "CheckSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Check Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "outcome": {
+          "title": "Outcome",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "description": "the check's own reason, kept when it could not answer",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "evidence_id",
+        "outcome"
+      ],
+      "title": "CheckSummary",
+      "type": "object"
+    },
+    "CitedValue": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit"
+      ],
+      "title": "CitedValue",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "maxLength": 300,
+          "title": "Claim",
+          "type": "string"
+        },
+        "evidence_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/$defs/CitedValue"
+          },
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim",
+        "evidence_id"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ConfidenceComponents": {
+      "additionalProperties": false,
+      "description": "The four separate quantities of report Table 12. None = unknown, NEVER a reassuring 1.0.",
+      "properties": {
+        "surprise": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Surprise"
+        },
+        "cause": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cause"
+        },
+        "localisation": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Localisation"
+        },
+        "inputs": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inputs"
+        }
+      },
+      "title": "ConfidenceComponents",
+      "type": "object"
+    },
+    "EscalationReason": {
+      "enum": [
+        "none",
+        "ambiguous_hypotheses",
+        "low_confidence",
+        "human_only_action",
+        "single_source_evidence",
+        "budget_exhausted",
+        "deadline",
+        "tool_failure",
+        "llm_failure",
+        "novel_regime",
+        "repeated_low_confidence",
+        "model_disagrees"
+      ],
+      "title": "EscalationReason",
+      "type": "string"
+    },
+    "Explanation": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "language": {
+          "default": "fr",
+          "pattern": "^(fr|en|ar)$",
+          "title": "Language",
+          "type": "string"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "generator": {
+          "pattern": "^(llm|template)$",
+          "title": "Generator",
+          "type": "string"
+        },
+        "claim_check": {
+          "pattern": "^(passed|failed|not_run)$",
+          "title": "Claim Check",
+          "type": "string"
+        },
+        "llm_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Llm Model"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        }
+      },
+      "required": [
+        "text",
+        "generator",
+        "claim_check"
+      ],
+      "title": "Explanation",
+      "type": "object"
+    },
+    "Hypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/HypothesisKind"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel"
+        },
+        "status": {
+          "$ref": "#/$defs/HypothesisStatus"
+        },
+        "supporting_evidence_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:\\-]+$",
+            "type": "string"
+          },
+          "title": "Supporting Evidence Ids",
+          "type": "array"
+        },
+        "contradicting_evidence_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:\\-]+$",
+            "type": "string"
+          },
+          "title": "Contradicting Evidence Ids",
+          "type": "array"
+        },
+        "note": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "status"
+      ],
+      "title": "Hypothesis",
+      "type": "object"
+    },
+    "HypothesisKind": {
+      "description": "Closed list of causes the investigation can reason about.",
+      "enum": [
+        "grid_voltage_event",
+        "outage",
+        "demand_change",
+        "service_connection_fault",
+        "phase_imbalance",
+        "sensor_bias",
+        "sensor_drift",
+        "sensor_scale",
+        "sensor_noise",
+        "frozen_or_dropout",
+        "delay_or_replay",
+        "falsified_reporting",
+        "benign_new_load",
+        "benign_pv_ramp",
+        "transformer_overload",
+        "pv_underperformance",
+        "battery_charge_failure",
+        "battery_discharge_failure",
+        "model_mismatch"
+      ],
+      "title": "HypothesisKind",
+      "type": "string"
+    },
+    "HypothesisStatus": {
+      "enum": [
+        "open",
+        "supported",
+        "eliminated"
+      ],
+      "title": "HypothesisStatus",
+      "type": "string"
+    },
+    "ProposalStatus": {
+      "enum": [
+        "proposed",
+        "unresolved",
+        "fallback"
+      ],
+      "title": "ProposalStatus",
+      "type": "string"
+    },
+    "ProposedAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ActionType"
+        },
+        "scope": {
+          "$ref": "#/$defs/ActionScope"
+        },
+        "params": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "rationale": {
+          "maxLength": 500,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "action_hash": {
+          "description": "energymind_contracts.canonical.action_hash(...)",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Action Hash",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "scope",
+        "rationale",
+        "action_hash",
+        "expires_at"
+      ],
+      "title": "ProposedAction",
+      "type": "object"
+    },
+    "RankedAction": {
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "action": {
+          "$ref": "#/$defs/ActionType"
+        },
+        "action_hash": {
+          "description": "hash of the matching entry of proposed_actions",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Action Hash",
+          "type": "string"
+        },
+        "authority": {
+          "enum": [
+            "auto",
+            "human"
+          ],
+          "title": "Authority",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "why": {
+          "description": "the reason, with the evidence ids it rests on",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Why",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:\\-]+$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "the case's own weighed probability of the causes this action answers; None = not weighed. Never the detector's confidence relabelled.",
+          "title": "Confidence"
+        },
+        "confidence_basis": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence Basis"
+        },
+        "value": {
+          "$ref": "#/$defs/ActionValue"
+        },
+        "work_order": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkOrderDraft"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "rank",
+        "action",
+        "action_hash",
+        "authority",
+        "title",
+        "why",
+        "value"
+      ],
+      "title": "RankedAction",
+      "type": "object"
+    },
+    "ValueDriver": {
+      "additionalProperties": false,
+      "description": "One number a value rests on: where it came from.",
+      "properties": {
+        "name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "the evidence record that holds the number",
+          "title": "Evidence Id"
+        },
+        "source": {
+          "description": "evidence: read from a check/law/footprint record; window: counted from the case's own time window; config: a parameter of configs/value.yaml (also listed in `assumptions`)",
+          "enum": [
+            "evidence",
+            "window",
+            "config"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "source"
+      ],
+      "title": "ValueDriver",
+      "type": "object"
+    },
+    "VerdictLabel": {
+      "description": "Output of the detector. `unresolved` is a routing outcome, not a model class.",
+      "enum": [
+        "normal",
+        "measurement_problem",
+        "physical_event",
+        "unresolved"
+      ],
+      "title": "VerdictLabel",
+      "type": "string"
+    },
+    "WorkOrderDraft": {
+      "additionalProperties": false,
+      "description": "What a person is asked to do, written before anyone approves it; the approval turns it into a work order.",
+      "properties": {
+        "who": {
+          "description": "the role that carries it out",
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Who",
+          "type": "string"
+        },
+        "what": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "What",
+          "type": "string"
+        },
+        "where": {
+          "description": "the node (house, meter or section) the work is about",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Where",
+          "type": "string"
+        },
+        "due": {
+          "format": "date-time",
+          "title": "Due",
+          "type": "string"
+        },
+        "checklist": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Checklist",
+          "type": "array"
+        }
+      },
+      "required": [
+        "who",
+        "what",
+        "where",
+        "due"
+      ],
+      "title": "WorkOrderDraft",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "proposal/2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "proposal_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "incident_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "incident_version": {
+      "minimum": 1,
+      "title": "Incident Version",
+      "type": "integer"
+    },
+    "evidence_version": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Evidence Version",
+      "type": "string"
+    },
+    "verdict_label": {
+      "$ref": "#/$defs/VerdictLabel",
+      "description": "copied from the detector, never changed"
+    },
+    "confidence": {
+      "description": "copied from the calibrated verdict, never generated",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "calibration_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Id"
+    },
+    "prediction_set": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/VerdictLabel"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prediction Set"
+    },
+    "confidence_components": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConfidenceComponents"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "copied, never generated"
+    },
+    "hypotheses": {
+      "items": {
+        "$ref": "#/$defs/Hypothesis"
+      },
+      "minItems": 1,
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "checks_run": {
+      "items": {
+        "$ref": "#/$defs/CheckSummary"
+      },
+      "maxItems": 3,
+      "title": "Checks Run",
+      "type": "array"
+    },
+    "retrieved_case_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "title": "Retrieved Case Ids",
+      "type": "array"
+    },
+    "affected_assets": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Affected Assets",
+      "type": "array"
+    },
+    "evidence_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "contradiction_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "title": "Contradiction Ids",
+      "type": "array"
+    },
+    "missing": {
+      "description": "observations that would separate the open hypotheses",
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "proposed_actions": {
+      "items": {
+        "$ref": "#/$defs/ProposedAction"
+      },
+      "title": "Proposed Actions",
+      "type": "array"
+    },
+    "recommended_check": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recommended Check"
+    },
+    "escalation_reason": {
+      "$ref": "#/$defs/EscalationReason"
+    },
+    "weighed": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "2.6.0: {cause, p, close_min} when the case closed on the weighed evidence (estimates from measured checks)",
+      "title": "Weighed"
+    },
+    "ranked_actions": {
+      "description": "2.7.0: up to four of the proposed actions, ranked by the value computed from evidence, then by reversibility; each with its work-order draft. Order only: authority stays with the policy.",
+      "items": {
+        "$ref": "#/$defs/RankedAction"
+      },
+      "maxItems": 4,
+      "title": "Ranked Actions",
+      "type": "array"
+    },
+    "case_value": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ActionValue"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "2.7.0: what the case delivers even when no action is asked, e.g. an avoided dispatch"
+    },
+    "explanation": {
+      "$ref": "#/$defs/Explanation"
+    },
+    "status": {
+      "$ref": "#/$defs/ProposalStatus"
+    },
+    "agent_version": {
+      "title": "Agent Version",
+      "type": "string"
+    },
+    "workflow_version": {
+      "title": "Workflow Version",
+      "type": "string"
+    },
+    "trace_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "incident_id",
+    "incident_version",
+    "evidence_version",
+    "verdict_label",
+    "confidence",
+    "hypotheses",
+    "affected_assets",
+    "evidence_ids",
+    "escalation_reason",
+    "explanation",
+    "status",
+    "agent_version",
+    "workflow_version",
+    "trace_id",
+    "created_at"
+  ],
+  "title": "Proposal",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/proposal.json",
+  "x-contract-version": "2.7.0"
+}

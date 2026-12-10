@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "incident_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "incident_version": {
+      "minimum": 1,
+      "title": "Incident Version",
+      "type": "integer"
+    },
+    "signature": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "standardised residual/duration features",
+      "title": "Signature",
+      "type": "object"
+    },
+    "equipment_class": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equipment Class"
+    },
+    "text_query": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Text Query"
+    },
+    "top_k": {
+      "default": 3,
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Top K",
+      "type": "integer"
+    },
+    "scope_token": {
+      "title": "Scope Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "incident_id",
+    "incident_version",
+    "signature",
+    "scope_token"
+  ],
+  "title": "CaseQuery",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/case_query.json",
+  "x-contract-version": "2.7.0"
+}

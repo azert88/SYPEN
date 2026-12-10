@@ -1,0 +1,23 @@
+# Approved what-if templates (TEAM_CONTRACTS §3.C: "approved templates only, never free code").
+# Each fits ONE bounded parameter by grid search on half of the observations and reports the error on the other half.
+name: simulation-templates-1
+templates:
+  upstream_sag:
+    hypothesis: grid_voltage_event
+    parameter: depth            # fraction of the slack voltage lost
+    bounds: [0.0, 0.15]
+    grid_points: 31
+  demand_step_at_node:
+    hypothesis: demand_change
+    parameter: delta_kw         # extra consumption at the suspect house
+    bounds: [-10.0, 10.0]
+    grid_points: 41
+  pv_ramp:
+    hypothesis: benign_pv_ramp
+    parameter: depth            # fraction of every PV house's output lost
+    bounds: [0.0, 0.9]
+    grid_points: 19
+fit:
+  min_observations: 4           # neighbours (and upstream) with a measured change
+  explained_tolerance: 0.25     # an observation is explained within 25 % of its own change (or the noise floor)
+  noise_floor_rel: 0.002        # relative changes below this are noise

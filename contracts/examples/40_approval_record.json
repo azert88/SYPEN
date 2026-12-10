@@ -1,0 +1,12 @@
+{
+  "approval_id": "A17",
+  "incident_id": "I17",
+  "incident_version": 3,
+  "action_hash": "sha256:4b7b66579791625bf55c06097aaaaafd00cd940e146e5fe205e547ce16b42c1a",
+  "decision": "approved",
+  "operator_id": "op-01",
+  "reason": "",
+  "override_action": null,
+  "decided_at": "2026-07-14T17:19:30Z",
+  "expires_at": "2026-07-15T17:15:30Z"
+}

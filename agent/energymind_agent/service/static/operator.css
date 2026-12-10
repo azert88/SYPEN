@@ -1,0 +1,56 @@
+/* Operator console: a dense working tool. Queue on the left, the incident on the right; state is shown by colour AND words. */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --fg: #18232c; --muted: #5a6873; --line: #d6dde3;
+  --accent: #0d5f86; --ok: #1d7a3e; --bad: #b3261e; --warn: #9a5b00; --na: #6b7680;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11171c; --surface: #18212a; --fg: #e4ebf0; --muted: #9aa8b3; --line: #2b3742;
+          --accent: #5fb4dc; --ok: #6bcf8d; --bad: #ff8a80; --warn: #f2b45c; --na: #93a0aa; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--sans); }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px;
+       background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand span { color: var(--muted); margin-left: 4px; }
+.key { margin-left: auto; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+input, textarea, select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+                          border-radius: 6px; padding: 5px 8px; }
+.layout { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: 16px; padding: 16px; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+h2 { font-size: 15px; margin: 0 0 8px; } h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em;
+     color: var(--muted); margin: 18px 0 6px; }
+.hint { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 6px; }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rows li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+.rows li.sel { outline: 2px solid var(--accent); }
+.rows li:focus-visible { outline: 2px solid var(--accent); }
+.row-top { display: flex; justify-content: space-between; gap: 8px; }
+.sub { color: var(--muted); font-size: 12px; }
+.empty { color: var(--muted); }
+.detail { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.pill { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 12px; border: 1px solid currentColor; }
+.ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); } .na, .muted { color: var(--na); }
+/* origin of a case: colour AND words (physics = the law engine found it, model only = the detector alone) */
+.origin-physics { color: var(--bad); } .origin-both { color: var(--warn); } .origin-model { color: var(--na); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.num { font-family: var(--mono); white-space: nowrap; }
+.causes { display: flex; flex-wrap: wrap; gap: 6px; }
+pre.expl { white-space: pre-wrap; font: 13px/1.5 var(--sans); background: var(--bg); padding: 10px; border-radius: 8px; margin: 0; }
+.action { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+button { font: inherit; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px;
+         padding: 5px 10px; cursor: pointer; }
+button.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+textarea { width: 100%; min-height: 44px; margin-top: 6px; }
+.msg { margin-top: 6px; font-size: 12px; }
+
+/* model attributions: a bar per feature, length = |contribution| relative to the strongest; sign by colour */
+table.attr td:first-child { font-family: ui-monospace, monospace }
+.bar { display: inline-block; height: .6rem; border-radius: 2px; min-width: 2px; vertical-align: middle }
+.bar.pos { background: var(--warn) } .bar.neg { background: var(--na) }

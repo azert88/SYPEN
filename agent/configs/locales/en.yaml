@@ -1,0 +1,150 @@
+# Explanation template and action rationale text (English). No number or identifier here: every fact comes from the
+# investigation's evidence.
+labels:
+  method_unknown: "method not stated"
+  normal: normal
+  measurement_problem: measurement problem
+  physical_event: real grid event
+  unresolved: unresolved
+  law_status: {verified: verified, violated: violated}
+template:
+  verdict: "Detector verdict: {label}, confidence {conf}."
+  opened_physics: "Opened by physics: {laws} violated (evidence {eid})."
+  opened_model_only: "Opened by the detector; no physical law was broken: model suspicion only, a human verifies."
+  verdict_unscored: "No detector score for this window: no calibrated confidence."
+  check: "Check {check}: result {outcome} (evidence {eid}){obs}."
+  obs: ", observed value {v:g}"
+  unsupported: "Asked {check}, not decisive: {why}; it counts neither for nor against a cause."
+  unsupported_why: "the data could not settle it"
+  law: "Physical law {law}: {status} (evidence {eid}), observed {obs}{unit}, expected {lo} to {hi}{unit}."
+  law_unsized: "Physical law {law}: {status} (evidence {eid}); its size could not be measured on this window."
+  law_na: "Physical laws not checkable with the data received: {items}."
+  attribution: "Model behaviour ({method}, not a physical cause): {items}."
+  ruled_out: "Ruled out: {items}."
+  remaining: "Remaining causes: {items}."
+  missing: "Missing measurement: {items}."
+  stop: "Investigation stopped: {reason}."
+  stop_reasons:
+    tool_failure: "a tool or the AI model did not answer; the evidence above is kept and a person decides"
+    deadline: "its time limit was reached; the evidence above is kept and a person decides"
+    budget_exhausted: "its checks were all spent; the evidence above is kept and a person decides"
+  no_action: "No action is needed: a single benign cause remains supported."
+  ev: "{kind} (evidence {ids})"
+  case: "Past case {case} (hint only, not validated here): verified cause {cause}."
+  contradiction: "Contradiction reported by retrieval: {items}."
+  simulation: "Simulation {template} ({hypothesis}): prediction error {res:g} on meters not used for the fit, {status} (evidence {eid}); a simulation is never a source."
+rationale:
+  flag_sample: "Suspicious readings: reversible flag, raw value kept."
+  advisory_estimate: "Indicative estimate kept apart from the measurement; the raw value is kept."
+  quarantine_channel: "Measurement cause established by independent evidence; reversible quarantine."
+  request_inspection: "An on-site measurement is needed to decide between the remaining causes."
+  recalibrate_meter: "A single calibration cause remains; a human decides before any change."
+  isolate_load: "Physical action: human decision and exact authorisation required; sandbox in the prototype."
+  dispatch_crew: "A crew is needed on site: the evidence points to a physical fault that only a visit can repair."
+  notify_customers: "Customers on the affected supply should be told what is known and when to expect news."
+  billing_review: "Energy is metered differently in two places: the billing office should review these accounts."
+  security_check: "The readings disagree in a way a meter's seals, enclosure and link should be checked for on site."
+  relief_plan: "The transformer is above its rating: hold houses with PV and a battery on their battery and advise shifting load."
+  remote_meter_restart: "A single communication cause remains: a remote restart of the meter is the cheapest fix, with rollback."
+
+# 2026-12-08 (value-oriented actions): titles, the work order a person receives when an action is approved, the value in
+# words, and why a value could not be computed. No number lives here: every figure comes from the evidence and value.yaml.
+why: "{rationale} Cause: {cause}. Evidence: {ids}."
+actions:
+  flag_sample: {title: "Flag the readings"}
+  advisory_estimate: {title: "Keep an indicative estimate"}
+  quarantine_channel: {title: "Quarantine the channel"}
+  request_inspection: {title: "Inspect on site"}
+  recalibrate_meter: {title: "Recalibrate the meter"}
+  isolate_load: {title: "Isolate the load"}
+  dispatch_crew: {title: "Dispatch a crew"}
+  notify_customers: {title: "Notify affected customers"}
+  billing_review: {title: "Review billing"}
+  security_check: {title: "Check the meter's security on site"}
+  relief_plan: {title: "Relieve the transformer"}
+  remote_meter_restart: {title: "Restart the meter remotely"}
+work_order:
+  roles:
+    field_crew: "Field crew"
+    customer_service: "Customer service"
+    billing_office: "Billing office"
+    metering_security: "Metering security team"
+    operations_planner: "Operations planner"
+    metering_operator: "Metering operator"
+    field_inspector: "Field inspector"
+  what:
+    dispatch_crew: "Go to {node}, find and repair the fault that the evidence points to, and restore supply."
+    notify_customers: "Tell the customers served through {node} what is known about the interruption and when to expect news."
+    billing_review: "Review the billing of {node} and its zone for the period the readings disagree."
+    security_check: "Check the meter of {node}: seals, enclosure, registers and communication link."
+    relief_plan: "Relieve the transformer serving {node}: hold houses with PV and a battery on their battery and advise shifting load."
+    remote_meter_restart: "Restart the meter of {node} remotely and confirm fresh readings arrive."
+    request_inspection: "Go to {node} and measure on site to decide between the remaining causes."
+    recalibrate_meter: "Recalibrate the meter of {node} once the cause is confirmed, keeping the previous constants."
+    isolate_load: "Isolate the load at {node} after a fresh precondition check."
+  steps:
+    confirm_on_site: "Confirm the situation on site"
+    secure_area: "Secure the area"
+    locate_fault: "Locate the fault"
+    restore_supply: "Restore supply"
+    report_cause: "Report the cause found"
+    list_affected: "List the affected customers"
+    send_notice: "Send the notice"
+    give_restoration_status: "Give the restoration status when known"
+    log_contacts: "Log who was contacted"
+    pull_register_history: "Pull the register history"
+    compare_second_meter: "Compare with the second meter"
+    estimate_unbilled: "Estimate the energy not billed correctly"
+    decide_correction: "Decide the correction"
+    record_decision: "Record the decision"
+    inspect_seals: "Inspect the seals"
+    check_enclosure: "Check the enclosure"
+    compare_registers: "Compare the registers with the second meter"
+    check_communication: "Check the communication link"
+    record_findings: "Record the findings"
+    list_pv_battery_houses: "List the houses with PV and a battery on this transformer"
+    hold_on_battery: "Hold those houses on their battery"
+    advise_load_shift: "Advise customers to shift load"
+    watch_loading: "Watch the transformer loading"
+    release_plan: "Release the plan when loading is back under the rating"
+    confirm_meter_online: "Confirm the meter is reachable"
+    send_restart: "Send the restart"
+    check_fresh_readings: "Check that fresh readings arrive"
+    rollback_if_silent: "Roll back and escalate if the meter stays silent"
+    go_to_site: "Go to the site"
+    measure_on_site: "Measure on site"
+    compare_with_remote: "Compare with the remote readings"
+    report_finding: "Report the finding"
+    record_constants: "Record the current constants"
+    apply_correction: "Apply the correction"
+    verify_against_second_meter: "Verify against the second meter"
+    rollback_if_worse: "Roll back if the readings get worse"
+    confirm_precondition: "Confirm the precondition"
+    open_supply: "Open the supply"
+    verify_isolation: "Verify the isolation"
+    record_rollback: "Record how to roll back"
+value_text:
+  outage_customer_minutes: "{customers} customers without supply for {minutes} minutes: {amount} customer-minutes (evidence {eids})."
+  billing_gap_tnd: "About {kwh} kWh metered differently over {hours} hours: {amount} TND at the assumed tariff of {tariff} TND/kWh (evidence {eids}). An estimate, not a bill."
+  meter_misbilling_kwh: "A gap of {gap_w} W over {hours} hours: about {amount} kWh mis-billed if the meter stays uncorrected (evidence {eids})."
+  overload_exposure: "Peak loading {peak} % of the rating within a {hours}-hour window (evidence {eids}). Hours above the rating are not known."
+  avoided_truck_roll: "A benign cause is supported (evidence {eids}): no field dispatch is needed, an avoided cost of {amount} TND (assumption)."
+value_reasons:
+  outage_not_supported: "Not computed: no outage is supported by the evidence."
+  no_footprint: "Not computed: how many houses are without supply is unknown (no feeder footprint)."
+  no_energy_gap: "Not computed: no measured energy gap (needs the zone balance law violated, or the second-meter check with the load context)."
+  no_overload: "Not computed: the thermal loading law was not evaluated as violated."
+  not_benign: "Not computed: no benign cause alone is supported."
+  no_alarm: "Not computed: the detector raised no alarm to avoid."
+  unknown_model: "Not computed: no value model by that name."
+  no_model: "No value model applies to this action: no figure is given."
+  claim_failed: "Dropped: the value text did not match its evidence ({why})."
+value_notes:
+  restoration_not_estimated: "Restoration time is not estimated: there is no evidence of a restoration forecast."
+  customers_lower_bound: "Customers counted are the houses that alarmed in this incident: a lower bound."
+  estimate_not_bill: "An estimate of energy metered differently in two places over the time observed, not a bill."
+  no_cause_asserted: "No cause of the gap is asserted."
+  not_extrapolated: "Only the time observed is counted: a fault that goes on is not extrapolated."
+  hours_not_computed: "Hours above the rating are not computed: the law gives the peak, not the loading series."
+  no_ageing_estimate: "No ageing estimate: no measured ageing rule exists."
+  avoided_cost_assumption: "An avoided cost under stated assumptions, not a saving measured on a bill."

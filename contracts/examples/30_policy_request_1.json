@@ -1,0 +1,23 @@
+{
+  "request_id": "PR-I17-3-1",
+  "incident_id": "I17",
+  "incident_version": 3,
+  "evidence_version": "sha256:2e2acb4dfd5ddca8eb43097e0dbd87ff0a840047653b38f9d10f64caa1c37013",
+  "proposal_id": "P17-3-a",
+  "action": "flag_sample",
+  "action_hash": "sha256:7542db26b96c30df8e8fc475f69d29f34f1ab11dce8959205d266d3dfa5185e1",
+  "node_id": "H12",
+  "channels": [
+    "v"
+  ],
+  "verdict_label": "unresolved",
+  "confidence": 0.45,
+  "independent_evidence_sources": 2,
+  "novel_regime": null,
+  "repeat_count": 0,
+  "evidence_age_s": 30,
+  "consequence_grade": null,
+  "lead_basis": "scored",
+  "expires_at": "2026-07-14T18:15:30Z",
+  "requested_by": "agent"
+}

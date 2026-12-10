@@ -1,0 +1,7149 @@
+{
+ "tolerances": "G-472de5a82b",
+ "per_cell": 6,
+ "seed": 23,
+ "clean_windows": 200,
+ "note": "physical laws on the measured view of the published dataset with physically consistent injected incidents (test part of the year). Measures our generators, not field performance.",
+ "observed_under": {
+  "L10_pv_bounds": {
+   "verified": [
+    "benign_new_load",
+    "benign_pv_ramp",
+    "delay_or_replay",
+    "demand_change",
+    "falsified_reporting",
+    "frozen_or_dropout",
+    "grid_voltage_event",
+    "outage",
+    "phase_imbalance",
+    "sensor_bias",
+    "sensor_drift",
+    "sensor_noise",
+    "sensor_scale",
+    "service_connection_fault"
+   ]
+  },
+  "L12_thermal_loading": {
+   "verified": [
+    "benign_new_load",
+    "benign_pv_ramp",
+    "delay_or_replay",
+    "demand_change",
+    "falsified_reporting",
+    "frozen_or_dropout",
+    "grid_voltage_event",
+    "outage",
+    "phase_imbalance",
+    "sensor_bias",
+    "sensor_drift",
+    "sensor_noise",
+    "sensor_scale",
+    "service_connection_fault"
+   ]
+  },
+  "L4_zone_balance_p": {
+   "verified": [
+    "benign_new_load",
+    "benign_pv_ramp",
+    "delay_or_replay",
+    "demand_change",
+    "falsified_reporting",
+    "frozen_or_dropout",
+    "grid_voltage_event",
+    "outage",
+    "phase_imbalance",
+    "sensor_bias",
+    "sensor_drift",
+    "sensor_noise",
+    "sensor_scale",
+    "service_connection_fault"
+   ],
+   "violated": [
+    "benign_new_load",
+    "benign_pv_ramp",
+    "delay_or_replay",
+    "demand_change",
+    "falsified_reporting",
+    "frozen_or_dropout",
+    "outage",
+    "phase_imbalance",
+    "sensor_bias",
+    "sensor_scale"
+   ]
+  },
+  "L5_zone_balance_q": {
+   "verified": [
+    "benign_new_load",
+    "benign_pv_ramp",
+    "delay_or_replay",
+    "demand_change",
+    "falsified_reporting",
+    "frozen_or_dropout",
+    "grid_voltage_event",
+    "outage",
+    "phase_imbalance",
+    "sensor_bias",
+    "sensor_drift",
+    "sensor_noise",
+    "sensor_scale",
+    "service_connection_fault"
+   ],
+   "violated": [
+    "delay_or_replay"
+   ]
+  },
+  "L6_branch_kvl": {
+   "verified": [
+    "benign_new_load",
+    "benign_pv_ramp",
+    "delay_or_replay",
+    "demand_change",
+    "falsified_reporting",
+    "frozen_or_dropout",
+    "grid_voltage_event",
+    "phase_imbalance",
+    "sensor_bias",
+    "sensor_drift",
+    "sensor_noise",
+    "sensor_scale"
+   ],
+   "violated": [
+    "outage",
+    "sensor_bias",
+    "sensor_drift",
+    "sensor_noise",
+    "sensor_scale",
+    "service_connection_fault"
+   ]
+  },
+  "L7_voltage_sensitivity": {
+   "verified": [
+    "benign_new_load",
+    "benign_pv_ramp",
+    "delay_or_replay",
+    "demand_change",
+    "falsified_reporting",
+    "frozen_or_dropout",
+    "grid_voltage_event",
+    "phase_imbalance",
+    "sensor_bias",
+    "sensor_drift",
+    "sensor_noise",
+    "sensor_scale"
+   ],
+   "violated": [
+    "delay_or_replay",
+    "outage",
+    "sensor_bias",
+    "sensor_drift",
+    "sensor_noise",
+    "sensor_scale",
+    "service_connection_fault"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "law": "L10_pv_bounds",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 4,
+   "not_applicable": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 3,
+   "verified": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 3,
+   "not_applicable": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 3,
+   "verified": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 139,
+   "verified": 61,
+   "n": 200
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 4,
+   "not_applicable": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 2,
+   "not_applicable": 4,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 1,
+   "not_applicable": 5,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 3,
+   "not_applicable": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 2,
+   "not_applicable": 4,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 2,
+   "not_applicable": 4,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 2,
+   "not_applicable": 4,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 2,
+   "not_applicable": 4,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 1,
+   "not_applicable": 5,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 3,
+   "not_applicable": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 3,
+   "not_applicable": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 2,
+   "verified": 4,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 4,
+   "not_applicable": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 2,
+   "not_applicable": 4,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 3,
+   "verified": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 3,
+   "not_applicable": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 3,
+   "not_applicable": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 2,
+   "not_applicable": 4,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 3,
+   "not_applicable": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 2,
+   "not_applicable": 4,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 3,
+   "verified": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 3,
+   "verified": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 3,
+   "verified": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 3,
+   "verified": 3,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 200,
+   "n": 200
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 200,
+   "n": 200
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "violated": 2,
+   "verified": 4,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 3,
+   "violated": 3,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 5,
+   "not_applicable": 1,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "violated": 1,
+   "verified": 5,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "violated": 1,
+   "verified": 5,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "violated": 3,
+   "verified": 3,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 4,
+   "violated": 2,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 2,
+   "violated": 4,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "violated": 2,
+   "verified": 4,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 1,
+   "violated": 5,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "violated": 1,
+   "verified": 5,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "violated": 2,
+   "verified": 4,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 4,
+   "violated": 2,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 2,
+   "violated": 4,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "violated": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 3,
+   "violated": 3,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "violated": 4,
+   "verified": 2,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "violated": 5,
+   "verified": 1,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 200,
+   "n": 200
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 200,
+   "n": 200
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 3,
+   "verified": 3,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 200,
+   "n": 200
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 2,
+   "verified": 4,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "verified": 2,
+   "violated": 4,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "verified": 1,
+   "violated": 5,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 5,
+   "violated": 1,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "violated": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "verified": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "benign_new_load",
+   "kind": "benign_new_load",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "benign_pv_ramp",
+   "kind": "benign_pv_ramp",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "delay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "demand_step",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "drift:v",
+   "kind": "sensor_drift",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "duty_cycle",
+   "kind": "demand_change",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "falsified",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "frozen",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "noise:v",
+   "kind": "sensor_noise",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "phase_imbalance",
+   "kind": "phase_imbalance",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "scale:p",
+   "kind": "sensor_scale",
+   "channel": "p",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "scale:v",
+   "kind": "sensor_scale",
+   "channel": "v",
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "service_connection_fault",
+   "kind": "service_connection_fault",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.3,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.6,
+   "not_applicable": 6,
+   "n": 6
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "voltage_sag",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 1.0,
+   "not_applicable": 6,
+   "n": 6
+  }
+ ]
+}

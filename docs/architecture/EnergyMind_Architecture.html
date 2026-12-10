@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EnergyMind Tunisia: System Architecture (streaming, detection, investigation, sharing)</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  :root {
+    --ink: #14202b; --muted: #5b6b78; --line: #d6dde3; --paper: #ffffff; --wash: #f3f6f8;
+    --navy: #0f2a3d; --teal: #0e7c86; --teal-soft: #dff1f2; --amber: #c8801a; --amber-soft: #fbf0dc;
+    --red: #b3403a; --red-soft: #f8e4e2; --green: #2f7d4f; --green-soft: #e1f1e7; --violet: #5b4b9a; --violet-soft: #e9e5f5;
+  }
+  * { box-sizing: border-box; }
+  html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.5; }
+  body { margin: 0; background: var(--paper); }
+  h1, h2, h3, h4 { font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif; color: var(--navy); line-height: 1.2; margin: 0; }
+  h1, h2, h3 { break-after: avoid-page; }
+  h1 { font-size: 22pt; margin-bottom: 4mm; padding-bottom: 3mm; border-bottom: 2px solid var(--teal); }
+  h1 .num { color: var(--teal); margin-right: 3mm; }
+  h2 { font-size: 13pt; margin: 7mm 0 2.5mm; }
+  h3 { font-size: 10.5pt; margin: 5mm 0 1.5mm; color: var(--teal); text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 0 0 2.6mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; background: var(--wash); padding: 0 1.2mm; border-radius: 1mm; }
+  section.chapter { break-before: page; }
+  .lead { font-size: 11.5pt; color: var(--muted); margin-bottom: 5mm; line-height: 1.45; }
+  .small { font-size: 8.6pt; color: var(--muted); }
+  /* cover */
+  /* the cover fills the normal text area; build.py paints the full-bleed navy page and teal band behind it */
+  .cover { width: 178mm; height: 20mm; position: relative; break-after: page; }
+  .cover > * { display: none; }  /* page 1 is drawn by build.py (the HTML below is the editable source of its wording) */
+  .cover .band { display: none; }
+  .cover .inner { position: absolute; left: 10mm; right: 4mm; top: 36mm; }
+  .cover .kicker { font-size: 10pt; letter-spacing: .22em; text-transform: uppercase; color: #8fd3d8; margin-bottom: 8mm; }
+  .cover h1 { color: #fff; border: 0; font-size: 36pt; line-height: 1.08; margin-bottom: 7mm; padding: 0; }
+  .cover .sub { font-size: 14pt; color: #cfe4ea; max-width: 150mm; line-height: 1.4; margin-bottom: 14mm; }
+  .cover .chain { display: flex; gap: 0; margin-top: 6mm; }
+  .cover .chain div { flex: 1; padding: 4mm 3mm; border-top: 3px solid var(--teal); background: rgba(255,255,255,.06); }
+  .cover .chain b { display: block; font-size: 10.5pt; color: #fff; }
+  .cover .chain span { font-size: 8pt; color: #a9c7d0; line-height: 1.3; display: block; margin-top: 1mm; }
+  .cover .foot { position: absolute; left: 10mm; right: 4mm; bottom: 2mm; font-size: 9pt; color: #8fb3be; display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.2); padding-top: 4mm; }
+  /* toc */
+  .toc { list-style: none; padding: 0; margin: 4mm 0 0; }
+  .toc li { display: flex; align-items: baseline; padding: 1.6mm 0; border-bottom: 1px dotted var(--line); margin: 0; }
+  .toc .t { flex: 1; font-size: 10.5pt; }
+  .toc .t b { color: var(--teal); display: inline-block; width: 9mm; }
+  .toc .d { color: var(--muted); font-size: 8.6pt; margin-left: 4mm; }
+  .toc .p { width: 9mm; text-align: right; font-weight: 600; color: var(--navy); }
+  /* tables */
+  table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 8.8pt; break-inside: auto; }
+  th { text-align: left; background: var(--navy); color: #fff; font-weight: 600; padding: 1.7mm 2.2mm; font-size: 8.4pt; }
+  td { padding: 1.5mm 2.2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: var(--wash); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.k { font-weight: 600; color: var(--navy); }
+  /* callouts */
+  .callout { border-left: 3px solid var(--teal); background: var(--teal-soft); padding: 2.8mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .callout.warn { border-color: var(--amber); background: var(--amber-soft); }
+  .callout.risk { border-color: var(--red); background: var(--red-soft); }
+  .callout.ok { border-color: var(--green); background: var(--green-soft); }
+  .callout b.h { display: block; font-size: 8.4pt; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 1mm; color: var(--navy); }
+  .callout p:last-child { margin-bottom: 0; }
+  /* figures */
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 8.4pt; color: var(--muted); margin-top: 1.5mm; }
+  figcaption b { color: var(--navy); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+  .card { border: 1px solid var(--line); border-top: 3px solid var(--teal); padding: 3mm 3.5mm; border-radius: 1mm; break-inside: avoid; background: #fff; }
+  .card h4 { font-size: 10pt; margin-bottom: 1mm; }
+  .card p { font-size: 8.8pt; margin: 0; color: #2c3a46; }
+  .card.a { border-top-color: var(--amber); } .card.g { border-top-color: var(--green); } .card.v { border-top-color: var(--violet); } .card.r { border-top-color: var(--red); }
+  .stat { text-align: left; border: 1px solid var(--line); padding: 3mm; border-radius: 1mm; break-inside: avoid; }
+  .stat .v { font-size: 20pt; font-weight: 600; color: var(--teal); line-height: 1.1; }
+  .stat .l { font-size: 8.2pt; color: var(--muted); line-height: 1.3; }
+  .tag { display: inline-block; font-size: 7.6pt; font-weight: 600; padding: .3mm 1.8mm; border-radius: 2mm; background: var(--teal-soft); color: var(--teal); letter-spacing: .03em; }
+  .tag.a { background: var(--amber-soft); color: var(--amber); } .tag.g { background: var(--green-soft); color: var(--green); } .tag.r { background: var(--red-soft); color: var(--red); } .tag.v { background: var(--violet-soft); color: var(--violet); }
+  /* svg text */
+  svg text { font-family: "Segoe UI", Arial, sans-serif; fill: #14202b; }
+  svg .t-s { font-size: 9.5px; } svg .t-m { font-size: 11px; } svg .t-b { font-size: 11.5px; font-weight: 600; } svg .t-h { font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
+  svg .w { fill: #fff; } svg .mu { fill: #5b6b78; }
+  svg .bx { fill: #fff; stroke: #aab7c0; stroke-width: 1; }
+  svg .lane { fill: #f3f6f8; stroke: #d6dde3; }
+  svg .tl { fill: #dff1f2; stroke: #0e7c86; } svg .am { fill: #fbf0dc; stroke: #c8801a; } svg .gr { fill: #e1f1e7; stroke: #2f7d4f; }
+  svg .rd { fill: #f8e4e2; stroke: #b3403a; } svg .vi { fill: #e9e5f5; stroke: #5b4b9a; } svg .nv { fill: #0f2a3d; stroke: #0f2a3d; }
+  svg .ar { stroke: #5b6b78; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+  svg .ar2 { stroke: #0e7c86; stroke-width: 1.6; fill: none; marker-end: url(#arrowT); }
+  svg .dash { stroke-dasharray: 4 3; }
+</style>
+</head>
+<body>
+
+<!-- shared SVG markers -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6b78"/></marker>
+    <marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0e7c86"/></marker>
+  </defs>
+</svg>
+
+<!-- ============================ COVER ============================ -->
+<div class="cover">
+  <div class="band"></div>
+  <div class="inner">
+    <div class="kicker">TSYP14 &middot; Phase 2 &middot; System architecture</div>
+    <h1>EnergyMind Tunisia<br>The trust layer</h1>
+    <div class="sub">From a live smart-meter stream, to a detection, to an evidence-backed investigation, to a decision a person can audit, to a lesson other sites can reuse.</div>
+    <div class="chain">
+      <div><b>1 Stream</b><span>a feeder clock scores every house every 15 minutes</span></div>
+      <div><b>2 Detect</b><span>XGBoost, 148 causal features, SHAP on every alarm</span></div>
+      <div><b>3 Investigate</b><span>an LLM agent chooses tools; physics and measured rules move the causes</span></div>
+      <div><b>4 Decide</b><span>deny-by-default policy; people decide what matters</span></div>
+      <div><b>5 Share</b><span>approved cases become sealed cards; readings never leave</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Architecture reference &middot; December 2026</span><span>Repository: azert88/SYPEN &middot; branch <span style="font-family:Consolas">phase2</span> / <span style="font-family:Consolas">main</span></span></div>
+</div>
+
+<!-- ============================ CONTENTS ============================ -->
+<section>
+  <h1>Contents</h1>
+  <ol class="toc" style="list-style:none">
+    <li><span class="t"><b>1</b>What we offer</span><span class="d">the four challenge goals, the product in one page</span><span class="p" data-p="s1">3</span></li>
+    <li><span class="t"><b>2</b>System at a glance</span><span class="d">layers, services, ports, invariants</span><span class="p" data-p="s2">5</span></li>
+    <li><span class="t"><b>3</b>Data foundation</span><span class="d">the v4 dataset, the 14 injected types reported as 11, hard negatives</span><span class="p" data-p="s3">7</span></li>
+    <li><span class="t"><b>4</b>Streaming</span><span class="d">the feeder clock, events, the time mount, Try it</span><span class="p" data-p="s4">9</span></li>
+    <li><span class="t"><b>5</b>Detection</span><span class="d">the detector, the verdict contract, explanations, measured results</span><span class="p" data-p="s5">11</span></li>
+    <li><span class="t"><b>6</b>Investigation</span><span class="d">intake, the engine, the agent loop, tools, checks, laws, weighing</span><span class="p" data-p="s6">15</span></li>
+    <li><span class="t"><b>7</b>Decision and escalation</span><span class="d">policy, humans, inspection, audit</span><span class="p" data-p="s7">19</span></li>
+    <li><span class="t"><b>8</b>Sharing: the Noosphere</span><span class="d">approved cards, k-anonymity, signing and sealing, the ledger, alerts</span><span class="p" data-p="s8">22</span></li>
+    <li><span class="t"><b>9</b>The platform</span><span class="d">three spaces: STEG operator, technical manager, customer; actions and value</span><span class="p" data-p="s9">24</span></li>
+    <li><span class="t"><b>10</b>Deployment and operations</span><span class="d">stack, stores, the jury testbed, keys, durability, cost</span><span class="p" data-p="s10">27</span></li>
+    <li><span class="t"><b>11</b>Measured results</span><span class="d">every number, where it comes from</span><span class="p" data-p="s11">30</span></li>
+    <li><span class="t"><b>12</b>Limits, and how to integrate</span><span class="d">what is not claimed; three ways to plug in</span><span class="p" data-p="s12">33</span></li>
+    <li><span class="t"><b>A</b>Appendices</span><span class="d">repository map, contracts, glossary</span><span class="p" data-p="s13">35</span></li>
+  </ol>
+  <div class="callout" style="margin-top:10mm">
+    <b class="h">How to read this document</b>
+    <p>Chapters 4 to 8 follow one alarm in the order it travels: <b>stream, detect, investigate, decide, share</b>. Each chapter says what the part does, how it is built, which guarantees it keeps, and which file holds it. Chapter 11 collects the numbers; chapter 12 says plainly what they do not prove.</p>
+  </div>
+  <div class="callout warn">
+    <b class="h">The one sentence to remember</b>
+    <p><b>The model proposes, the evidence confirms, people decide what matters.</b> The detector's answer is neither ignored (under-trust) nor believed alone (over-trust): it is the first thing the agent tests.</p>
+  </div>
+</section>
+
+<!-- ============================ 1 WHAT WE OFFER ============================ -->
+<section class="chapter" id="s1">
+  <h1><span class="num">1</span>What we offer</h1>
+  <p class="lead">EnergyMind Tunisia is an AI that stands between a smart-metered low-voltage feeder and any automated action on it. It does not just flag an anomaly: it tests the flag against the physics of the feeder, decides what may run automatically, hands the rest to a person, and turns every reviewed case into a lesson other sites can use.</p>
+
+  <h2>The four challenge goals, and the part that answers each</h2>
+  <table>
+    <thead><tr><th style="width:24%">Goal</th><th>What we built</th><th style="width:21%">Where to see it</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1. Anomaly and bias detection</td><td>XGBoost on 148 leakage-audited causal features from raw meter, transformer and reference readings (a second meter on every house, a roof sensor on PV houses). 11 anomaly types, scored live every 15 minutes. The agent then tells a real grid event from a measurement problem using the feeder's physics: 10 statistical checks and a law engine.</td><td>Live: the feeder and the detected queue. Results: the detector on held-out blocks.</td></tr>
+      <tr><td class="k">2. Confidence and explainability</td><td>The model's probability and SHAP reasons on every verdict. A probability per cause that is updated only by measured evidence. The agent's explanation is checked claim by claim against the evidence. A case that stays open still shows its work: what held, what was ruled out, and each check that could not decide, with its own reason. A hash-chained audit trail records every step.</td><td>Live: the verdict, the agent's turns, the audit trail.</td></tr>
+      <tr><td class="k">3. Human-AI escalation</td><td>A deny-by-default versioned policy decides every action. A confirmed meter fault closes alone with a reversible flag. A physical cause, a model/evidence disagreement, or causes still open go to a person, who approves, rejects, overrides or questions the agent. An approved inspection comes back (simulated) and closes the case.</td><td>Live: the scoreline, &ldquo;How it was settled&rdquo;, &ldquo;You decide&rdquo;. Results: the live scorecard.</td></tr>
+      <tr><td class="k">4. Shared learning</td><td>A case becomes a card only when a client or a STEG operator approves it; the card is reduced, k-anonymous, signed and sealed, and other sites retrieve it as a hint, never as proof. Raw readings, house identities, operator decisions and the audit trail never leave the site.</td><td>Noosphere page.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The product, as a catalogue</h2>
+  <div class="cols3">
+    <div class="card"><h4>Streaming runtime</h4><p>A feeder clock that scores each 15-minute step, groups alarms into one case per event, and paces itself to the agent. Replays real-shaped data as if it were live.</p></div>
+    <div class="card"><h4>Detector bundle (v4)</h4><p>Pickle-free XGBoost model, causal feature code, SHAP and LIME, per-type thresholds with a review band, and a leakage audit the runtime enforces.</p></div>
+    <div class="card"><h4>Agentic investigator</h4><p>A checkpointed LangGraph agent on Groq (<span class="mono">gpt-oss-120b</span>) with nine tools, a claim checker, a forced final proposal and a hard budget.</p></div>
+    <div class="card g"><h4>Evidence toolkit</h4><p>10 calibrated checks (including the house's second meter), a physical-law engine with learned tolerances, a Neo4j grid graph, a what-if simulator.</p></div>
+    <div class="card g"><h4>Measured weighing</h4><p>A probability per cause, started from the detector and moved by how often each check answer was observed under each cause on labelled events.</p></div>
+    <div class="card g"><h4>Policy engine</h4><p>Versioned, deny-by-default, per-action authority and minimum confidence. Only reversible actions are automatic. The policy hash is pinned per case.</p></div>
+    <div class="card a"><h4>Three spaces</h4><p>A Next.js and three.js platform: the STEG operator (live neighbourhood, cases, work orders), the technical manager (security, results), the customer (own home only). The key decides the space.</p></div>
+    <div class="card a"><h4>Simulated inspection</h4><p>An inspector service that returns what is really wrong with a house in a case's window, firewalled from the agent by design and by test.</p></div>
+    <div class="card a"><h4>Audit and scorecard</h4><p>Single-writer, hash-chained log of every turn, tool call, rule and decision. The scorecard is computed from it.</p></div>
+    <div class="card v"><h4>The Noosphere</h4><p>Approval-gated, k-anonymous, Ed25519-signed and AES-256-GCM-sealed case cards in PostgreSQL, a hash-chained ledger, and alerts for the technical manager; a shareable package of learned tolerances and thresholds.</p></div>
+    <div class="card v"><h4>Try it</h4><p>A visitor breaks a meter; both the detector and the agent see the same overlaid readings, and the platform reveals the truth only after the agent's proposal.</p></div>
+    <div class="card v"><h4>Benchmarks and contracts</h4><p>Scripts that measure every rule on labelled events, and versioned typed messages (JSON Schema) between all parts.</p></div>
+  </div>
+
+  <div class="callout" style="margin-top:5mm">
+    <b class="h">Who built what</b>
+    <p>The detector, its training and injection code, the reports in <span class="mono">docs/ml</span> and the datasets were built by our ML teammate. The platform runs their feature code unchanged, exports their model's weights to XGBoost's own format, and measures it with its own scripts. Everything from the stream onward (agent, evidence, policy, approvals, sharing, platform) is the trust layer described here.</p>
+  </div>
+</section>
+
+<!-- ============================ 2 SYSTEM AT A GLANCE ============================ -->
+<section class="chapter" id="s2">
+  <h1><span class="num">2</span>System at a glance</h1>
+  <p class="lead">Five stages in one direction, two always-on companions (the audit log and the platform), and a small number of rules that no part is allowed to break.</p>
+
+  <figure>
+    <svg viewBox="0 0 700 650" role="img" aria-label="System architecture: data, stream, detect, investigate, decide, share, with audit and platform on the right">
+      <!-- data -->
+      <rect class="bx" x="14" y="8" width="540" height="52" rx="4"/>
+      <text class="t-h" x="28" y="27">DATA</text>
+      <text class="t-s mu" x="28" y="44">13 houses of a SimBench rural LV feeder adapted to Tunisia &middot; 2018 at 15 min &middot; transformer &middot; a second meter on every house</text>
+      <text class="t-s mu" x="28" y="55">&middot; a roof sensor on the 4 PV houses &middot; 544 injected faults and 454 hard negatives (normal events made to look like faults)</text>
+      <path class="ar" d="M284 60 L284 82"/>
+      <!-- stream -->
+      <rect class="tl" x="14" y="82" width="540" height="96" rx="4"/>
+      <text class="t-h" x="28" y="101">1 STREAM &middot; replay service :8106</text>
+      <rect class="bx" x="28" y="110" width="94" height="56" rx="3"/><text class="t-b" x="36" y="128">Feeder clock</text><text class="t-s mu" x="36" y="142">5 s per step idle,</text><text class="t-s mu" x="36" y="154">agent pace busy</text>
+      <rect class="bx" x="130" y="110" width="94" height="56" rx="3"/><text class="t-b" x="138" y="128">Step scoring</text><text class="t-s mu" x="138" y="142">13 houses, one</text><text class="t-s mu" x="138" y="154">15-min step</text>
+      <rect class="bx" x="232" y="110" width="94" height="56" rx="3"/><text class="t-b" x="240" y="128">Event grouping</text><text class="t-s mu" x="240" y="142">one feeder event</text><text class="t-s mu" x="240" y="154">= one case</text>
+      <rect class="bx" x="334" y="110" width="94" height="56" rx="3"/><text class="t-b" x="342" y="128">Time mount</text><text class="t-s mu" x="342" y="142">event end becomes</text><text class="t-s mu" x="342" y="154">the agent's &ldquo;now&rdquo;</text>
+      <rect class="bx" x="436" y="110" width="108" height="56" rx="3"/><text class="t-b" x="444" y="128">Post and wait</text><text class="t-s mu" x="444" y="142">one case at a time,</text><text class="t-s mu" x="444" y="154">until it settles</text>
+      <path class="ar" d="M284 178 L284 200"/>
+      <!-- detect -->
+      <rect class="am" x="14" y="200" width="540" height="82" rx="4"/>
+      <text class="t-h" x="28" y="219">2 DETECT &middot; detector runtime</text>
+      <rect class="bx" x="28" y="228" width="160" height="44" rx="3"/><text class="t-b" x="36" y="245">XGBoost v4, 15 classes</text><text class="t-s mu" x="36" y="259">148 causal features, 28-day history</text>
+      <rect class="bx" x="198" y="228" width="170" height="44" rx="3"/><text class="t-b" x="206" y="245">VerdictV1 per house-step</text><text class="t-s mu" x="206" y="259">label, confidence, cause probabilities</text>
+      <rect class="bx" x="378" y="228" width="166" height="44" rx="3"/><text class="t-b" x="386" y="245">SHAP / LIME artifacts</text><text class="t-s mu" x="386" y="259">attached to every alarm</text>
+      <path class="ar" d="M284 282 L284 304"/>
+      <!-- investigate -->
+      <rect class="vi" x="14" y="304" width="540" height="134" rx="4"/>
+      <text class="t-h" x="28" y="323">3 INVESTIGATE &middot; agent service :8000</text>
+      <rect class="bx" x="28" y="332" width="232" height="96" rx="3"/>
+      <text class="t-b" x="36" y="349">Engine (LangGraph, checkpointed)</text>
+      <text class="t-s" x="36" y="364">validate &rarr; plan &#8644; act &rarr; retrieve</text>
+      <text class="t-s" x="36" y="377">&rarr; propose &rarr; policy &rarr; dispatch &rarr; await</text>
+      <text class="t-s mu" x="36" y="393">one Groq model turn per step; the model</text>
+      <text class="t-s mu" x="36" y="405">chooses tools, never sets a cause status;</text>
+      <text class="t-s mu" x="36" y="417">claim checker on the explanation</text>
+      <path class="ar2" d="M260 380 L282 380"/>
+      <rect class="bx" x="284" y="332" width="260" height="96" rx="3"/>
+      <text class="t-b" x="292" y="349">Evidence services</text>
+      <text class="t-s" x="292" y="364">Feeder :8101 &middot; readings, 10 checks, mount</text>
+      <text class="t-s" x="292" y="377">Physics &middot; law engine, learned tolerances</text>
+      <text class="t-s" x="292" y="390">Graph :8107 &middot; Neo4j grid topology</text>
+      <text class="t-s" x="292" y="403">Cases :8102 &middot; Qdrant case cards (hints)</text>
+      <text class="t-s" x="292" y="416">Simulator &middot; what-if on a hypothesis</text>
+      <path class="ar" d="M284 438 L284 460"/>
+      <!-- decide -->
+      <rect class="gr" x="14" y="460" width="540" height="90" rx="4"/>
+      <text class="t-h" x="28" y="479">4 DECIDE</text>
+      <rect class="bx" x="28" y="488" width="160" height="52" rx="3"/><text class="t-b" x="36" y="505">Policy (policy-1.5)</text><text class="t-s mu" x="36" y="519">deny by default, per action</text><text class="t-s mu" x="36" y="530">reversible only is automatic</text>
+      <rect class="bx" x="198" y="488" width="170" height="52" rx="3"/><text class="t-b" x="206" y="505">Operator approvals :8103</text><text class="t-s mu" x="206" y="519">approve, reject, override,</text><text class="t-s mu" x="206" y="530">or ask the agent a question</text>
+      <rect class="bx" x="378" y="488" width="166" height="52" rx="3"/><text class="t-b" x="386" y="505">Inspection :8108</text><text class="t-s mu" x="386" y="519">simulated inspector closes</text><text class="t-s mu" x="386" y="530">the case with the finding</text>
+      <path class="ar" d="M284 550 L284 572"/>
+      <!-- share -->
+      <rect class="bx" x="14" y="572" width="540" height="70" rx="4" style="fill:#e9e5f5;stroke:#5b4b9a"/>
+      <text class="t-h" x="28" y="591">5 SHARE &middot; the Noosphere</text>
+      <text class="t-s" x="28" y="608">Reviewed outcome &rarr; reduced candidate card &rarr; reviewer publishes &rarr; indexed in Qdrant</text>
+      <text class="t-s" x="28" y="621">&rarr; retrieved by later investigations as a hint &rarr; revocable. Also: learned tolerances, thresholds,</text>
+      <text class="t-s" x="28" y="634">detector bundle with its leakage audit. Readings never leave the site.</text>
+      <!-- return arrow share -> investigate -->
+      <path class="ar dash" d="M554 607 L572 607 L572 380 L556 380" style="stroke:#5b4b9a"/>
+      <!-- right column -->
+      <rect class="nv" x="582" y="8" width="108" height="170" rx="4"/>
+      <text class="t-b w" x="592" y="27">PLATFORM</text>
+      <text class="t-s w" x="592" y="45">Live</text><text class="t-s w" x="592" y="58">Results</text><text class="t-s w" x="592" y="71">Inside</text><text class="t-s w" x="592" y="84">Noosphere</text>
+      <text class="t-s w" x="592" y="102">Try it</text><text class="t-s w" x="592" y="115">Guide (5 steps)</text>
+      <text class="t-s" x="592" y="140" style="fill:#8fd3d8">served by the agent</text><text class="t-s" x="592" y="152" style="fill:#8fd3d8">service, same origin</text>
+      <rect class="nv" x="582" y="200" width="108" height="442" rx="4" style="fill:#14394f"/>
+      <text class="t-b w" x="592" y="222">AUDIT</text>
+      <text class="t-s w" x="592" y="241">hash-chained</text><text class="t-s w" x="592" y="254">audit.jsonl</text>
+      <text class="t-s" x="592" y="282" style="fill:#8fd3d8">every turn</text><text class="t-s" x="592" y="295" style="fill:#8fd3d8">every tool call</text><text class="t-s" x="592" y="308" style="fill:#8fd3d8">every rule applied</text><text class="t-s" x="592" y="321" style="fill:#8fd3d8">every decision</text>
+      <text class="t-s" x="592" y="349" style="fill:#d6e6ec">no raw series,</text><text class="t-s" x="592" y="362" style="fill:#d6e6ec">no numeric lists</text><text class="t-s" x="592" y="375" style="fill:#d6e6ec">over 16 values</text>
+      <text class="t-s" x="592" y="410" style="fill:#d6e6ec">a failed write</text><text class="t-s" x="592" y="423" style="fill:#d6e6ec">stops the action</text>
+      <path d="M554 241 L582 241 M554 380 L582 380 M554 515 L582 515" stroke="#8fd3d8" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+    </svg>
+    <figcaption><b>Figure 1.</b> The whole system. Solid arrows are the path of one alarm; the dashed return arrow is a published card coming back as a hint to a later investigation. The audit log records stages 2 to 5.</figcaption>
+  </figure>
+
+  <h2>Services and ports</h2>
+  <table>
+    <thead><tr><th>Service</th><th class="n">Port</th><th>Role</th><th>Code</th></tr></thead>
+    <tbody>
+      <tr><td class="k">agent</td><td class="n">8000</td><td>Verdict intake, investigation engine, operator, customer and security APIs, the platform (Next.js, <span class="mono">/platform</span>)</td><td><span class="mono">agent/energymind_agent/service/app.py</span></td></tr>
+      <tr><td class="k">feeder</td><td class="n">8101</td><td>Measurements at the mounted &ldquo;now&rdquo;, the 10 checks, time mount, law inputs</td><td><span class="mono">services/.../feeder/app.py</span></td></tr>
+      <tr><td class="k">cases</td><td class="n">8102</td><td>Case library: candidates, review, approved cards, search, revoke (the sealed-card vault is in the agent service, chapter 8)</td><td><span class="mono">services/.../cases/app.py</span></td></tr>
+      <tr><td class="k">approvals</td><td class="n">8103</td><td>Operator decisions, durable outbox to the agent</td><td><span class="mono">services/.../approvals/app.py</span></td></tr>
+      <tr><td class="k">bench</td><td class="n">8105</td><td>Benchmark runner</td><td><span class="mono">services/.../bench/app.py</span></td></tr>
+      <tr><td class="k">replay / stream</td><td class="n">8106</td><td>The live stream, status for the platform, Try it</td><td><span class="mono">services/.../replay/app.py</span></td></tr>
+      <tr><td class="k">graph</td><td class="n">8107</td><td>Node context and grid exploration over Neo4j</td><td><span class="mono">services/.../graph/app.py</span></td></tr>
+      <tr><td class="k">inspection</td><td class="n">8108</td><td>The simulated inspector (the only run-time reader of the labels)</td><td><span class="mono">services/.../inspection/app.py</span></td></tr>
+      <tr><td class="k">Neo4j, Qdrant, PostgreSQL</td><td class="n">7687, 6333, 5432</td><td>Grid graph; card vectors; PostgreSQL: the sealed-card vault, the jury testbed, checkpoint database (Docker Compose)</td><td><span class="mono">compose.yaml</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Seven invariants no part may break</h2>
+  <ol>
+    <li><b>The detector's label and confidence are never changed downstream.</b> They are copied, and the agent's own probabilities are shown separately as estimates.</li>
+    <li><b>Text never moves a cause.</b> A cause's status changes only when the engine applies a tool <i>result</i> through a rule measured on labelled events. Writing &ldquo;ruled out&rdquo; rules nothing out.</li>
+    <li><b>Nothing runs without a policy decision and an audit record.</b> A failed audit write stops the action.</li>
+    <li><b>Only reversible actions are automatic.</b> A flag that keeps the raw value; everything that changes an asset needs a person.</li>
+    <li><b>An action runs at most once.</b> Decisions are idempotent and the first decision on an action wins.</li>
+    <li><b>Every investigation ends in a proposal or a terminal state.</b> No key, no quota, or a deadline gives the safe minimum with the reason shown, never silence.</li>
+    <li><b>The truth never reaches the agent.</b> Labels and injections are read only by the inspection service, after the agent's conclusion is in the audit. A test guards this.</li>
+  </ol>
+</section>
+
+<!-- ============================ 3 DATA FOUNDATION ============================ -->
+<section class="chapter" id="s3">
+  <h1><span class="num">3</span>Data foundation</h1>
+  <p class="lead">A detector and an agent are only as honest as the data they are measured on. Ours is a simulated Tunisian feeder with injected, labelled faults, and with the cases that make a naive detector fail: normal events that look like faults.</p>
+
+  <h2>The v4 dataset</h2>
+  <div class="cols3">
+    <div class="stat"><div class="v">13</div><div class="l">houses on a SimBench rural low-voltage feeder (LV1.101, one 160 kVA 20/0.4 kV transformer), adapted to Tunisia</div></div>
+    <div class="stat"><div class="v">35,040</div><div class="l">steps per house: the year 2018 at 15-minute resolution</div></div>
+    <div class="stat"><div class="v">4</div><div class="l">PV houses with a LiFePO4 battery and hybrid inverter; the other 9 are grid-only</div></div>
+    <div class="stat"><div class="v">544</div><div class="l">injected faults of 11 anomaly types, labelled where they are visible in the data</div></div>
+    <div class="stat"><div class="v">454</div><div class="l">hard negatives: normal events made to look like faults</div></div>
+    <div class="stat"><div class="v">2</div><div class="l">reference readings added in v4: a second (check) meter on every house, a roof sensor on PV houses</div></div>
+  </div>
+
+  <h2>Split by 14-day blocks, before the injection</h2>
+  <p>The year is cut into 26 blocks of 14 days, assigned <b>before</b> faults are injected, and every event lies inside one block, so no event is shared between two splits. The detector never saw the four test blocks (3, 9, 16 and 22); the platform's live stream starts on one of them, at a random step.</p>
+  <table>
+    <thead><tr><th>Split</th><th>Blocks</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Train</td><td>18 blocks (0, 1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 15, 17, 18, 20, 21, 23, 25)</td><td>Fitting the model; learning law tolerances and check thresholds (on the clean view of the training part of the year)</td></tr>
+      <tr><td class="k">Validation</td><td>6, 12, 19, 24</td><td>Tuning per-type thresholds, rule studies</td></tr>
+      <tr><td class="k">Test</td><td>3, 9, 16, 22</td><td>Reporting only; the live stream. 13 houses, 69,888 house-steps, 728 house-days</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The 14 injected types, reported as 11</h2>
+  <p>The dataset injects <b>11 anomaly types</b>. <b>Meter fault</b> is the type for a meter whose reading is off: it covers drift, noise, current bias and a voltage-sensor fault. They share one physical symptom and one human action (recalibrate or replace the meter). <span class="mono">meter_frozen</span> and <span class="mono">meter_dropout</span> stay apart: a stale channel is a different action.</p>
+  <table>
+    <thead><tr><th>Category</th><th>Type reported</th><th>Houses</th></tr></thead>
+    <tbody>
+      <tr><td class="k" rowspan="3">Real grid event</td><td>localized_grid_outage</td><td>all</td></tr>
+      <tr><td>sustained_undervoltage</td><td>all</td></tr>
+      <tr><td>transformer_overload</td><td>all</td></tr>
+      <tr><td class="k" rowspan="3">Real equipment event</td><td>battery_charge_failure</td><td>PV + battery</td></tr>
+      <tr><td>battery_discharge_failure</td><td>PV + battery</td></tr>
+      <tr><td>pv_partial_shading</td><td>PV + battery</td></tr>
+      <tr><td class="k" rowspan="3">Sensor problem</td><td>meter_frozen</td><td>all</td></tr>
+      <tr><td>meter_dropout</td><td>all</td></tr>
+      <tr><td><b>meter fault</b> (drift, noise, current bias, voltage-sensor fault)</td><td>all</td></tr>
+      <tr><td class="k" rowspan="2">Data manipulation</td><td>falsified_under_report</td><td>all</td></tr>
+      <tr><td>falsified_replay</td><td>all</td></tr>
+    </tbody>
+  </table>
+  <p>Physical events are injected through a power flow, so they are consistent across the feeder; measurement faults are injected on the meter readings. The method, with Tunisian causes for each type, and a validation that every injected event is visible where it should be, are in <span class="mono">docs/ml/</span>.</p>
+
+  <h2>Hard negatives: why the trust layer exists</h2>
+  <p>A hard negative is a normal event dressed as a fault: a cloud passing over the PV houses, a harmless voltage transient or dip, planned communications maintenance, a holiday absence, a new appliance. A detector that only matches patterns raises an alarm on them. Our v4 detector raised an alarm on <b>181 of 404</b> such windows. That gap is the reason for everything after detection: the agent's job is to find out which alarms are real.</p>
+
+  <h2>The clean view</h2>
+  <p>Calibrating on data that still holds injected events would inflate every threshold. The platform therefore declares <i>unclean windows</i> (<span class="mono">services/.../data/unclean.py</span>) and never samples them. The clean view takes the clean folder's 9 grid-only houses; the 4 PV houses come from another simulation, so those houses and the transformer use v4's measured series, and calibration never samples the spans their injected events touch. v3 stays loadable with its own detector (<span class="mono">dataset_v3.yaml</span>).</p>
+</section>
+
+<!-- ============================ 4 STREAMING ============================ -->
+<section class="chapter" id="s4">
+  <h1><span class="num">4</span>Streaming</h1>
+  <p class="lead">The stream turns readings into one case at a time, tells the agent where &ldquo;now&rdquo; is in the data, and waits for the agent before it opens the next case. A stream with no agent floods a queue; an agent with no stream has nothing well-formed to investigate. They are one system.</p>
+
+  <figure>
+    <svg viewBox="0 0 700 330" role="img" aria-label="One tick of the stream">
+      <rect class="lane" x="8" y="8" width="684" height="150" rx="4"/>
+      <text class="t-h" x="20" y="28">ONE TICK = ONE 15-MINUTE DATA STEP (clock_mode)</text>
+      <rect class="tl" x="20" y="42" width="102" height="100" rx="3"/><text class="t-b" x="28" y="60">1 Score</text><text class="t-s" x="28" y="76">every house, this</text><text class="t-s" x="28" y="88">step only (about</text><text class="t-s" x="28" y="100">2 s for 13 houses)</text><text class="t-s mu" x="28" y="120">label &ne; normal</text><text class="t-s mu" x="28" y="132">= an alarm</text>
+      <path class="ar" d="M122 92 L138 92"/>
+      <rect class="tl" x="138" y="42" width="116" height="100" rx="3"/><text class="t-b" x="146" y="60">2 Place</text><text class="t-s" x="146" y="76">into the open case</text><text class="t-s" x="146" y="88">(counted, not posted),</text><text class="t-s" x="146" y="100">a waiting event, or a</text><text class="t-s" x="146" y="112">new event in the queue</text>
+      <path class="ar" d="M254 92 L270 92"/>
+      <rect class="tl" x="270" y="42" width="116" height="100" rx="3"/><text class="t-b" x="278" y="60">3 Mount</text><text class="t-s" x="278" y="76">if the agent is free:</text><text class="t-s" x="278" y="88">POST feeder</text><text class="t-s" x="278" y="100">/v1/admin/mount so the</text><text class="t-s" x="278" y="112">event's end is &ldquo;now&rdquo;</text>
+      <path class="ar" d="M386 92 L402 92"/>
+      <rect class="tl" x="402" y="42" width="130" height="100" rx="3"/><text class="t-b" x="410" y="60">4 Post</text><text class="t-s" x="410" y="76">verdicts (oldest first,</text><text class="t-s" x="410" y="88">times shifted by the</text><text class="t-s" x="410" y="100">mount offset) to</text><text class="t-s" x="410" y="112">/v1/verdicts, then SHAP</text><text class="t-s" x="410" y="124">to /v1/attributions</text>
+      <path class="ar" d="M532 92 L548 92"/>
+      <rect class="tl" x="548" y="42" width="134" height="100" rx="3"/><text class="t-b" x="556" y="60">5 Poll</text><text class="t-s" x="556" y="76">GET investigation</text><text class="t-s" x="556" y="88">until settled:</text><text class="t-s" x="556" y="100">awaiting_approval,</text><text class="t-s" x="556" y="112">closed, unresolved,</text><text class="t-s" x="556" y="124">superseded, rejected</text>
+      <!-- clock -->
+      <rect class="lane" x="8" y="170" width="684" height="72" rx="4"/>
+      <text class="t-h" x="20" y="190">THE CLOCK: TWO SPEEDS</text>
+      <rect class="gr" x="20" y="198" width="320" height="36" rx="3"/><text class="t-b" x="28" y="214">Quiet: one step every 5 s</text><text class="t-s mu" x="28" y="227">no case open or waiting; the screen is never still</text>
+      <rect class="am" x="350" y="198" width="332" height="36" rx="3"/><text class="t-b" x="358" y="214">Investigating: median of the last 5 investigations</text><text class="t-s mu" x="358" y="227">between 120 s and 600 s per step, 400 s before any is measured</text>
+      <!-- mount -->
+      <rect class="lane" x="8" y="254" width="684" height="68" rx="4"/>
+      <text class="t-h" x="20" y="274">THE TIME MOUNT</text>
+      <rect class="bx" x="20" y="282" width="150" height="32" rx="3"/><text class="t-s" x="28" y="296">data time: Feb 2018</text><text class="t-s mu" x="28" y="308">where the event really is</text>
+      <path class="ar2" d="M170 298 L270 298"/><text class="t-s" x="196" y="292" style="fill:#0e7c86">shift by offset</text>
+      <rect class="bx" x="270" y="282" width="150" height="32" rx="3"/><text class="t-s" x="278" y="296">live time: now (UTC)</text><text class="t-s mu" x="278" y="308">what the agent asks for</text>
+      <text class="t-s" x="436" y="292">The feeder serves 2018 as &ldquo;now&rdquo;; verdicts are shifted by</text><text class="t-s" x="436" y="305">the same offset. &ldquo;The last hour&rdquo; is the hour before the</text><text class="t-s" x="436" y="318">event; the agent can never read past its end.</text>
+    </svg>
+    <figcaption><b>Figure 2.</b> The stream's loop, its two clock speeds, and the time mount (offset = live_t0 &minus; data_t0, set per event by the feeder's <span class="mono">ReplayTimeline</span>). At the end of the live range the stream restarts at a new random step (after a 2 s pause), so it never ends and can never spin.</figcaption>
+  </figure>
+
+  <h2>Events: what becomes one case</h2>
+  <p>Without grouping, every flagged step is its own investigation: hundreds of weak cases, the model quota gone in minutes, nothing finishing. The stream applies four rules (<span class="mono">stream.py: place(), group_events()</span>):</p>
+  <table>
+    <thead><tr><th style="width:18%">Unit</th><th>Rule</th><th class="n" style="width:14%">Setting</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Episode</td><td>One house's alarm steps separated by at most one normal step.</td><td class="n">max_gap_steps = 1</td></tr>
+      <tr><td class="k">Event</td><td>Episodes of different houses within 30 minutes of each other. One feeder incident gives one case, not 13.</td><td class="n">event_margin_minutes = 30</td></tr>
+      <tr><td class="k">Open case</td><td>An alarm on a house that belongs to the open case is <i>counted, not posted</i>: it is in the agent's future, because the agent investigates as of the event's end. An alarm continuing an already-investigated fault is not reopened.</td><td class="n">&nbsp;</td></tr>
+      <tr><td class="k">Posting</td><td>Only the newest window per house is posted.</td><td class="n">windows_posted_per_node = 1</td></tr>
+      <tr><td class="k">Waiting</td><td>While the agent is busy, a separate event shows immediately as &ldquo;detected, waiting for the agent&rdquo; and is mounted and posted on its turn, oldest first. Try it injections go next in line.</td><td class="n">one case at a time</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What the detector gives the stream</h2>
+  <p>A <b>plugin</b> (<span class="mono">V3Plugin</span> and <span class="mono">RawStreamSource</span> in <span class="mono">detector/runtime/raw_stream.py</span>) with two calls. <span class="mono">source.rows(start, end, nodes)</span> returns one row per house and step with the model's outputs and its input features, computed from raw readings with 28 days (2,688 steps) of history before <span class="mono">start</span>. <span class="mono">plugin.score(rows)</span> returns one <span class="mono">VerdictV1</span> per row; normal rows still get a small verdict (the platform shows every house's score) but are never posted to the agent.</p>
+  <div class="callout warn">
+    <b class="h">The causality test</b>
+    <p>A live stream is only possible if the features are causal. It is pinned by <span class="mono">test_a_window_with_28_days_of_history_equals_the_whole_year</span>: scoring a window with 28 days of history must give exactly what scoring the whole year gives at those steps.</p>
+  </div>
+
+  <h2>Try it: a fault both the detector and the agent see</h2>
+  <p>A visitor breaks a meter on the platform (frozen, dropout, tampering and so on). The fault is written as an <b>overlay</b>: raw rows that replace the house's readings over a window, starting at the stream's position (<span class="mono">data/overlay.py</span>, <span class="mono">replay/tryit.py</span>, <span class="mono">detector/injector.py</span>). <b>Every reader of raw readings applies the overlay</b>: the feeder, so the agent's checks see it, and the detector runtime, so the model scores it. One truth, two readers. The overlay holds readings only; what was injected stays in the replay service and is shown only after the agent's proposal.</p>
+  <table>
+    <thead><tr><th>Setting</th><th class="n">Value</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Fault window</td><td class="n">6 h (24 h for under-reporting)</td><td>Measured: tampering over 6 h was not flagged; over 24 h it was (4 of 4). The dataset's own tampering lasts days.</td></tr>
+      <tr><td>Cooldown, daily cap</td><td class="n">120 s, 20 a day</td><td>Keeps model quota for the live stream</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The stream's HTTP surface (port 8106)</h2>
+  <p><span class="mono">POST /v1/replay/start</span> (body empty: the dataset's live range, random start), <span class="mono">POST /v1/replay/stop</span>, <span class="mono">GET /v1/replay</span> (state, position, pace, the strip of recent steps with every house's score, the queue, the current case; polled by the platform), <span class="mono">POST /v1/replay/inject</span> (Try it). One run at a time, in a thread. The driver talks only to a <span class="mono">Ports</span> dataclass (post verdict, read investigation, mount time), so it is tested with fakes.</p>
+</section>
+
+<!-- ============================ 5 DETECTION ============================ -->
+<section class="chapter" id="s5">
+  <h1><span class="num">5</span>Detection</h1>
+  <p class="lead">One XGBoost model scores every house at every step. Its job is to be a fast, explainable first reader, not the last word: it hands the agent a suspect, a probability per cause, and the reasons.</p>
+
+  <h2>The model</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Algorithm.</b> XGBoost <span class="mono">multi:softprob</span> over normal and the anomaly classes; the platform reports the 11 anomaly types of chapter 3.</li>
+        <li><b>Inputs.</b> 148 causal features of <i>one house</i>: its meter, the transformer meter, and two reference readings (the second meter; on PV houses a roof irradiance and module-temperature sensor).</li>
+        <li><b>History.</b> Features need the previous 28 days of the house's own usual level; none looks ahead.</li>
+        <li><b>Thresholds.</b> Per-type, tuned on validation blocks only. A step whose strongest type is within 25 % of its threshold is flagged <span class="mono">review</span>.</li>
+        <li><b>Export.</b> Weights exported to XGBoost's own JSON (<span class="mono">model/model.json</span>), so there is no pickle at run time.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="callout ok">
+        <b class="h">Leakage audit</b>
+        <p>Anything only the simulator could know (the exact appliance sum, S versus P and Q checks) was removed and replaced by the house's own history. The audit finds <b>0 suspect features</b>. The duration features and, for battery charge failures, the PV-against-roof-sensor ratio are expected by definition. The runtime <i>refuses</i> a bundle whose audit is missing, stale or not clean (<span class="mono">leakage_gate: refuse</span>).</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Why XGBoost</h2>
+  <p>We compared six supervised models on the same data, features, splits and threshold rule: LightGBM, XGBoost, Random Forest, HistGradientBoosting, an MLP and Extra Trees (dataset v3, 11 types). Their macro F1 lies within 0.03 of each other (0.79 to 0.82), so accuracy alone does not choose. We run XGBoost for five reasons.</p>
+  <table>
+    <tr><th>Model</th><th>Macro F1</th><th>Alarm precision</th><th>False alarms per house-day</th></tr>
+    <tr><td>LightGBM</td><td>0.813</td><td>0.975</td><td>0.150</td></tr>
+    <tr><td><b>XGBoost</b></td><td>0.813</td><td><b>0.980</b></td><td>0.158</td></tr>
+    <tr><td>Random Forest</td><td>0.820</td><td>0.958</td><td>0.231</td></tr>
+    <tr><td>HistGradientBoosting</td><td>0.815</td><td>0.969</td><td>0.177</td></tr>
+    <tr><td>MLP</td><td>0.800</td><td>0.947</td><td>0.299</td></tr>
+    <tr><td>Extra Trees</td><td>0.792</td><td>0.924</td><td>0.467</td></tr>
+  </table>
+  <ul>
+    <li><b>Few false alarms, precise alarms.</b> Every alarm starts an investigation and may reach a person. XGBoost's alarms are the most precise of the six, and it raises 0.158 false alarms per house-day against 0.231 for Random Forest and 0.467 for Extra Trees.</li>
+    <li><b>Exact explanations.</b> Tree ensembles give exact SHAP values, so every alarm carries the features behind it.</li>
+    <li><b>No pickle at run time.</b> The trees save as JSON text and the platform loads that file only.</li>
+    <li><b>Gaps handled natively.</b> Meter dropouts leave missing readings; XGBoost routes them down a learned branch, with no imputation.</li>
+    <li><b>Improved with a fixed protocol.</b> The ML team's improvement work was done on XGBoost, with keep-or-drop rules written before the experiments, on validation blocks only.</li>
+  </ul>
+  <div class="callout warn">
+    <b class="h">What this does not show</b>
+    <p>XGBoost is not more accurate than LightGBM (same test macro F1, 0.813) and Random Forest scores 0.007 higher; with 4 to 8 test events for some types, gaps this small are not significant. LightGBM would have been a defensible choice. The six-model numbers are on dataset v3 and are not comparable with the 0.70 macro F1 measured on dataset v4 in chapter 11.</p>
+  </div>
+
+  <h2>The verdict contract</h2>
+  <p>Every house-step becomes a <span class="mono">VerdictV1</span> (<span class="mono">contracts/energymind_contracts/verdict.py</span>). The mapping from the detector's types (14, reported as 11) to the agent's cause vocabulary is <span class="mono">TYPES</span> in <span class="mono">detector/v3_verdict.py</span>.</p>
+  <table>
+    <thead><tr><th style="width:24%">Field</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="k">incident_id, node_id, start, end</td><td>One house, one step; timezone-aware times</td></tr>
+      <tr><td class="k">probs</td><td>[normal, measurement_problem, physical_event], sums to 1; the per-type probabilities folded into three families</td></tr>
+      <tr><td class="k">label</td><td><span class="mono">normal</span>, <span class="mono">measurement_problem</span>, <span class="mono">physical_event</span> or <span class="mono">unresolved</span> (both families within 15 % of each other)</td></tr>
+      <tr><td class="k">confidence</td><td>The model's probability for its label. Copied, never changed downstream</td></tr>
+      <tr><td class="k">hypotheses, channels</td><td>The agent's cause vocabulary (for example <span class="mono">frozen_or_dropout</span>, <span class="mono">sensor_bias:v</span>) and the suspect channels (v, p, i, soc, pv&hellip;)</td></tr>
+      <tr><td class="k">top_features</td><td>SHAP reasons</td></tr>
+      <tr><td class="k">window.cause_probs</td><td>The model's probability per cause plus <span class="mono">normal</span>: the starting point of the agent's weighing</td></tr>
+      <tr><td class="k">content_hash, model_run_id, model_version</td><td>Identity. A late explanation is matched on node, run id and feature hash</td></tr>
+      <tr><td class="k">proposed_action</td><td><b>Always empty.</b> Nothing the detector suggests may reach the policy</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Explanations: SHAP and LIME</h2>
+  <p>SHAP rides on each alarm; LIME is available on demand. In the explainability study (on the v3 model, same classes), the SHAP contributions plus the bias add up to the model output (max difference 4.2e-07 on 300 test rows), and the native TreeSHAP matches the <span class="mono">shap</span> package exactly on 100 rows. Per type, the top features are meaningful in plain words, for example:</p>
+  <table>
+    <thead><tr><th>Type</th><th>Top SHAP features (meaning)</th></tr></thead>
+    <tbody>
+      <tr><td class="k">meter_frozen</td><td>meter values repeated exactly; voltage value repeated exactly</td></tr>
+      <tr><td class="k">falsified_replay</td><td>readings identical to 24 h earlier; voltage versus 24 h earlier</td></tr>
+      <tr><td class="k">falsified_under_report</td><td>the house's share of the transformer's monitored group versus its usual share; meter power versus its usual level at this hour</td></tr>
+      <tr><td class="k">voltage_sensor_fault</td><td>spread between the three phase voltages; house voltage versus transformer voltage</td></tr>
+      <tr><td class="k">transformer_overload</td><td>power of the rest of the monitored group; transformer loading versus its recent level</td></tr>
+      <tr><td class="k">localized_grid_outage</td><td>grid (STEG) available; no voltage at the meter</td></tr>
+    </tbody>
+  </table>
+  <p>Explanations are shown as <i>model behaviour</i>, never as evidence. LIME and SHAP agree on the first feature in about half of the rows (mean top-5 overlap 2.2 of 5), which is why the agent leans on the checks and physics rather than on the attributions.</p>
+
+  <h2>Measured on the four test blocks</h2>
+  <p>13 houses, 69,888 steps, labels opened only after scoring, by our own streaming runtime. Results in <span class="mono">results/detector/</span>.</p>
+  <div class="cols3">
+    <div class="stat"><div class="v">0.70</div><div class="l">macro F1 over the 11 anomaly types</div></div>
+    <div class="stat"><div class="v">0.79 / 0.84</div><div class="l">alarm precision / step recall</div></div>
+    <div class="stat"><div class="v">89 %</div><div class="l">of events found (macro event recall)</div></div>
+    <div class="stat"><div class="v">0.89</div><div class="l">false alarms per house-day (unchanged)</div></div>
+    <div class="stat"><div class="v">181 / 404</div><div class="l">hard-negative windows that still raised an alarm</div></div>
+    <div class="stat"><div class="v">0</div><div class="l">suspect features in the leakage audit</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Type (11 reported)</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">Events found</th></tr></thead>
+    <tbody>
+      <tr><td>localized_grid_outage</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">32 / 32</td></tr>
+      <tr><td>falsified_replay</td><td class="n">1.00</td><td class="n">0.99</td><td class="n">0.99</td><td class="n">5 / 5</td></tr>
+      <tr><td>transformer_overload</td><td class="n">0.84</td><td class="n">0.98</td><td class="n">0.91</td><td class="n">52 / 52</td></tr>
+      <tr><td>sustained_undervoltage</td><td class="n">0.77</td><td class="n">1.00</td><td class="n">0.87</td><td class="n">52 / 52</td></tr>
+      <tr><td>falsified_under_report</td><td class="n">0.58</td><td class="n">0.99</td><td class="n">0.73</td><td class="n">6 / 6</td></tr>
+      <tr><td>battery_charge_failure</td><td class="n">0.99</td><td class="n">0.53</td><td class="n">0.69</td><td class="n">4 / 5</td></tr>
+      <tr><td>pv_partial_shading</td><td class="n">0.56</td><td class="n">0.89</td><td class="n">0.69</td><td class="n">4 / 4</td></tr>
+      <tr><td><b>meter fault</b></td><td class="n">0.63</td><td class="n">0.58</td><td class="n">0.60</td><td class="n">24 / 24</td></tr>
+      <tr><td>meter_dropout</td><td class="n">0.39</td><td class="n">0.84</td><td class="n">0.54</td><td class="n">6 / 7</td></tr>
+      <tr><td>meter_frozen</td><td class="n">0.61</td><td class="n">0.42</td><td class="n">0.49</td><td class="n">5 / 7</td></tr>
+      <tr><td>battery_discharge_failure</td><td class="n">0.42</td><td class="n">0.13</td><td class="n">0.20</td><td class="n">3 / 7</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <b class="h">Reading these honestly</b>
+    <p>Grid events and replayed data are detected almost perfectly. Meter faults taken together (F1 0.60) and battery discharge failure (F1 0.20) are weak, and 0.89 false alarms per house-day, with an alarm on 181 of 404 hard negatives (45 %), is a lot to hand to people. This is not hidden: it is the measured weakness the investigation layer is built to absorb, because a flag costs a person's attention while a wrong automatic repair costs the grid.</p>
+  </div>
+</section>
+
+<!-- ============================ 6 INVESTIGATION ============================ -->
+<section class="chapter" id="s6">
+  <h1><span class="num">6</span>Investigation</h1>
+  <p class="lead">A bounded, durable, evidence-first investigator. It turns an uncertain verdict into a proposal backed by independent physical evidence, in at most three checks and ten minutes, and it cannot lie about what it found.</p>
+
+  <h2>Intake</h2>
+  <ol>
+    <li><b>Validate.</b> <span class="mono">POST /v1/verdicts</span>: <span class="mono">salvage_verdict</span> checks the contract. A bad verdict is stored as rejected with its reason and answered 422.</li>
+    <li><b>Coordinate.</b> <span class="mono">coordinator.ingest_detail</span> turns it into an <span class="mono">InvestigationRequest</span>, or answers <i>absorbed</i> (a normal verdict, or one belonging to an open episode of a house). A house's episode is re-investigated only when it has doubled, its confidence moved by 0.2, or it crossed a policy line.</li>
+    <li><b>Accept durably.</b> <span class="mono">engine.accept(req)</span> writes the request before answering. The investigation then runs in a background task, so the HTTP answer is immediate.</li>
+  </ol>
+
+  <h2>The engine: a checkpointed graph</h2>
+  <figure>
+    <svg viewBox="0 0 700 250" role="img" aria-label="The engine graph">
+      <rect class="lane" x="8" y="8" width="684" height="150" rx="4"/>
+      <text class="t-h" x="20" y="28">LangGraph StateGraph &middot; checkpointed synchronously after every node</text>
+      <rect class="tl" x="20" y="48" width="66" height="44" rx="3"/><text class="t-b" x="28" y="68">validate</text><text class="t-s mu" x="28" y="82">scope, context</text>
+      <path class="ar" d="M86 70 L102 70"/>
+      <rect class="vi" x="102" y="48" width="56" height="44" rx="3"/><text class="t-b" x="112" y="68">plan</text><text class="t-s mu" x="112" y="82">leads</text>
+      <path class="ar" d="M158 70 L176 70"/>
+      <rect class="vi" x="176" y="48" width="96" height="44" rx="3" style="stroke-width:2"/><text class="t-b" x="186" y="68">act</text><text class="t-s mu" x="186" y="82">ONE LLM turn</text>
+      <path class="ar2" d="M224 48 C 224 28, 250 28, 250 48"/><text class="t-s" x="198" y="24" style="fill:#0e7c86">loops until submit_proposal</text>
+      <path class="ar" d="M272 70 L290 70"/>
+      <rect class="tl" x="290" y="48" width="66" height="44" rx="3"/><text class="t-b" x="298" y="68">retrieve</text><text class="t-s mu" x="298" y="82">past cases</text>
+      <path class="ar" d="M356 70 L372 70"/>
+      <rect class="tl" x="372" y="48" width="70" height="44" rx="3"/><text class="t-b" x="380" y="68">propose</text><text class="t-s mu" x="380" y="82">claim check</text>
+      <path class="ar" d="M442 70 L458 70"/>
+      <rect class="gr" x="458" y="48" width="64" height="44" rx="3"/><text class="t-b" x="466" y="68">policy</text><text class="t-s mu" x="466" y="82">per action</text>
+      <path class="ar" d="M522 70 L538 70"/>
+      <rect class="gr" x="538" y="48" width="70" height="44" rx="3"/><text class="t-b" x="546" y="68">dispatch</text><text class="t-s mu" x="546" y="82">idempotent</text>
+      <path class="ar" d="M608 70 L624 70"/>
+      <rect class="am" x="624" y="48" width="58" height="44" rx="3"/><text class="t-b" x="632" y="68">await</text><text class="t-s mu" x="632" y="82">interrupt()</text>
+      <path d="M20 112 L682 112" stroke="#aab7c0" stroke-dasharray="3 3"/>
+      <text class="t-s mu" x="20" y="128">A crash replays at most one node. The human pause is a real interrupt(). A lease (one owner, renewed at each node, 60 s TTL) stops</text>
+      <text class="t-s mu" x="20" y="142">two workers touching one investigation. A watchdog gives a thread past deadline + 30 s its fallback proposal.</text>
+      <rect class="lane" x="8" y="170" width="684" height="72" rx="4"/>
+      <text class="t-h" x="20" y="190">GUARANTEES</text>
+      <text class="t-s" x="20" y="208">Always a proposal or a terminal state</text><text class="t-s" x="250" y="208">An action runs at most once</text><text class="t-s" x="450" y="208">Nothing runs without a policy decision and an audit record</text>
+      <text class="t-s" x="20" y="226">The detector's label and confidence are never changed</text><text class="t-s" x="338" y="226">The policy and agent-config hashes are pinned per investigation</text>
+    </svg>
+    <figcaption><b>Figure 3.</b> The investigation engine (<span class="mono">engine/core.py</span>). Checkpoints go to a durable store (SQLite in the local stack; PostgreSQL is provisioned in <span class="mono">compose.yaml</span>). A finished case keeps its step-by-step replay for 90 days; the audit log is kept forever.</figcaption>
+  </figure>
+
+  <h2>The agent loop</h2>
+  <p>Each <b>act</b> step is one model turn (<span class="mono">engine/agentic.py</span>, <span class="mono">harness/loop.py</span>). The model reads the <b>case file</b> (<span class="mono">harness/case_file.py</span>), re-rendered each turn: the incident, every cause with its status and the evidence applied so far, the tool results, the budget left, and the detector's suspect given as a <b>lead</b>, never as evidence. It calls one tool. On the last turn only <span class="mono">submit_proposal</span> is offered, and forced.</p>
+  <table>
+    <thead><tr><th style="width:22%">Tool</th><th>What it does</th><th style="width:26%">Backed by</th></tr></thead>
+    <tbody>
+      <tr><td class="k">get_node_context</td><td>The house's meters, channels, asset class, zone and neighbours</td><td>Neo4j through the graph service</td></tr>
+      <tr><td class="k">explore_grid</td><td>Supply path, zone, same-bus and meter relations; neighbours ranked by cable impedance</td><td>Neo4j (parameterised Cypher; nothing the model writes becomes Cypher)</td></tr>
+      <tr><td class="k">get_measurements</td><td>Readings of any channel at the mounted &ldquo;now&rdquo;, never later</td><td>Feeder service</td></tr>
+      <tr><td class="k">evaluate_laws</td><td>The physical laws on the node's context, plus a symptom screen</td><td>Physics engine</td></tr>
+      <tr><td class="k">run_check</td><td>One of the 10 statistical checks; budget of 3 per investigation</td><td>Feeder checks</td></tr>
+      <tr><td class="k">simulate_hypothesis</td><td>What a cause would look like in the readings</td><td>Feeder simulator</td></tr>
+      <tr><td class="k">search_cases</td><td>Reviewed past cases similar to this one; hints only</td><td>Qdrant, multilingual-e5</td></tr>
+      <tr><td class="k">get_explanation</td><td>SHAP reasons, labelled as model behaviour</td><td>Attribution store</td></tr>
+      <tr><td class="k">note</td><td>A recorded observation; moves nothing</td><td>Case file</td></tr>
+      <tr><td class="k">submit_proposal</td><td>Ends the investigation with an explanation and recommended actions</td><td>Proposal builder</td></tr>
+    </tbody>
+  </table>
+  <p>Tools are registered with a JSON schema; arguments are validated, every call is scoped and never raises, and each call is written to the case file and the audit (<span class="mono">harness/toolset.py</span>, <span class="mono">tools.py</span>). If the model submits while an unused check could still rule out an open cause, it is sent back <b>once</b> (<span class="mono">case/remaining.py</span>).</p>
+
+  <h3>The model, its limits, its budget</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Model</td><td>Groq <span class="mono">openai/gpt-oss-120b</span>, reasoning effort medium, temperature 0.2, up to 2,048 completion tokens per turn. A fallback model is configured.</td></tr>
+      <tr><td class="k">Keys</td><td>One or several (<span class="mono">GROQ_API_KEYS=k1,k2,&hellip;</span>), one per account you may pool. Each call goes to a key with budget left; a key Groq reports as spent rests until its retry-after while the call moves on. Logs show only the last four characters.</td></tr>
+      <tr><td class="k">Per investigation</td><td>Deadline 600 s; no new check under 30 s left; at most 3 checks; 5 failed tool calls; 40 graph steps; 3 past cases retrieved</td></tr>
+      <tr><td class="k">No model</td><td>No key or quota spent: the case ends <i>agent could not conclude</i>, the evidence gathered is kept and explained (the laws and checks already run, in the written explanation and on the case screen), readings are flagged and an inspection requested. Nothing pretends to be a conclusion.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Evidence: the 10 checks</h2>
+  <p>Each check is a statistic plus a decision against a threshold <b>learned on clean data</b> at a 1 % false-positive rate (<span class="mono">feeder/checks.py</span>, <span class="mono">feeder/calibrate.py</span>). &ldquo;Normal&rdquo; is claimed only if the suspect moved enough for the check to see it (the gate); otherwise the answer is <i>unsupported</i>. An unsupported answer carries the check's own reason (for example, the reading moved too little for the check to see), shown to the agent, in the explanation and on the case screen; it counts neither for nor against a cause. Check windows span several data steps, six by default (a one-step window made 157 of 165 early checks &ldquo;cannot be evaluated&rdquo;). One more source is not a statistic: <span class="mono">maintenance_window</span> reads the site's planned-work calendar, an operational record kept apart from the labels, and says whether work was planned on the house's link in the window. It supports no fault and eliminates nothing; on the test blocks it fired on 34 of 34 communications-maintenance windows and on none of 543 fault events. Where a site keeps no calendar, nothing is assumed.</p>
+  <div class="cols">
+    <table>
+      <thead><tr><th>Check</th><th>Question it answers</th></tr></thead>
+      <tbody>
+        <tr><td class="k">neighbour_voltage_consistency</td><td>Do neighbours' voltages move with it?</td></tr>
+        <tr><td class="k">upstream_voltage_consistency</td><td>Does the transformer's voltage agree?</td></tr>
+        <tr><td class="k">feeder_power_balance</td><td>Does power add up on the feeder?</td></tr>
+        <tr><td class="k">neighbour_pv_consistency</td><td>Do neighbouring PV houses agree?</td></tr>
+        <tr><td class="k">load_context</td><td>Is it explained by the usual load pattern?</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Check</th><th>Question it answers</th></tr></thead>
+      <tbody>
+        <tr><td class="k">phase_balance</td><td>Are the three phases balanced?</td></tr>
+        <tr><td class="k">frozen_run</td><td>Are values repeating exactly?</td></tr>
+        <tr><td class="k">replay_match</td><td>Do values replay an earlier day?</td></tr>
+        <tr><td class="k">noise_level</td><td>Has the noise level changed?</td></tr>
+        <tr><td class="k">check_meter_agreement</td><td>Does the house's <b>second meter</b> agree with its main meter?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b class="h">The second meter</b>
+    <p>A real event moves both meters; a fault of the main meter moves it alone. On labelled v4 events the check disagreed on 14 of 18 definite tampering windows and 23 of 25 frozen or dropped-out ones, never under 48 outages. It also disagreed on 33 of 339 definite no-fault windows, so it <i>weighs</i> the evidence and rules out only an outage.</p>
+  </div>
+
+  <h2>Evidence: the physical-law engine</h2>
+  <p>Laws are evaluated on the node's context with tolerances <b>learned on clean data</b> as a margin (1.5) times the 99th-percentile clean statistic (<span class="mono">physics/laws.yaml</span>, <span class="mono">lawdata/calibrate.py</span>). A law that cannot fail on the data, because a channel is computed from the others, is refused rather than learned. A source whose relearned tolerance is more than 25 % wider than the clean reference is refused, so injected anomalies in the learning slice cannot silently widen a law.</p>
+  <table>
+    <thead><tr><th>Group</th><th>Laws (catalogue ids)</th></tr></thead>
+    <tbody>
+      <tr><td class="k">The node's own meter</td><td>L1 meter consistency &middot; L2 power triangle &middot; L3 frequency &middot; L8 energy register</td></tr>
+      <tr><td class="k">The zone (Kirchhoff)</td><td>L4 zone balance, active power &middot; L5 zone balance, reactive power</td></tr>
+      <tr><td class="k">Voltage along the supply path</td><td>L6 branch KVL &middot; L7 voltage sensitivity (against verified neighbours)</td></tr>
+      <tr><td class="k">Ratings and loading</td><td>L10 PV bounds (nothing at night) &middot; L12 thermal loading &middot; L13 device limits</td></tr>
+      <tr><td class="k">PV, battery, backup</td><td>L14 battery energy balance &middot; L15 charge availability &middot; L16 backup supply &middot; L17 PV neighbours</td></tr>
+      <tr><td class="k">Data quality</td><td>L18 data completeness (missing samples)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Laws are numbered L1 to L18; the catalogue defines 16 evaluable ids (L9 and L11 are unassigned). L15, L16 and L18 compare with declared bounds rather than learned tolerances, because their events are exactly what an injected learning slice is full of.</p>
+
+  <h2>How a cause moves: the rules, and the weighing</h2>
+  <div class="callout">
+    <b class="h">The rule that keeps an LLM agent honest</b>
+    <p>The model chooses <i>what to look at</i> and argues. It never sets a status. Each check and law outcome <b>supports</b> or <b>eliminates</b> causes through <span class="mono">agent/configs/reasoning.yaml</span>, applied by the engine to the tool <i>result</i>.</p>
+  </div>
+  <ul>
+    <li><b>ADR-6.</b> An outcome may eliminate a cause only if the labelled-event study <b>saw that cause at least 18 times</b> under that check and <b>never saw that outcome</b> under it. Everything else only supports. A test enforces this (<span class="mono">tests/test_check_eliminations.py</span>).</li>
+    <li>Only evidence from an <b>independent</b> meter may eliminate a cause of another family. A local check may only separate causes of its own family.</li>
+    <li>An outcome seen on clean windows never rules out normal behaviour.</li>
+    <li>Cause families: <i>grid</i> (outage, grid voltage event, demand change, phase imbalance, transformer overload, service-connection fault), <i>measurement</i> (sensor bias, drift, scale, noise, frozen or dropout, delay or replay, falsified reporting), <i>benign</i> (new load, PV ramp) and <i>model</i> (model mismatch).</li>
+  </ul>
+  <h3>Weighing (case/belief.py)</h3>
+  <p>Every case carries a probability per cause. It starts from the detector's own per-cause probabilities (<span class="mono">window.cause_probs</span>, floor 0.01 so no cause is impossible) and is multiplied by <b>how often each check or law answer was measured under that cause</b> on labelled events (Laplace-smoothed, &alpha; = 1; the <span class="mono">observed</span> tables of <span class="mono">check_power.yaml</span> and <span class="mono">law_power.yaml</span>), then renormalised. The agent is told which unused check would tell it the most (value of information). The numbers are shown as estimates, not as the detector's confidence.</p>
+  <div class="callout warn">
+    <b class="h">What the measurement taught us</b>
+    <p>Automatic closing on the weighing alone is governed by <span class="mono">policy.yaml: belief.close_min</span>, measured on events the detector never trained on (<span class="mono">results/agent/belief_calibration.json</span>). On v3 it was 0.99 (21 closures, none wrong). On v4 the replay includes hard negatives, and at every threshold about 4 in 10 automatic closures would be wrong (14 at 0.99, 6 wrong): planned comms maintenance reads as a dropout, a cloud passage as replayed data. So on v4 <b>close_min is 1.0 and nothing closes on the weighing alone</b>: the estimate is shown and a person decides.</p>
+  </div>
+  <p>Rules were re-audited on v4: <span class="mono">not_frozen</span> no longer rules a frozen meter out (seen 21 times under one); the second meter's disagreement now rules an outage out; <span class="mono">neighbours_moved</span> and <span class="mono">upstream_moved</span> no longer rule a frozen meter out.</p>
+
+  <h2>The proposal</h2>
+  <ul>
+    <li><b>Claim checker</b> (<span class="mono">case/claim_checker.py</span>): every number and identifier in the explanation must appear in the evidence (within 1 %). One repair turn is allowed, then a template is used (English, French and Arabic catalogues).</li>
+    <li><b>Proposal builder</b> (<span class="mono">case/proposal_builder.py</span>): decides which actions the evidence allows. A recommended action is kept only if the evidence permits it, and may only be <i>more cautious</i> than what the model asked.</li>
+    <li>The proposal carries the causes kept and ruled out with their evidence ids, the escalation reason, and the actions. An asset-changing action needs exactly one open cause; a quarantine is rejected while a grid cause is open.</li>
+  </ul>
+</section>
+
+<!-- ============================ 7 DECISION AND ESCALATION ============================ -->
+<section class="chapter" id="s7">
+  <h1><span class="num">7</span>Decision and escalation</h1>
+  <p class="lead">Who decides what, and why. The model never decides authority: a versioned policy does, and people decide everything the policy will not.</p>
+
+  <h2>The policy: deny by default (policy-1.5)</h2>
+  <p>Each action has an <b>authority</b>, a <b>minimum confidence</b>, whether it <b>mutates an asset</b> and an <b>expiry</b> (<span class="mono">agent/configs/policy.yaml</span>). The policy file's hash is pinned per investigation: a case paused before a policy change is superseded on resume, and an approval given under other values is refused.</p>
+  <table>
+    <thead><tr><th>Action</th><th>Authority</th><th class="n">Min. confidence</th><th>Mutates asset</th><th class="n">Expires</th></tr></thead>
+    <tbody>
+      <tr><td class="k">flag_sample</td><td><span class="tag g">auto</span></td><td class="n">0.00</td><td>no (keeps the raw value)</td><td class="n">60 min</td></tr>
+      <tr><td class="k">advisory_estimate</td><td><span class="tag g">auto</span></td><td class="n">0.70</td><td>no</td><td class="n">60 min</td></tr>
+      <tr><td class="k">quarantine_channel</td><td><span class="tag g">auto</span></td><td class="n">0.90</td><td>no</td><td class="n">240 min</td></tr>
+      <tr><td class="k">request_inspection</td><td><span class="tag a">human</span></td><td class="n">0.00</td><td>no</td><td class="n">24 h</td></tr>
+      <tr><td class="k">recalibrate_meter</td><td><span class="tag a">human</span></td><td class="n">0.00</td><td>yes</td><td class="n">8 h</td></tr>
+      <tr><td class="k">isolate_load</td><td><span class="tag a">human</span></td><td class="n">0.00</td><td>yes</td><td class="n">2 h</td></tr>
+    </tbody>
+  </table>
+  <h3>Guards layered on top</h3>
+  <ul>
+    <li><b>Abstain</b> below 0.55 confidence (or a top-two margin under 0.15): the case is <i>unresolved</i> and goes to human review.</li>
+    <li><b>Consequence review.</b> During an overload of the node's supply path (law L12, a real event), repairing or replacing the node's data would hide the stress: <span class="mono">quarantine_channel</span> and <span class="mono">advisory_estimate</span> go to a person. A loading that could not be checked counts the same way.</li>
+    <li><b>Flag-only bases.</b> A case opened by physics alone, or by the model alone with no law broken, may only be flagged automatically.</li>
+    <li><b>Over-trust guard.</b> Very high confidence (at least 0.90) on fewer than 2 independent evidence sources sends any repair beyond the flag to review. <b>Novel or unknown regime</b> does the same.</li>
+    <li><b>Under-trust guard.</b> Three low-confidence detections (at most 0.70) of one house within 24 h add an inspection.</li>
+    <li><b>Evidence age.</b> Evidence older than 900 s is refused.</li>
+    <li><b>Falsified reporting</b> at or above 5 % probability always goes to a person.</li>
+  </ul>
+
+  <h2>Escalation: who decides, case by case</h2>
+  <figure>
+    <svg viewBox="0 0 700 372" role="img" aria-label="Escalation decision flow">
+      <rect class="nv" x="14" y="10" width="150" height="40" rx="4"/><text class="t-b w" x="24" y="27">Investigation settled</text><text class="t-s w" x="24" y="41" style="fill:#a9c7d0">proposal + weighed causes</text>
+      <path class="ar" d="M164 30 L196 30"/>
+      <rect class="bx" x="196" y="10" width="200" height="40" rx="4"/><text class="t-b" x="206" y="27">Did the lead's own check CONFIRM</text><text class="t-b" x="206" y="41">a meter or data fault, alone?</text>
+      <path class="ar2" d="M396 30 L452 30"/><text class="t-s" x="410" y="24" style="fill:#0e7c86">yes</text>
+      <rect class="gr" x="452" y="10" width="234" height="40" rx="4"/><text class="t-b" x="462" y="27">AGENT, within policy</text><text class="t-s" x="462" y="41">reversible flag, raw value kept; case closes</text>
+      <path class="ar" d="M296 50 L296 74"/><text class="t-s" x="304" y="66" style="fill:#5b6b78">no</text>
+      <rect class="bx" x="196" y="74" width="200" height="40" rx="4"/><text class="t-b" x="206" y="91">Does the check CONTRADICT</text><text class="t-b" x="206" y="105">the model's suspect?</text>
+      <path class="ar2" d="M396 94 L452 94"/><text class="t-s" x="410" y="88" style="fill:#0e7c86">yes</text>
+      <rect class="am" x="452" y="74" width="234" height="40" rx="4"/><text class="t-b" x="462" y="91">PERSON &middot; model_disagrees</text><text class="t-s" x="462" y="105">flag + inspection request</text>
+      <path class="ar" d="M296 114 L296 138"/><text class="t-s" x="304" y="130" style="fill:#5b6b78">no</text>
+      <rect class="bx" x="196" y="138" width="200" height="40" rx="4"/><text class="t-b" x="206" y="155">Does a physical cause remain?</text><text class="t-s mu" x="206" y="169">outage, overload, voltage event, equipment</text>
+      <path class="ar2" d="M396 158 L452 158"/><text class="t-s" x="410" y="152" style="fill:#0e7c86">yes</text>
+      <rect class="am" x="452" y="138" width="234" height="40" rx="4"/><text class="t-b" x="462" y="155">PERSON &middot; physical cause</text><text class="t-s" x="462" y="169">flag + inspection request</text>
+      <path class="ar" d="M296 178 L296 202"/><text class="t-s" x="304" y="194" style="fill:#5b6b78">no</text>
+      <rect class="bx" x="196" y="202" width="200" height="40" rx="4"/><text class="t-b" x="206" y="219">Several families still open after</text><text class="t-b" x="206" y="233">the checks available?</text>
+      <path class="ar2" d="M396 222 L452 222"/><text class="t-s" x="410" y="216" style="fill:#0e7c86">yes</text>
+      <rect class="am" x="452" y="202" width="234" height="40" rx="4"/><text class="t-b" x="462" y="219">PERSON &middot; ambiguous_hypotheses</text><text class="t-s" x="462" y="233">flag + inspection request</text>
+      <path class="ar" d="M296 242 L296 266"/><text class="t-s" x="304" y="258" style="fill:#5b6b78">no</text>
+      <rect class="bx" x="196" y="266" width="200" height="40" rx="4"/><text class="t-b" x="206" y="283">Falsified reporting suspected, or a</text><text class="t-b" x="206" y="297">repair beyond the flag proposed?</text>
+      <path class="ar2" d="M396 286 L452 286"/><text class="t-s" x="410" y="280" style="fill:#0e7c86">yes</text>
+      <rect class="am" x="452" y="266" width="234" height="40" rx="4"/><text class="t-b" x="462" y="283">PERSON &middot; reviews the repair</text><text class="t-s" x="462" y="297">over-trust, novel regime, recalibration</text>
+      <rect class="rd" x="14" y="322" width="672" height="40" rx="4"/><text class="t-b" x="24" y="339">No model, quota spent, or deadline</text><text class="t-s" x="24" y="353">The safe minimum, whatever the path above: flag + inspection request, the reason shown, the evidence so far kept. A person decides.</text>
+      <text class="t-s mu" x="14" y="318" style="display:none">.</text>
+    </svg>
+    <figcaption><b>Figure 4.</b> The escalation logic. On v4 the weighing alone never closes a case; only a check that confirms the model's suspect does.</figcaption>
+  </figure>
+
+  <h2>The person</h2>
+  <p>What the policy sends to review waits for an operator (approvals service, port 8103):</p>
+  <ul>
+    <li><b>Four decisions:</b> approved, rejected (a reason is required), overridden (the replacement action and a reason are required), or <i>more evidence</i>, plus the ability to <b>ask the agent a question</b> (<span class="mono">/v1/investigations/{id}/questions</span>) that resumes the investigation.</li>
+    <li>Each operator has their own key (<span class="mono">EMS_OPERATOR_KEYS</span>); the operator id comes from the key, never from the request body. With no key configured, no operator can decide (fail closed).</li>
+    <li><b>First decision wins</b> on an (incident version, action) slot; a second one is refused with 409. The decision is written durably, then delivered to the agent; if the agent is down it stays in an outbox and is redelivered, and the agent's resume is idempotent.</li>
+    <li>Approvals carry a short expiry; an unanswered action expires and the case ends in the safe state.</li>
+  </ul>
+
+  <h2>Inspection (simulated) and the firewall around the truth</h2>
+  <p>An approved inspection is answered after a short delay by the <b>inspection service</b>, which plays the inspector: it finds what is really wrong with that house in that case's window (the visitor's injection for Try it, else the dataset's fault label; v4 hard negatives are &ldquo;no fault&rdquo;). The finding closes the case, says whether it confirms what the agent kept, and becomes a card marked <i>from a simulated inspection</i>.</p>
+  <div class="callout risk">
+    <b class="h">It can never reach the investigation</b>
+    <p>The labels are read only by that service. The agent never calls it. The agent's conclusion is in the audit <i>before</i> the ticket opens. A test (<span class="mono">agent/tests/test_truth_never_reaches_the_agent.py</span>) guards it. Because the live range replays the same two weeks, a published simulated-inspection card comes from the dataset's answer key: cards are hints, never evidence, and outcomes whose source is a simulated ground truth are refused outside benchmark mode when curating.</p>
+  </div>
+
+  <h2>Audit: one chain for everything</h2>
+  <ul>
+    <li><b>Single-writer, hash-chained JSONL</b> (<span class="mono">infra/audit.py</span>): each entry carries <span class="mono">hash = sha256(prev_hash + canonical body)</span>, starting from a genesis of 64 zeros, <i>fsync</i>ed on every write. Tampering with any line breaks every later hash.</li>
+    <li>A failed write raises, and callers that execute actions must not proceed without a trace.</li>
+    <li><b>Privacy lint.</b> An entry may not carry the keys <span class="mono">raw, series, samples, trace, values</span>, nor any numeric list over 16 values: the audit holds decisions and evidence ids, not meter data.</li>
+    <li>It records every turn, tool call, rule applied (with reasons), the policy decision, the approval and who gave it. <span class="mono">GET /v1/investigations/{id}/trace</span> returns it for one case. The scorecard is computed from it.</li>
+  </ul>
+</section>
+
+<!-- ============================ 8 SHARING ============================ -->
+<section class="chapter" id="s8">
+  <h1><span class="num">8</span>Sharing: the Noosphere</h1>
+  <p class="lead">Sites learn from each other without sharing anyone's readings. A card is made only after a person approves it, is reduced until it cannot single out a house, is signed and sealed, and every read of it is verified and written to a ledger nobody can quietly edit.</p>
+
+  <figure>
+    <svg viewBox="0 0 700 300" role="img" aria-label="Sealed case card lifecycle">
+      <rect class="tl" x="10" y="14" width="122" height="70" rx="4"/><text class="t-b" x="18" y="32">Reviewed outcome</text><text class="t-s" x="18" y="48">inspection, operator</text><text class="t-s" x="18" y="60">judgement, or a check</text><text class="t-s" x="18" y="72">that confirmed a cause</text>
+      <path class="ar" d="M132 49 L148 49"/>
+      <rect class="am" x="148" y="14" width="122" height="70" rx="4"/><text class="t-b" x="156" y="32">Candidate (reduced)</text><text class="t-s" x="156" y="48">cause, class, checks,</text><text class="t-s" x="156" y="60">signature, quarter;</text><text class="t-s" x="156" y="72">status: pending</text>
+      <path class="ar" d="M270 49 L286 49"/>
+      <rect class="gr" x="286" y="14" width="122" height="70" rx="4"/><text class="t-b" x="294" y="32">Approval gate</text><text class="t-s" x="294" y="48">only a client or a STEG</text><text class="t-s" x="294" y="60">operator; nobody else</text><text class="t-s" x="294" y="72">makes a card</text>
+      <path class="ar" d="M408 49 L424 49"/>
+      <rect class="am" x="424" y="14" width="122" height="70" rx="4"/><text class="t-b" x="432" y="32">k-anonymity (k = 3)</text><text class="t-s" x="432" y="48">coarsen the signature</text><text class="t-s" x="432" y="60">until 3 houses or sites</text><text class="t-s" x="432" y="72">could match, or refuse</text>
+      <path class="ar" d="M546 49 L562 49"/>
+      <rect class="vi" x="562" y="14" width="130" height="70" rx="4"/><text class="t-b" x="570" y="32">Sign and seal</text><text class="t-s" x="570" y="48">Ed25519 signature;</text><text class="t-s" x="570" y="60">AES-256-GCM; key wrapped</text><text class="t-s" x="570" y="72">per recipient (X25519)</text>
+      <path class="ar" d="M627 84 L627 118 L110 118 L110 138"/>
+      <rect class="bx" x="10" y="138" width="200" height="62" rx="4"/><text class="t-b" x="18" y="156">Stored in PostgreSQL</text><text class="t-s" x="18" y="172">noosphere.cards: the sealed envelope only;</text><text class="t-s" x="18" y="185">ledger ledger entry &quot;publish&quot;; Qdrant: an id, no contentquot;publishledger entry &quot;publish&quot;; Qdrant: an id, no contentquot;; Qdrant: an id only</text>
+      <path class="ar" d="M210 169 L226 169"/>
+      <rect class="vi" x="226" y="138" width="232" height="62" rx="4"/><text class="t-b" x="234" y="156">A reader opens it (search_cases)</text><text class="t-s" x="234" y="172">recipient? decrypts? signature holds? hash equals the</text><text class="t-s" x="234" y="185">ledger's? OK: returned as a HINT; ledger &quot;read&quot;</text>
+      <path class="ar" d="M458 169 L474 169"/>
+      <rect class="rd" x="474" y="138" width="218" height="62" rx="4"/><text class="t-b" x="482" y="156">Anything else: not returned</text><text class="t-s" x="482" y="172">UNAUTHORIZED, TAMPERED (quarantined),</text><text class="t-s" x="482" y="185">LEDGER_BROKEN: ledger event + alert</text>
+      <rect class="lane" x="10" y="218" width="682" height="72" rx="4"/>
+      <text class="t-h" x="20" y="238">WHAT A CARD HOLDS, AND WHAT IT NEVER HOLDS</text>
+      <text class="t-s" x="20" y="256">Holds: equipment class &middot; verified cause &middot; the checks that ruled out a rival &middot; a generalised numerical signature &middot; a scope like</text>
+      <text class="t-s" x="20" y="268">epoch:2026-Q4 / equipment:&lt;class&gt; &middot; an expiry &middot; k and its generalisation level &middot; its origin kind.</text>
+      <text class="t-s" x="20" y="282" style="fill:#b3403a">Never holds: a house id, an operator, a precise timestamp, a raw series. A validator refuses a card that carries one.</text>
+    </svg>
+    <figcaption><b>Figure 5.</b> The life of a sealed case card (<span class="mono">knowledge/energymind_knowledge/vault.py</span>, <span class="mono">cardvault.py</span>, <span class="mono">kanon.py</span>; routes in <span class="mono">service/security.py</span>). A detector verdict alone never creates a card.</figcaption>
+  </figure>
+
+  <h2>How it works, step by step</h2>
+  <ol>
+    <li><b>A reviewed outcome becomes a candidate.</b> After a decision the true cause is recorded with a source (inspection, operator judgement, or a check that confirmed a cause). The candidate is reduced: equipment class, verified cause, the checks that ruled out a rival, a standardised signature built only from what was measured, a coarse scope (quarter of the year) and an expiry. It is stored as <i>pending</i> in <span class="mono">noosphere.candidates</span>.</li>
+    <li><b>Approval is the only door.</b> <span class="mono">POST /v1/security/candidates/{id}/approve</span> accepts only the <span class="mono">client</span> and <span class="mono">operator</span> (STEG) keys. The technical manager and the admin can read and revoke, not approve.</li>
+    <li><b>k-anonymity.</b> The signature is coarsened step by step (residuals to 0.1, to whole units, to sign and size class, none, the detector verdict only) until at least <b>k = 3</b> distinct houses or sites in this site's catalogue of reference signatures could match it. If even the coarsest level matches fewer than k, the card is <i>refused</i> with the reason: a lesson that points at one house is not shared. A validator also refuses any card carrying an identity-like field.</li>
+    <li><b>Sign and seal.</b> The canonical JSON is signed with this site's Ed25519 key and encrypted with AES-256-GCM under a fresh 256-bit key (the card id and version are authenticated data). The key is wrapped once per recipient site with an ephemeral X25519 exchange, HKDF-SHA256 and AES-GCM. The origin can always read its own cards. Private keys live in a git-ignored key folder (<span class="mono">agent/keys/</span>, made by <span class="mono">scripts/keys.py</span>); nothing logs one.</li>
+    <li><b>Storage and the ledger.</b> The PostgreSQL schema <span class="mono">noosphere</span> holds the sealed cards, the candidates, the alerts and a <b>hash-chained, append-only ledger</b> (each entry's hash covers the previous one). It records publish, read, denied, revoke and tamper events: who (a role or a site), which card, when, never what the card says. A database trigger refuses UPDATE and DELETE on the ledger; only the audited admin demo edit passes it.</li>
+    <li><b>Retrieval verifies.</b> With the vault on, the agent's <span class="mono">search_cases</span> reads only sealed cards. Qdrant returns ids (it holds a hashed signature vector and four payload fields, no cause and no text); each card is then opened through <span class="mono">open_card</span>, which returns it only if the reader is a recipient, it decrypts, the signature holds and its hash is the one the ledger recorded. The result raises a cause to <i>check</i>; it never lowers or lifts a cause on its own.</li>
+    <li><b>Alerts.</b> Any other outcome (UNAUTHORIZED, TAMPERED, LEDGER_BROKEN) returns no card, writes a ledger event, creates an alert for the <b>technical manager</b> (<span class="mono">GET /v1/security/alerts</span>, live on <span class="mono">/v1/security/stream</span>) and, for a tampered card, quarantines it and blocks its retrieval until someone acts. <span class="mono">GET /v1/security/ledger/verify</span> re-walks the whole chain.</li>
+    <li><b>Revocation.</b> Retrieval is blocked in the index first, then the card is marked revoked with its reason (required) and the ledger records who and why.</li>
+  </ol>
+
+  <h2>Demonstrating it for real</h2>
+  <p>Three admin-only, audited controls (<span class="mono">/v1/security/demo/*</span>) tamper for real, then detect through the same code a reader uses, so every alert is produced by the vault and never faked: change a stored card, read a card as a site that is not a recipient, edit one ledger row. The technical manager's Security page shows each alert as it arrives.</p>
+
+  <h2>What travels, and what never leaves</h2>
+  <div class="cols">
+    <div class="card g"><h4>Travels between sites</h4>
+      <p><b>Sealed case cards:</b> the verified cause, a k-anonymous signature and the outcome, readable only by their recipients.<br><br><b>Calibration insights:</b> law tolerances and check thresholds, per equipment class and cable type, with how they were learned.<br><br><b>Detector bundles:</b> a model with its leakage audit and its scores on held-out data. A site serves it only once its own gate passes.</p></div>
+    <div class="card r"><h4>Never leaves a site</h4>
+      <p><b>Raw readings of every meter:</b> they reveal presence, appliances and habits.<br><br><b>House identities and addresses:</b> a card names a class and a period, never a house.<br><br><b>Operator decisions and approvals:</b> accountability stays with the site that acted.<br><br><b>The agent's audit trail:</b> it holds the readings the agent reasoned on; only the approved outcome leaves.</p></div>
+  </div>
+
+  <h2>This site's shareable package</h2>
+  <p>For each law the learned tolerance (centre, half-width, windows used, snapshot), the check thresholds, and the detector bundle (model, feature count, leakage-audit result, and its macro F1 read from <span class="mono">results/detector/v4_test.json</span>). They are feeder-wide values with no house in them, <i>stored here and ready to share</i>.</p>
+  <div class="callout warn">
+    <b class="h">Live versus design</b>
+    <p>On this site, the loop is live: candidate, approval, k-anonymity, seal, ledger, verified retrieval, revoke, alerts. The vault needs PostgreSQL (<span class="mono">EM_NOOSPHERE_DSN</span>) and the site keys; without them card sharing is off and the security routes say so. <b>Exchange with peer sites is the documented design</b>: the peers' keys (Sfax, Djerba, a second Tunis district) are generated on the same machine for the demonstration, so a card can be sealed for them and a read as one of them shown, but no card has crossed a network. The PostgreSQL store has been tested against the in-memory store's contract; a live run against the compose database is still to be reported.</p>
+  </div>
+</section>
+
+<!-- ============================ 9 PLATFORM ============================ -->
+<section class="chapter" id="s9">
+  <h1><span class="num">9</span>The platform</h1>
+  <p class="lead">One web app, three spaces. You sign in with an access key and the key decides what you see: the STEG operator's live neighbourhood and cases, the technical manager's security and results, or a customer's own home. Every screen reads a real endpoint of the agent service; when one is missing or fails the screen says so instead of showing an invented value.</p>
+
+  <h2>How it is built</h2>
+  <ul>
+    <li><b>Next.js 16, React 19, TypeScript, Tailwind and three.js</b> (<span class="mono">agent/platform-web</span>), built as a static export that the agent service serves at <span class="mono">/platform</span>. The built bundle is committed, so a judge needs no Node. The earlier vanilla UI stays at <span class="mono">/platform-classic</span> as a fallback.</li>
+    <li><b>The key picks the space.</b> <span class="mono">GET /v1/me</span> returns the role (and, for a customer, the house). Customer keys are bound to <b>one house</b> (<span class="mono">EM_CLIENT_KEYS="key:house,..."</span>): the server answers 403 on any other house, so a customer never sees a neighbour's data whatever the page asks.</li>
+    <li><b>Audience.</b> Each alert row carries <span class="mono">steg</span>, <span class="mono">customer</span> or <span class="mono">both</span>, derived from its cause family (<span class="mono">configs/platform.yaml</span>), so the customer's messages hold only what concerns them and the operator's alert list holds only what concerns STEG.</li>
+  </ul>
+
+  <h2>The three spaces</h2>
+  <table>
+    <thead><tr><th style="width:16%">Space (role)</th><th>Pages and what you see</th></tr></thead>
+    <tbody>
+      <tr><td class="k">STEG operator<br><span class="small">operator</span></td><td><b>Live neighbourhood</b> (<span class="mono">/steg</span>): a three.js scene that flies from Tunisia to the region, the feeder FDR-1 with its 13 houses, and one house; power flow along the lines follows the live kW; houses with an open alert pulse; alerts sorted by urgency. <b>Cases</b> and <b>the anomaly details</b> (<span class="mono">/steg/cases</span>, <span class="mono">/steg/case</span>): real grid event, data problem or &ldquo;I don't know yet&rdquo;; the confidence and why; how it was checked; what the AI did alone against what waits for a person; ranked actions with their value; approve or reject; the agent's timeline. <b>House</b> (<span class="mono">/steg/house</span>): main meter against check meter, supply voltage with its band. <b>Noosphere</b> (<span class="mono">/steg/noosphere</span>): candidates to approve, card lifecycle, revoke. <b>Client requests</b> and <b>History</b> (the audit events). <b>Work orders</b> (<span class="mono">/steg/workorders</span>): every order an approval opened, filtered by status, moved by a person (open, in progress, done, cancelled); an illegal move is refused with the service&rsquo;s own sentence. <b>Test lab</b> (<span class="mono">/steg/lab</span>): the pipeline in five counts (stream, detect, investigate, decide, share), the house tiers, Try it, and the <b>demo scenarios</b>: &ldquo;Start here&rdquo; starts the stream a few steps before one scenario, so one problem is seen at a time; the live screen follows the current stream run only, and earlier runs&rsquo; cases stay on Cases. There is no &ldquo;reveal the answer&rdquo; button: the agent and the platform never hold the key.</td></tr>
+      <tr><td class="k">Technical manager<br><span class="small">tech_manager</span></td><td><b>Security</b> (<span class="mono">/manager</span>): live alerts over the security stream, the ledger and card integrity re-walked from the stored records, the access log, and the admin demo controls. <b>Results</b> (<span class="mono">/manager/results</span>): value delivered, the detector by anomaly type, the live scorecard, what the trust layer adds against the Phase 1 rule. The manager reads the anomaly views; they decide nothing.</td></tr>
+      <tr><td class="k">Customer<br><span class="small">client, one house</span></td><td><b>My home</b> (<span class="mono">/customer</span>): their house in three.js (PV roof, battery, line to the pole), consumption chart, messages from STEG in plain words. <b>Message</b>: what happened, real event or data problem, how sure the AI was, who decides, and <i>Do you agree?</i> yes or no with a comment, which goes onto the case. <b>Messages and requests</b>: write to STEG and read the replies. <b>My equipment</b>: PV, battery and meter issues (the customer-audience alerts).</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Actions and value</h2>
+  <p>For each case the agent proposes up to four ranked <b>actions</b> and says what each is worth (policy-1.5, <span class="mono">docs/report/actions-and-value.md</span>). The six new actions are all <b>human authority</b>: <span class="mono">dispatch_crew</span>, <span class="mono">notify_customers</span>, <span class="mono">billing_review</span>, <span class="mono">security_check</span> (worded without accusation), <span class="mono">relief_plan</span> and <span class="mono">remote_meter_restart</span> (the only one that changes an asset, refused while several causes are open, run in the sandbox). Only reversible actions stay automatic.</p>
+  <ul>
+    <li><b>Values come from evidence only.</b> Customer-minutes of outage, kWh of billing gap, overload peak, avoided truck roll: deterministic code on evidence the agent already gathered, each with its drivers and the assumptions it used. If the evidence is missing the value is &ldquo;not computable&rdquo;, never a made-up figure. Every number in a value's wording is claim-checked like the explanation.</li>
+    <li><b>The money figures are assumptions.</b> Tariff, truck-roll cost, crew-hour cost, crew hours per roll and the customer-minute weight are round placeholders in <span class="mono">agent/configs/value.yaml</span>, each marked <span class="mono">assumption: true</span>: not STEG figures, to be confirmed by STEG. Units are never added to one another.</li>
+    <li><b>An approval opens one work order</b> (who, what, where, due, checklist); an inspection report closes it. The scorecard's <span class="mono">value_delivered</span> sums, from the audit alone, the values of approved actions: what is at stake in what was approved, not a saving measured on a bill.</li>
+  </ul>
+
+  <h2>Header, budget and the classic page</h2>
+  <p>The agent's readiness and model, and a budget of the tokens it may still send this minute, are shown as before. A fresh clone is never empty: finished investigations recorded in <span class="mono">demo/store</span> (26 November 2026, made under policy-1.4, so paused cases are superseded on resume) are copied in the first time. The classic page keeps the operator console, Try it (break a meter and watch the detector and the agent) and the older Results and Inside views.</p>
+
+  <h2>HTTP API of the agent service</h2>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td class="k">POST /v1/verdicts</td><td>Detector posts a verdict (202; absorbed or an investigation id)</td></tr>
+      <tr><td class="k">POST /v1/attributions</td><td>SHAP/LIME artifact for a flagged verdict</td></tr>
+      <tr><td class="k">GET /v1/investigations/{id} &middot; /trace</td><td>State and resource (what the stream polls); every turn, tool call and rule applied</td></tr>
+      <tr><td class="k">POST /v1/investigations/{id}/resume &middot; /questions &middot; /outcome</td><td>An approval is delivered (idempotent); an operator asks the agent; the true cause is recorded and becomes a candidate card</td></tr>
+      <tr><td class="k">GET /v1/me</td><td>Role and, for a customer, the house</td></tr>
+      <tr><td class="k">GET /v1/platform/incidents &middot; houses/{house}/series &middot; transformer/series &middot; feeder &middot; results &middot; scorecard &middot; stream</td><td>What the operator and manager spaces read (measured series, never invented; a missing channel is null with its reason)</td></tr>
+      <tr><td class="k">GET /v1/platform/actions/{id} &middot; workorders &middot; pipeline &middot; GET /v1/workorders &middot; POST /v1/workorders/{id}/status</td><td>Ranked actions with values, work orders and their status</td></tr>
+      <tr><td class="k">GET /v1/customer/home &middot; series &middot; messages &middot; POST messages/{id}/reply &middot; GET, POST requests</td><td>The customer space (house forced from the key); operator side <span class="mono">GET /v1/platform/requests</span> and its reply</td></tr>
+      <tr><td class="k">/v1/security/&hellip; (alerts, ledger, ledger/verify, cards, scan, stream, candidates, approve, decline, revoke, demo/*)</td><td>The sealed-card vault, by role (chapter 8)</td></tr>
+      <tr><td class="k">GET /v1/inspections &middot; POST /v1/inspections/{ticket}/report</td><td>Inspection tickets and their findings</td></tr>
+      <tr><td class="k">GET /v1/events &middot; /v1/quality &middot; /metrics</td><td>Feed, quality ledger (with revert), metrics</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 10 DEPLOYMENT ============================ -->
+<section class="chapter" id="s10">
+  <h1><span class="num">10</span>Deployment and operations</h1>
+  <p class="lead">One command brings the whole stack up on a workstation; every credential comes from an untracked file; every number the agent acts on lives in configuration, not in code.</p>
+
+  <h2>Start it</h2>
+  <p><span class="mono">scripts/up.ps1 -DatasetDir &lt;dtstfinal\data&gt; -CleanDir &lt;Cleandt\_baseline_measured_with_battery&gt;</span> needs Python 3.14 and Docker Desktop. It asks once for a Groq key (stored in <span class="mono">.env</span>, never printed), installs the packages, lays out the dataset, learns this site's calibration (about 10 minutes, first run only), starts the stores and the platform, and opens <span class="mono">http://127.0.0.1:8000/platform</span>. You sign in with the <span class="mono">OPERATOR_KEY</span> line of <span class="mono">agent/.stack.env</span>.</p>
+
+  <h2>Processes and stores</h2>
+  <div class="cols">
+    <table>
+      <thead><tr><th>Python services (venv)</th><th>Started by</th></tr></thead>
+      <tbody>
+        <tr><td>agent, feeder, cases, approvals, bench, replay, graph, inspection</td><td><span class="mono">agent/scripts/run_stack.py</span> (<span class="mono">--platform</span> also starts the stream)</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Docker Compose store</th><th>Holds</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Neo4j 5</td><td>Buses, branches, assets, meters, channels, one snapshot per topology version</td></tr>
+        <tr><td class="k">Qdrant 1.15</td><td>Case-card text and signature vectors</td></tr>
+        <tr><td class="k">PostgreSQL 17</td><td>The <span class="mono">noosphere</span> schema (sealed cards, candidates, hash-chained ledger, alerts); the jury testbed (<span class="mono">testbed</span>, <span class="mono">testbed_truth</span>, <span class="mono">testbed_overlay</span>); LangGraph checkpoints are provisioned here (the local stack uses SQLite)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>All ports bind to 127.0.0.1. Compose refuses to start without the Neo4j and PostgreSQL passwords. Containers log to rotating JSON files (10 MB, 5 files) and restart unless stopped.</p>
+
+  <h2>The jury testbed, in PostgreSQL</h2>
+  <p>A test feeder a jury can read without trusting us. <span class="mono">detector/training/scripts/16_build_testbed.py</span> cuts it from the v4 <b>test blocks only</b> (3, 9, 16, 22: data the detector never trained on), with the 28 days of history before each block that the checks and the detector need, from a fixed seed; <span class="mono">scripts/db/load_testbed.py</span> loads it idempotently (<span class="mono">scripts/up.ps1 -Dataset testbed</span>). It holds <b>13 houses</b> tiered <i>easy</i>, <i>medium</i>, <i>hard</i> or <i>control</i> (no scenario) and <b>8 scenarios</b>, S1 to S8, chosen from the v4 events by their own measured difficulty. Rows are v4's measured rows untouched, except where a scenario v4 does not hold is injected into a copy; every injection is recorded in the truth.</p>
+  <table>
+    <thead><tr><th>Tier</th><th>Scenario (public title)</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Easy</td><td>S1 two houses on one branch lose their supply &middot; S2 a solar house's meter repeats the same reading</td></tr>
+      <tr><td class="k">Medium</td><td>S3 a house reads lower than its check meter for days &middot; S4 the feeder transformer runs hot in the evening &middot; S5 a grid-only house's readings creep away over days</td></tr>
+      <tr><td class="k">Hard</td><td>S6 solar output dips on several roofs, one roof stays low &middot; S7 a house goes silent for hours (a normal event) &middot; S8 a house on holiday looks lived in</td></tr>
+    </tbody>
+  </table>
+  <p><b>One problem at a time.</b> The scenarios are at least 4.5 days apart (the closest pair is 4.9 days apart; 5 days is not reachable with v4&rsquo;s candidates). Between them, v4&rsquo;s background faults are replaced by v4&rsquo;s clean rows where v4 has a clean copy: 52 house-events on grid-only houses. Where it has none they stay, marked in the manifest and in the truth: every fault on a PV house (there v4&rsquo;s clean file is the measured series) and every real grid or equipment event (the second meters see those, so replacing the house rows would fake a meter mismatch). The truth holds 1&thinsp;744 event-house rows (558 faults, 1&thinsp;186 hard negatives), exactly what the readings hold.</p>
+  <p><b>Bring your own data.</b> A folder of readings in the testbed&rsquo;s columns is validated and loaded by the database owner into its own schema, read by <span class="mono">em_app</span> only, and run as dataset <span class="mono">upload:&lt;slug&gt;</span> (<span class="mono">docs/report/bring-your-own-data.md</span>). An upload has no answer key, so nothing is scored on it. There is no upload endpoint: no service role may create a schema.</p>
+  <p><b>The truth firewall is enforced by the database.</b> Schema <span class="mono">testbed</span> (readings, boundary, houses, manifest) is read by the role <span class="mono">em_app</span>, which every service except the inspector uses; schema <span class="mono">testbed_truth</span> (events, scenarios: the answer key) is readable by the role <span class="mono">em_inspector</span> only, refused to <span class="mono">em_app</span> by name. The role passwords are generated into <span class="mono">.env</span>, not kept in a file. The public scenario catalogue (<span class="mono">/v1/replay/scenarios</span>) carries only id, tier, house, a symptom-level title and description; the window, the expected cause and the expected actions stay in the truth.</p>
+
+  <h2>Security model</h2>
+  <table>
+    <thead><tr><th>Concern</th><th>Mechanism</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Who may call what</td><td>Separate API keys by role: detector (post verdicts), operator (per-operator, identity from the key), approvals (resume), reviewer, curation, client (one house), technical manager (alerts, ledger), admin (mount, replay control, demo controls). Fail closed when a key set is empty (no operator can decide).</td></tr>
+      <tr><td class="k">Tool scoping</td><td>Short-lived signed scope tokens bound to one investigation; lifetime is the deadline plus 10 minutes. A fresh token per call; an expired one is refused.</td></tr>
+      <tr><td class="k">Graph queries</td><td>Every Cypher query is parameterised; nothing the model writes becomes Cypher.</td></tr>
+      <tr><td class="k">Secrets</td><td>In <span class="mono">.env</span> (git-ignored); model keys are logged only by their last four characters.</td></tr>
+      <tr><td class="k">Customers</td><td>A customer key is bound to one house: the server refuses any other house (403), whatever the page asks.</td></tr>
+      <tr><td class="k">Shared cards</td><td>Ed25519-signed, AES-256-GCM-sealed per recipient, k-anonymous, approved by a client or a STEG operator, with a hash-chained ledger the database also keeps append-only (chapter 8). Site keys are made by <span class="mono">scripts/keys.py</span> into the git-ignored <span class="mono">agent/keys/</span>.</td></tr>
+      <tr><td class="k">Data leaving the site</td><td>Only reduced cards and feeder-wide calibration values, by design (chapter 8).</td></tr>
+      <tr><td class="k">Single instance</td><td>A single-instance lock prevents two agents writing one store.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Durability and recovery</h2>
+  <ul>
+    <li>Checkpoint after every node; a crash replays at most one node; leases expire after 60 s so a dead worker's case is picked up.</li>
+    <li>Verdicts are stored durably before the HTTP answer; approvals are queued in an outbox until delivered.</li>
+    <li>Time of day comes from an injectable clock, so a replay of the events (<span class="mono">infra/replay.py</span>) reproduces a case.</li>
+    <li>A maintenance endpoint prunes finished checkpoints after 90 days; waiting investigations are never pruned; the audit log stays forever.</li>
+    <li>The optional <b>physics watch</b> (<span class="mono">watch/watch.py</span>, off by default) evaluates every house each window and opens a case on a broken law, with no model involved.</li>
+  </ul>
+
+  <h2>Cost and capacity</h2>
+  <div class="cols3">
+    <div class="stat"><div class="v">~33k</div><div class="l">model tokens per investigation (median; p95 65k)</div></div>
+    <div class="stat"><div class="v">8</div><div class="l">model calls per investigation (median)</div></div>
+    <div class="stat"><div class="v">~5 / day</div><div class="l">investigations on one free Groq key (200k tokens a day); more keys pooled, or a paid tier, raise it</div></div>
+  </div>
+  <p>The same 600 s deadline the free tier needs (8k tokens a minute, about two agent turns a minute) is met much faster on a paid tier; the report's three-minute target is met there. Over four recorded investigations the total was 150,020 tokens (<span class="mono">results/agent/running_cost.json</span>).</p>
+
+  <h2>Configuration, not code</h2>
+  <table>
+    <thead><tr><th>File</th><th>Holds</th></tr></thead>
+    <tbody>
+      <tr><td class="k">agent/configs/agent.yaml</td><td>Budgets, deadlines, coordination, model settings, retention. Its hash is pinned per investigation.</td></tr>
+      <tr><td class="k">agent/configs/policy.yaml</td><td>Authority, thresholds, guards, belief close line. Versioned (policy-1.5).</td></tr>
+      <tr><td class="k">agent/configs/reasoning.yaml</td><td>Which check and law outcome supports or eliminates which cause; model leads; recommended checks.</td></tr>
+      <tr><td class="k">agent/configs/check_power.yaml, law_power.yaml</td><td>The measured studies: how often each outcome occurred under each cause. Generated from the benchmark.</td></tr>
+      <tr><td class="k">physics/laws.yaml</td><td>Law-learning settings and declared bounds.</td></tr>
+      <tr><td class="k">services/configs/detector_runtime.yaml</td><td>The detector bundle, stream and clock, Try it. A new delivery of the ML folder is a change here, never in code.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 11 RESULTS ============================ -->
+<section class="chapter" id="s11">
+  <h1><span class="num">11</span>Measured results</h1>
+  <p class="lead">Every number the platform shows comes from a script on labelled data, kept in <span class="mono">results/</span>. Each row says where.</p>
+
+  <table>
+    <thead><tr><th style="width:26%">Measure</th><th>Result</th><th style="width:25%">Source</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Detector (v4), four test blocks</td><td>Macro F1 <b>0.70</b> over 11 anomaly types; alarm precision 0.79; step recall 0.84; 89 % of events found; meter fault precision 0.63, recall 0.58, F1 0.60, 24 of 24 events found; 0.89 false alarms per house-day; alarm on 181 of 404 hard-negative windows; 0 suspect features</td><td><span class="mono">results/detector/</span>; leakage: <span class="mono">detector/bundle_v4/leakage_audit.json</span>; PDF <span class="mono">docs/ml/EnergyMind_model_benchmark_final.pdf</span></td></tr>
+      <tr><td class="k">The second meter</td><td>Disagreed with the main meter on 14 of 18 definite tampering windows and 23 of 25 frozen or dropped-out ones; never under 48 outages; also on 33 of 339 definite no-fault windows</td><td><span class="mono">results/services/check_power_v4.json</span></td></tr>
+      <tr><td class="k">Agent with policy versus the Phase 1 rule (v3, same verdicts, 5 events, free tier)</td><td>Wrong automatic repairs: <b>0 versus 1</b>. The true cause was never ruled out and was kept open in every event; backed by evidence in 67 %</td><td><span class="mono">results/agent/ml_impact_agent.json</span></td></tr>
+      <tr><td class="k">Automatic closing on the weighing</td><td>v3: threshold 0.99, 21 closures, none wrong. v4 with hard negatives: about 4 in 10 would be wrong at every threshold, so none close on weighing alone</td><td><span class="mono">results/agent/belief_calibration.json</span></td></tr>
+      <tr><td class="k">Cost</td><td>About 33k tokens and 8 calls per investigation; about 5 investigations a day on the free tier</td><td><span class="mono">results/agent/running_cost.json</span></td></tr>
+      <tr><td class="k">Earlier measurement of the agent on a stand-in detector (11 Nov)</td><td>Wrong automatic repairs 40 (Phase 1 rule) versus <b>0</b> (agent); true cause family kept open 100 %; with partial, identity-only or no node context: still 0 wrong repairs, 100 % kept, no alert without a proposal</td><td><span class="mono">results/stand-ins/agent_eval_real.json</span></td></tr>
+      <tr><td class="k">A live run on v3 (28 Nov)</td><td>5 cases settled; median 30 s from alarm to the agent's decision; 0 closed by the agent alone; 5 sent to a person (3 several families open, 2 diagnostics budget spent). Three defects found on this walk were fixed first</td><td><span class="mono">docs/report/workflow-and-escalation.md</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div class="callout ok">
+      <b class="h">What this supports</b>
+      <p>The agent <b>never acts beyond the evidence</b>. It cuts wrong automatic repairs to zero on these runs, keeps the true cause open, shows its reasoning, and routes disagreements and physical causes to a person.</p>
+    </div>
+    <div class="callout warn">
+      <b class="h">The price, stated plainly</b>
+      <p>Safety is bought with human workload. On this data most cases end with a person, flagged and explained, because the checks' measured limits (one transformer meter for 13 houses cannot separate a power-meter fault from a real load change) cannot always tell.</p>
+    </div>
+  </div>
+
+  <h2>What has no measured number, and why</h2>
+  <ul>
+    <li><b>Value figures</b> (dinars, customer-minutes, kWh) describe what is at stake in an approved action under the placeholder assumptions of <span class="mono">agent/configs/value.yaml</span>; they are not savings and no figure is claimed here (<span class="mono">docs/report/actions-and-value.md</span>).</li>
+    <li><b>The platform and the sealed cards</b> are described from the code and the committed design (<span class="mono">docs/superpowers/specs/2026-12-08-steg-and-customer-platform-design.md</span>); no usability or load measurement exists, and none is claimed.</li>
+    <li><b>The jury testbed</b> has 13 houses and 8 scenarios by construction (<span class="mono">services/.../data/testbed.py</span>); no detector score on it is published in this document.</li>
+  </ul>
+
+  <h2>The studies that back every rule</h2>
+  <p>The rules in <span class="mono">reasoning.yaml</span>, the tolerances and thresholds, and the close line are all generated by scripts on <b>our</b> labelled data. They must be rerun on a different dataset before the tables are reused.</p>
+  <table>
+    <thead><tr><th>Step</th><th>Script</th><th>Output</th></tr></thead>
+    <tbody>
+      <tr><td>Learn law tolerances on the clean view</td><td><span class="mono">lawdata.calibrate</span></td><td>law tolerances</td></tr>
+      <tr><td>Learn check thresholds (1 % false positives)</td><td><span class="mono">feeder.calibrate</span></td><td>check thresholds</td></tr>
+      <tr><td>How often each outcome occurs under each cause</td><td><span class="mono">benchmark.check_power</span>, <span class="mono">benchmark.injected_study</span></td><td><span class="mono">check_power_v4.json</span>, <span class="mono">law_power_v4.json</span></td></tr>
+      <tr><td>Import into the agent, audit the eliminations</td><td><span class="mono">import_check_power.py</span>, <span class="mono">import_law_power.py</span>, <span class="mono">test_check_eliminations.py</span></td><td>agent configs</td></tr>
+      <tr><td>Measure the automatic-close threshold</td><td><span class="mono">benchmark.belief_calibration</span></td><td><span class="mono">belief_calibration.json</span></td></tr>
+      <tr><td>Measure the detector; gate the model on leakage</td><td><span class="mono">benchmark.detector_eval</span>, <span class="mono">benchmark.leakage_gate</span></td><td><span class="mono">results/detector/</span>, <span class="mono">leakage_audit.json</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Tests that pin the guarantees</h2>
+  <ul>
+    <li><b>Truth firewall:</b> <span class="mono">test_truth_never_reaches_the_agent.py</span>.</li>
+    <li><b>Elimination discipline (ADR-6):</b> <span class="mono">test_check_eliminations.py</span>.</li>
+    <li><b>Live equals offline scoring:</b> <span class="mono">test_v4_bundle.py</span> (a window with 28 days of history equals the whole year; the exported model gives the teammate's probabilities).</li>
+    <li><b>Sealed cards:</b> the vault's behaviour (approval gate, k-anonymity, tamper, unauthorized read, broken ledger) is tested in <span class="mono">knowledge/tests</span> and <span class="mono">agent/tests</span> on an in-memory store, and the same store-contract tests pass against a live PostgreSQL 17 container (8 Dec 2026); the jury testbed is loaded in that database.</li>
+    <li><b>Contracts:</b> versioned schema tests through contract 2.7 (<span class="mono">contracts/tests</span>); a case candidate has no identity fields.</li>
+    <li>Suites: <span class="mono">services/tests</span>, <span class="mono">physics/tests</span>, <span class="mono">agent/tests</span>, <span class="mono">knowledge/tests</span> (a live-Groq suite is excluded by default).</li>
+  </ul>
+</section>
+
+<!-- ============================ 12 LIMITS ============================ -->
+<section class="chapter" id="s12">
+  <h1><span class="num">12</span>Limits, and how to integrate</h1>
+  <p class="lead">A trust layer that overclaims is not a trust layer. These are the limits we know and measured, and the ways to bring the system into another codebase.</p>
+
+  <h2>What is not claimed</h2>
+  <table>
+    <thead><tr><th style="width:30%">Limit</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Simulated data</td><td>All results are on a simulated feeder with injected faults, from our generators. They are not field performance. The inspector is a simulation answering from the dataset's labels.</td></tr>
+      <tr><td class="k">One feeder, 13 houses</td><td>Law tolerances, thresholds and the rule tables describe this data. Rerun the studies on any other.</td></tr>
+      <tr><td class="k">Detector weak spots</td><td>Battery discharge failure (F1 0.20), meter frozen (0.49), meter fault (0.60); 0.89 false alarms per house-day; alarms on 181 of 404 hard negatives.</td></tr>
+      <tr><td class="k">Little automation on v4</td><td>With hard negatives in the replay, no cause closes on the weighing alone. The agent closes a case by itself only when the model's own suspect is confirmed by its check.</td></tr>
+      <tr><td class="k">Free-tier quota</td><td>About 5 investigations a day on one free Groq key. Several keys or a paid tier remove the limit. Without a model the system degrades to flag plus inspection.</td></tr>
+      <tr><td class="k">Peer exchange and keys</td><td>Sharing is live within one site. The peers' keys are made on the same machine for the demonstration, so cards are sealed for peers but never cross a network: the protocol is a design, not a deployment. A real deployment needs each site to hold only its own private key.</td></tr>
+      <tr><td class="k">Ledger guarantees</td><td>The ledger is hash-chained and PostgreSQL also refuses UPDATE and DELETE on it, so a change is detected and a casual edit is refused. It is tamper-<i>evident</i>, not tamper-proof: a database owner who disables the trigger could rewrite rows and the chain. The newest (index, hash) is also kept outside the database, in the agent&rsquo;s data folder, so rows deleted from the end are caught; someone who can write both could still rewrite both. The vault runs live against the compose PostgreSQL (8 December 2026: approve, seal, read, tamper, restore).</td></tr>
+      <tr><td class="k">Value figures are assumptions</td><td>Tariff, truck-roll and crew costs and the customer-minute weight are placeholders, not STEG figures. A value is what is at stake in an approved action, not a saving measured on a bill.</td></tr>
+      <tr><td class="k">The platform and the testbed</td><td>The three spaces show a simulated feeder (the jury testbed is cut from the v4 test blocks, its truth held behind a database role). The customer and technical-manager roles are demonstration roles with demonstration keys, not accounts of real STEG customers.</td></tr>
+      <tr><td class="k">k-anonymity is relative to a small population</td><td>k = 3 is counted over the houses and sites this site knows (13 houses here). It says the card could belong to at least three of them, not that it is anonymous in the world. The population is counted from the detector verdicts of the cases this site has stored (not from their check results), so a shared card is generalised down to the verdict level and carries no check residuals: safe, but coarser than the protocol allows. A scenario window&rsquo;s stream start sits in the testbed&rsquo;s public manifest at a fixed lead before the window: no HTTP route shows it, but the <span class="mono">em_app</span> database role can read it.</td></tr>
+      <tr><td class="k">The live range repeats</td><td>The live stream replays the same two test weeks, so a card approved from a simulated-inspection answer comes from the dataset's answer key. Cards are hints, never evidence.</td></tr>
+      <tr><td class="k">Latency</td><td>Roughly 3 to 10 minutes per full investigation on the free tier; a median of 30 s to a decision was measured live on v3 when most cases ended quickly.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Integrating: three ways</h2>
+  <div class="cols3">
+    <div class="card"><h4>A. Plug your detector into our system</h4><p>The least work when your improvement is the model or the data. Write a bundle like <span class="mono">detector/bundle_v4</span>: your feature code unchanged plus a small predict module exposing <span class="mono">CFG, LABELS, Detector, combine</span>. Point <span class="mono">detector_runtime.yaml</span> at it, write a <span class="mono">dataset_*.yaml</span>, run the studies. Our v4 integration took one day.</p></div>
+    <div class="card g"><h4>B. Keep your system, add our stream</h4><p>Copy <span class="mono">stream.py</span>, <span class="mono">replay/app.py</span> and <span class="mono">data/timeline.py</span>. Implement the plugin interface over your detector and the four <span class="mono">Ports</span> against your agent's API. Make your measurement service answer in <i>mounted</i> time.</p></div>
+    <div class="card v"><h4>C. Rebuild your agent on our pattern</h4><p>Keep seven invariants and nothing else: one checkpointed LLM turn per step, with tools the only way to act; statuses moved only by measured rules; a re-rendered case file; a forced final proposal; a claim check; a deny-by-default policy; a hash-chained audit.</p></div>
+  </div>
+
+  <h2>If the agent does not work: where to look first</h2>
+  <table>
+    <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Every tool says &ldquo;no data&rdquo;; every case ends &ldquo;could not conclude&rdquo;</td><td>No time mount: the agent reads live time, the data is 2018</td><td>Mount before posting; shift verdict times by the same offset</td></tr>
+      <tr><td>Checks nearly always &ldquo;cannot be evaluated&rdquo;</td><td>One-step check windows</td><td>Span six steps or more</td></tr>
+      <tr><td>Hundreds of cases, quota gone, nothing finishes</td><td>Every flagged step posted</td><td>Event grouping, one case at a time, wait</td></tr>
+      <tr><td>Every case degraded with a tool failure</td><td>A missing optional artifact (the detector's own SHAP id) counted as failure</td><td>A missing optional artifact is not a failure</td></tr>
+      <tr><td>&ldquo;Agent unavailable&rdquo; on every case</td><td>Groq 429 or the daily token limit</td><td>Several keys; rest a key on 429</td></tr>
+      <tr><td>Every case closes alone, some wrongly</td><td>Auto-close not measured with hard negatives</td><td>Measure the threshold on held-out events including hard negatives</td></tr>
+      <tr><td>Scores differ live versus offline</td><td>Non-causal features or too little history</td><td>Test that a window equals the whole year</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Where to look: <span class="mono">agent/data/stack/agent/audit.jsonl</span>, <span class="mono">GET /v1/investigations/{id}/trace</span>, and <span class="mono">GET :8106/v1/replay</span> (with the admin key).</p>
+</section>
+
+<!-- ============================ APPENDICES ============================ -->
+<section class="chapter" id="s13">
+  <h1><span class="num">A</span>Appendices</h1>
+
+  <h2>A. Repository map</h2>
+  <table>
+    <thead><tr><th style="width:22%">Folder</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td class="k">agent/</td><td><span class="mono">harness/</span> (Groq client and rate limiter, tools, case file, agent loop), <span class="mono">engine/</span> (one checkpointed turn per step, policy, approvals, executor), <span class="mono">case/</span> (hypotheses, belief, claim checker, proposal builder, explanations, locales), <span class="mono">coordination/</span> (coordinator, policy, curation, signature, executor, quality ledger), <span class="mono">service/</span> (HTTP API and the platform), <span class="mono">infra/</span> (audit, checkpointing, clock, store), <span class="mono">configs/</span></td></tr>
+      <tr><td class="k">physics/</td><td>The physical-law engine on any node context: <span class="mono">laws.py</span>, <span class="mono">laws.yaml</span>, <span class="mono">series.py</span>, <span class="mono">solar.py</span>, <span class="mono">symptoms.py</span></td></tr>
+      <tr><td class="k">knowledge/</td><td>The Neo4j grid graph and the Qdrant case index (multilingual-e5)</td></tr>
+      <tr><td class="k">services/</td><td>Measurement store and feeder, checks, case library, approvals, the detector runtime (<span class="mono">raw_stream</span>, <span class="mono">stream</span>), Try it, inspection, benchmarks, calibration</td></tr>
+      <tr><td class="k">contracts/</td><td>The typed messages every part speaks (Pydantic models, JSON Schemas, examples, message reference)</td></tr>
+      <tr><td class="k">detector/</td><td><span class="mono">bundle_v4/</span> (the platform's), <span class="mono">bundle/</span> (v3, kept), <span class="mono">training/</span> (how the model was trained and anomalies injected), <span class="mono">legacy_lgbm/</span></td></tr>
+      <tr><td class="k">docs/</td><td><span class="mono">ml/</span> (injection, benchmark, explainability, leakage), <span class="mono">report/</span> (workflow and escalation), <span class="mono">handoff/</span> (stream and agent), <span class="mono">superpowers/</span> (specs and plans)</td></tr>
+      <tr><td class="k">demo/store/</td><td>Finished investigations recorded on this platform, copied into an empty stack</td></tr>
+      <tr><td class="k">results/</td><td>Every measured number the platform shows</td></tr>
+      <tr><td class="k">scripts/, compose.yaml</td><td><span class="mono">up.ps1</span> (one-command start), stack checks; Neo4j, Qdrant, PostgreSQL</td></tr>
+    </tbody>
+  </table>
+
+  <h2>B. The contracts</h2>
+  <p>Versioned JSON Schemas in <span class="mono">contracts/schemas</span>, generated from Pydantic models, with examples and a message reference (<span class="mono">contracts/docs/MESSAGES.md</span>). The messages that carry the system:</p>
+  <table>
+    <thead><tr><th>Message</th><th>From &rarr; to</th><th>Carries</th></tr></thead>
+    <tbody>
+      <tr><td class="k">verdict.v1</td><td>detector &rarr; agent</td><td>One house-step: label, confidence, cause probabilities, SHAP reasons, identity hashes</td></tr>
+      <tr><td class="k">window_manifest.v1</td><td>stream &rarr; services</td><td>The window of readings a verdict covers</td></tr>
+      <tr><td class="k">tool_call_record.v1</td><td>agent &rarr; audit</td><td>One tool call with its scope and result summary</td></tr>
+      <tr><td class="k">simulation_request / result.v1</td><td>agent &harr; feeder</td><td>A what-if on a hypothesis and what it predicts</td></tr>
+      <tr><td class="k">proposal.v1</td><td>agent &rarr; policy, operator</td><td>Causes kept and eliminated with evidence ids, escalation reason, actions</td></tr>
+      <tr><td class="k">policy_request.v1</td><td>agent &rarr; policy</td><td>One action with confidence, evidence sources and age, repeat count, regime</td></tr>
+      <tr><td class="k">resume_request.v1</td><td>approvals &rarr; agent</td><td>An operator decision, bound to an action hash and an incident version</td></tr>
+      <tr><td class="k">reviewed_outcome.v1</td><td>operator &rarr; curation</td><td>The verified cause, its source and who reviewed it</td></tr>
+    </tbody>
+  </table>
+
+  <h2>C. Glossary</h2>
+  <table>
+    <thead><tr><th style="width:24%">Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Verdict</td><td>The detector's answer for one house at one step.</td></tr>
+      <tr><td class="k">Lead</td><td>The detector's suspected fault, given to the agent with the check that tests it. Never evidence.</td></tr>
+      <tr><td class="k">Hypothesis / cause</td><td>One explanation the agent is weighing. Status: open, supported, eliminated.</td></tr>
+      <tr><td class="k">Family</td><td>Grid, measurement, benign or model. Eliminating across families needs an independent meter.</td></tr>
+      <tr><td class="k">Hard negative</td><td>A normal event made to look like a fault, used to measure false alarms honestly.</td></tr>
+      <tr><td class="k">Mount</td><td>Setting the feeder's data-to-live time offset so an event's end is the agent's &ldquo;now&rdquo;.</td></tr>
+      <tr><td class="k">Case file</td><td>What the model sees each turn: incident, causes, evidence, tool results, budget.</td></tr>
+      <tr><td class="k">Claim checker</td><td>Verifies that every number and id in an explanation appears in the evidence.</td></tr>
+      <tr><td class="k">Weighing</td><td>The probability per cause, started from the detector and moved by measured outcome frequencies.</td></tr>
+      <tr><td class="k">Card</td><td>A reduced, reviewed lesson (cause, class, checks, signature, scope, expiry). A hint, never proof.</td></tr>
+      <tr><td class="k">Noosphere</td><td>The layer through which sites share cards, calibration and detector bundles without sharing readings.</td></tr>
+      <tr><td class="k">Reversible flag</td><td>An automatic action that marks a reading while keeping its raw value.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>D. Further reading in the repository</h2>
+  <ul>
+    <li><span class="mono">README.md</span>: goals, numbers, how to start.</li>
+    <li><span class="mono">docs/handoff/STREAMING-AND-AGENT-HANDOFF.md</span>: the stream and the agent, file by file, with every trap.</li>
+    <li><span class="mono">docs/report/workflow-and-escalation.md</span>: one alarm end to end.</li>
+    <li><span class="mono">docs/superpowers/specs/</span>: the designs (the trust layer that finishes, weighing the evidence, the live clock and sharing).</li>
+    <li><span class="mono">docs/ml/</span>: the detector, the dataset, injection method, explainability and the leakage audit.</li>
+    <li><span class="mono">contracts/docs/</span>: the contracts and integration guides.</li>
+  </ul>
+
+  <h2>E. Inspiration for the weighing</h2>
+  <ul class="small">
+    <li>Kalagnanam and Henrion, <i>A Comparison of Decision Analysis and Expert Rules for Sequential Diagnosis</i> (arXiv 1304.2362).</li>
+    <li>Dayanik, Goulding and Poor, <i>Bayesian sequential change diagnosis</i> (arXiv 0710.4847).</li>
+    <li>Wahl and Sheppard, extracting decision trees from diagnostic Bayesian networks (stopping criteria).</li>
+    <li>A review of smart meter data analytics (arXiv 1802.04117).</li>
+  </ul>
+</section>
+
+</body>
+</html>

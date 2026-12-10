@@ -1,0 +1,27 @@
+{
+  "certificate_id": "P17",
+  "incident_id": "I17",
+  "incident_version": 3,
+  "hits": [
+    {
+      "case_id": "C09",
+      "case_version": 1,
+      "similarity": 0.71,
+      "verified_cause": "sensor_bias",
+      "equipment_class": "smart-1ph",
+      "supported_checks": [
+        "upstream_voltage_consistency"
+      ],
+      "review_status": "approved",
+      "valid_until": "2026-08-13T17:15:30Z",
+      "source_hash": "sha256:e19900d33cd78c666379b04ba7f9c804fd19aaa804a305d2add273e9438009c1",
+      "staged_gate_passed": false,
+      "summary": "Biais négatif de tension sur compteur monophasé, résolu par inspection."
+    }
+  ],
+  "contradictions": [],
+  "missing_facts": [
+    "terminal_voltage"
+  ],
+  "expires_at": "2026-07-14T18:15:30Z"
+}

@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "CheckCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Check Id",
+          "type": "string"
+        },
+        "runnable": {
+          "title": "Runnable",
+          "type": "boolean"
+        },
+        "needs": {
+          "description": "instrumentation the check needs",
+          "items": {
+            "type": "string"
+          },
+          "title": "Needs",
+          "type": "array"
+        },
+        "missing": {
+          "description": "what is missing when runnable is false",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        }
+      },
+      "required": [
+        "check_id",
+        "runnable"
+      ],
+      "title": "CheckCapability",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "topology_snapshot_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Topology Snapshot Id",
+      "type": "string"
+    },
+    "calibration_version": {
+      "description": "the thresholds the checks will use (learned on clean data)",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Calibration Version",
+      "type": "string"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/CheckCapability"
+      },
+      "title": "Checks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "asset_id",
+    "topology_snapshot_id",
+    "calibration_version",
+    "checks"
+  ],
+  "title": "CheckCapabilities",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/check_capabilities.json",
+  "x-contract-version": "2.7.0"
+}

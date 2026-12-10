@@ -1,0 +1,2127 @@
+{
+ "source": "v3",
+ "dataset": "dataset-v3",
+ "calibration": "sha256:57f69a2e70e66666f18923a311c06d54dfd9f94032fd1086c4219cf37f744a87",
+ "per_cell": "events",
+ "events": 450,
+ "seed": 11,
+ "clean_windows": 200,
+ "after": "2018-08-08T02:00:00+01:00",
+ "note": "real checks on the labelled events of dataset-v3 (the teammate's injected readings as measured), after the threshold-learning slice; clean windows have no labelled row",
+ "rows": [
+  {
+   "check": "feeder_power_balance",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "balance_broken": 5,
+    "unsupported": 7
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 10,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "balance_broken": 3,
+    "unsupported": 7
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "delay_or_replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 14,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "balance_broken": 9,
+    "unsupported": 4,
+    "balance_ok": 1
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "falsified_reporting",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "meaningful": true,
+   "severity": null,
+   "n": 12,
+   "definite_rate": 0.833,
+   "accuracy_when_definite": 0.8,
+   "false_normal": 2,
+   "outcomes": {
+    "balance_broken": 8,
+    "balance_ok": 2,
+    "unsupported": 2
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 34,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "balance_broken": 11,
+    "unsupported": 23
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 104,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 46,
+    "balance_ok": 19,
+    "balance_broken": 39
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "none:p",
+   "kind": "none",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 115,
+    "balance_broken": 54,
+    "balance_ok": 31
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "none:v",
+   "kind": "none",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 115,
+    "balance_broken": 54,
+    "balance_ok": 31
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 69,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "balance_broken": 13,
+    "unsupported": 24,
+    "balance_ok": 32
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 7,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 5,
+    "balance_broken": 2
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "sensor_bias:i",
+   "kind": "sensor_bias",
+   "channel": "i",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "balance_broken": 5,
+    "balance_ok": 2,
+    "unsupported": 4
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "sensor_bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 8,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 7,
+    "balance_broken": 1
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "meaningful": true,
+   "severity": null,
+   "n": 15,
+   "definite_rate": 0.4,
+   "accuracy_when_definite": 0.667,
+   "false_normal": 2,
+   "outcomes": {
+    "unsupported": 9,
+    "balance_ok": 2,
+    "balance_broken": 4
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "sensor_noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 7,
+    "balance_broken": 4
+   }
+  },
+  {
+   "check": "feeder_power_balance",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 143,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "balance_broken": 143
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 12
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 10,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 8,
+    "unsupported": 2
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "delay_or_replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 14,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 14
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "falsified_reporting",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 12
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "meaningful": true,
+   "severity": null,
+   "n": 34,
+   "definite_rate": 0.971,
+   "accuracy_when_definite": 1.0,
+   "false_normal": 0,
+   "outcomes": {
+    "frozen_confirmed": 33,
+    "unsupported": 1
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 104,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 104
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "none:p",
+   "kind": "none",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 200
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "none:v",
+   "kind": "none",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 200
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 69,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 53,
+    "unsupported": 16
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 7,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 7
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "sensor_bias:i",
+   "kind": "sensor_bias",
+   "channel": "i",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 11
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "sensor_bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 8,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 8
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 15,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 15
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "sensor_noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 11
+   }
+  },
+  {
+   "check": "frozen_run",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 143,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "not_frozen": 143
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 12
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 10,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 7,
+    "outside_known_pattern": 3
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "delay_or_replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 14,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 14
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "falsified_reporting",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "outside_known_pattern": 8,
+    "within_known_pattern": 4
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 34,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "outside_known_pattern": 2,
+    "unsupported": 16,
+    "within_known_pattern": 16
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 104,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 89,
+    "outside_known_pattern": 15
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "none:p",
+   "kind": "none",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 191,
+    "outside_known_pattern": 9
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "none:v",
+   "kind": "none",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 191,
+    "outside_known_pattern": 9
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 69,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "outside_known_pattern": 50,
+    "within_known_pattern": 19
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 7,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 7
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "sensor_bias:i",
+   "kind": "sensor_bias",
+   "channel": "i",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 11
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "sensor_bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 8,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 7,
+    "outside_known_pattern": 1
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 15,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 14,
+    "outside_known_pattern": 1
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "sensor_noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "outside_known_pattern": 6,
+    "within_known_pattern": 5
+   }
+  },
+  {
+   "check": "load_context",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 143,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "within_known_pattern": 139,
+    "outside_known_pattern": 4
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 12
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 10,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 10
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "delay_or_replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 14,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 14
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "falsified_reporting",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 12
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 34,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 34
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 104,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 104
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "none:p",
+   "kind": "none",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 197,
+    "pv_not_shared": 3
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "none:v",
+   "kind": "none",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 197,
+    "pv_not_shared": 3
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 69,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 65,
+    "pv_ramp_shared": 4
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 7,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 7
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "sensor_bias:i",
+   "kind": "sensor_bias",
+   "channel": "i",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 11
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "sensor_bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 8,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 8
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 15,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 15
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "sensor_noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 11
+   }
+  },
+  {
+   "check": "neighbour_pv_consistency",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 143,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 125,
+    "pv_ramp_shared": 18
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 12
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 10,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "neighbours_moved": 6,
+    "neighbours_normal": 1,
+    "unsupported": 3
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "delay_or_replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 14,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 13,
+    "neighbours_moved": 1
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "falsified_reporting",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 11,
+    "neighbours_moved": 1
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 34,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 34
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "meaningful": true,
+   "severity": null,
+   "n": 104,
+   "definite_rate": 0.99,
+   "accuracy_when_definite": 1.0,
+   "false_normal": 0,
+   "outcomes": {
+    "neighbours_moved": 103,
+    "unsupported": 1
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "none:p",
+   "kind": "none",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 200
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "none:v",
+   "kind": "none",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 200
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "meaningful": true,
+   "severity": null,
+   "n": 69,
+   "definite_rate": 1.0,
+   "accuracy_when_definite": 0.768,
+   "false_normal": 16,
+   "outcomes": {
+    "neighbours_moved": 53,
+    "neighbours_normal": 16
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 7,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 6,
+    "neighbours_moved": 1
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "sensor_bias:i",
+   "kind": "sensor_bias",
+   "channel": "i",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 11
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "sensor_bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "meaningful": true,
+   "severity": null,
+   "n": 8,
+   "definite_rate": 1.0,
+   "accuracy_when_definite": 1.0,
+   "false_normal": 0,
+   "outcomes": {
+    "neighbours_normal": 8
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 15,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 15
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "sensor_noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 9,
+    "neighbours_moved": 2
+   }
+  },
+  {
+   "check": "neighbour_voltage_consistency",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 143,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "neighbours_moved": 142,
+    "unsupported": 1
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "noise_normal": 12
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 10,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "noise_normal": 5,
+    "unsupported": 5
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "delay_or_replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 14,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 12,
+    "noise_high": 1,
+    "noise_normal": 1
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "falsified_reporting",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 11,
+    "noise_normal": 1
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 34,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 32,
+    "noise_normal": 2
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 104,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 75,
+    "noise_normal": 6,
+    "noise_high": 23
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "none:p",
+   "kind": "none",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 154,
+    "noise_normal": 41,
+    "noise_high": 5
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "none:v",
+   "kind": "none",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 154,
+    "noise_normal": 41,
+    "noise_high": 5
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 69,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 63,
+    "noise_normal": 6
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 7,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "noise_normal": 3,
+    "unsupported": 3,
+    "noise_high": 1
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "sensor_bias:i",
+   "kind": "sensor_bias",
+   "channel": "i",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 8,
+    "noise_normal": 3
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "sensor_bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 8,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 7,
+    "noise_normal": 1
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 15,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 12,
+    "noise_normal": 3
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "sensor_noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "meaningful": true,
+   "severity": null,
+   "n": 11,
+   "definite_rate": 0.273,
+   "accuracy_when_definite": 0.0,
+   "false_normal": 3,
+   "outcomes": {
+    "noise_normal": 3,
+    "unsupported": 8
+   }
+  },
+  {
+   "check": "noise_level",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 143,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 116,
+    "noise_normal": 27
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 12
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 10,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 10
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "delay_or_replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 14,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 13,
+    "phase_unbalanced": 1
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "falsified_reporting",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 12
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 34,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 34
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 104,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 103,
+    "phase_unbalanced": 1
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "none:p",
+   "kind": "none",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 193,
+    "phase_unbalanced": 7
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "none:v",
+   "kind": "none",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 193,
+    "phase_unbalanced": 7
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 69,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 69
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 7,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 7
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "sensor_bias:i",
+   "kind": "sensor_bias",
+   "channel": "i",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 11
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "sensor_bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 8,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 8
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 15,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 15
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "sensor_noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 11
+   }
+  },
+  {
+   "check": "phase_balance",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 143,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 142,
+    "phase_unbalanced": 1
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 12
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 10,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 8,
+    "unsupported": 2
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "delay_or_replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "meaningful": true,
+   "severity": null,
+   "n": 14,
+   "definite_rate": 1.0,
+   "accuracy_when_definite": 0.929,
+   "false_normal": 1,
+   "outcomes": {
+    "replay_confirmed": 13,
+    "no_replay": 1
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "falsified_reporting",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 12
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 34,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "replay_confirmed": 15,
+    "unsupported": 16,
+    "no_replay": 3
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 104,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 101,
+    "replay_confirmed": 3
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "none:p",
+   "kind": "none",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 197,
+    "replay_confirmed": 3
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "none:v",
+   "kind": "none",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 197,
+    "replay_confirmed": 3
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 69,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 56,
+    "no_replay": 13
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 7,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 7
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "sensor_bias:i",
+   "kind": "sensor_bias",
+   "channel": "i",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 11
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "sensor_bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 8,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 8
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 15,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 15
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "sensor_noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 11
+   }
+  },
+  {
+   "check": "replay_match",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 143,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "no_replay": 142,
+    "replay_confirmed": 1
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 12
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 10,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "upstream_normal": 7,
+    "unsupported": 3
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "delay_or_replay",
+   "kind": "delay_or_replay",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 14,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 14
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "falsified_reporting",
+   "kind": "falsified_reporting",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 12,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 11,
+    "upstream_moved": 1
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 34,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 34
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "meaningful": true,
+   "severity": null,
+   "n": 104,
+   "definite_rate": 1.0,
+   "accuracy_when_definite": 1.0,
+   "false_normal": 0,
+   "outcomes": {
+    "upstream_moved": 104
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "none:p",
+   "kind": "none",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 199,
+    "upstream_moved": 1
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "none:v",
+   "kind": "none",
+   "channel": "v",
+   "meaningful": false,
+   "severity": null,
+   "n": 200,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 199,
+    "upstream_moved": 1
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 69,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "upstream_normal": 69
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 7,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 6,
+    "upstream_moved": 1
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "sensor_bias:i",
+   "kind": "sensor_bias",
+   "channel": "i",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 11
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "sensor_bias:v",
+   "kind": "sensor_bias",
+   "channel": "v",
+   "meaningful": true,
+   "severity": null,
+   "n": 8,
+   "definite_rate": 1.0,
+   "accuracy_when_definite": 1.0,
+   "false_normal": 0,
+   "outcomes": {
+    "upstream_normal": 8
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 15,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 15
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "sensor_noise:p",
+   "kind": "sensor_noise",
+   "channel": "p",
+   "meaningful": false,
+   "severity": null,
+   "n": 11,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "unsupported": 10,
+    "upstream_moved": 1
+   }
+  },
+  {
+   "check": "upstream_voltage_consistency",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "meaningful": false,
+   "severity": null,
+   "n": 143,
+   "definite_rate": null,
+   "accuracy_when_definite": null,
+   "false_normal": 0,
+   "outcomes": {
+    "upstream_moved": 143
+   }
+  }
+ ]
+}

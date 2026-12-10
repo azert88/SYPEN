@@ -1,0 +1,18 @@
+{
+  "evidence_id": "E96",
+  "asset_id": "H12",
+  "channel": "estimate:v",
+  "method": "neighbour_median",
+  "values": [
+    229.1
+  ],
+  "timestamps": [
+    "2026-07-14T17:00:00Z"
+  ],
+  "uncertainty": 0.8,
+  "source_lineage": [
+    "meter:H11",
+    "meter:H13"
+  ],
+  "expires_at": "2026-07-14T18:15:30Z"
+}

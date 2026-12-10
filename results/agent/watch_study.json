@@ -1,0 +1,363 @@
+{
+ "clean": {
+  "agent_config": "agent-config-2",
+  "by_law": {
+   "L4_zone_balance_p": 190,
+   "L5_zone_balance_q": 182,
+   "L6_branch_kvl": 175,
+   "L7_voltage_sensitivity": 69
+  },
+  "dataset": "clean",
+  "days": 7.0,
+  "from": "2018-08-01T00:00:00+01:00",
+  "gaps": 0,
+  "houses": 13,
+  "incidents": 75,
+  "incidents_per_day": 10.714285714285714,
+  "leads": 520,
+  "leads_per_day": 74.28571428571429,
+  "leads_per_day_by_date": {
+   "2018-08-01": 49,
+   "2018-08-02": 82,
+   "2018-08-03": 105,
+   "2018-08-04": 69,
+   "2018-08-05": 21,
+   "2018-08-06": 96,
+   "2018-08-07": 98
+  },
+  "llm": false,
+  "min_consecutive": 1,
+  "nodes": [
+   "house_01",
+   "house_02",
+   "house_03",
+   "house_04",
+   "house_05",
+   "house_06",
+   "house_07",
+   "house_08",
+   "house_09",
+   "house_10",
+   "house_11",
+   "house_12",
+   "house_13"
+  ],
+  "requests_recorded": 454,
+  "scan": "contiguous",
+  "set_dir": null,
+  "to": "2018-08-08T00:00:00+01:00",
+  "wall_seconds": 1665.4,
+  "window_s": 900,
+  "windows": 672
+ },
+ "clean_held_out": {
+  "agent_config": "agent-config-2",
+  "by_law": {
+   "L4_zone_balance_p": 191,
+   "L5_zone_balance_q": 118,
+   "L6_branch_kvl": 212,
+   "L7_voltage_sensitivity": 95
+  },
+  "dataset": "clean",
+  "days": 7.0,
+  "from": "2018-08-09T00:00:00+01:00",
+  "gaps": 0,
+  "houses": 13,
+  "incidents": 74,
+  "incidents_per_day": 10.571428571428571,
+  "leads": 536,
+  "leads_per_day": 76.57142857142857,
+  "leads_per_day_by_date": {
+   "2018-08-09": 45,
+   "2018-08-10": 130,
+   "2018-08-11": 49,
+   "2018-08-12": 76,
+   "2018-08-13": 68,
+   "2018-08-14": 90,
+   "2018-08-15": 78
+  },
+  "llm": false,
+  "min_consecutive": 1,
+  "nodes": [
+   "house_01",
+   "house_02",
+   "house_03",
+   "house_04",
+   "house_05",
+   "house_06",
+   "house_07",
+   "house_08",
+   "house_09",
+   "house_10",
+   "house_11",
+   "house_12",
+   "house_13"
+  ],
+  "requests_recorded": 478,
+  "scan": "contiguous",
+  "set_dir": null,
+  "to": "2018-08-16T00:00:00+01:00",
+  "wall_seconds": 1867.3,
+  "window_s": 900,
+  "windows": 672
+ },
+ "injected": {
+  "agent_config": "agent-config-2",
+  "by_class": {
+   "battery_charge_failure": {
+    "incidents": 10,
+    "missed": 2,
+    "opened_by_law": {
+     "L15_charge_availability": 5,
+     "L16_backup_supply": 2,
+     "L7_voltage_sensitivity": 3
+    },
+    "opened_model_only": null,
+    "opened_physics": 8
+   },
+   "battery_discharge_failure": {
+    "incidents": 24,
+    "missed": 0,
+    "opened_by_law": {
+     "L16_backup_supply": 24,
+     "L7_voltage_sensitivity": 24
+    },
+    "opened_model_only": null,
+    "opened_physics": 24
+   },
+   "localized_grid_outage": {
+    "incidents": 91,
+    "missed": 0,
+    "opened_by_law": {
+     "L16_backup_supply": 9,
+     "L7_voltage_sensitivity": 90
+    },
+    "opened_model_only": null,
+    "opened_physics": 91
+   },
+   "meter_bias": {
+    "incidents": 21,
+    "missed": 11,
+    "opened_by_law": {
+     "L7_voltage_sensitivity": 10
+    },
+    "opened_model_only": null,
+    "opened_physics": 10
+   },
+   "meter_drift": {
+    "incidents": 13,
+    "missed": 8,
+    "opened_by_law": {
+     "L7_voltage_sensitivity": 5
+    },
+    "opened_model_only": null,
+    "opened_physics": 5
+   },
+   "meter_dropout": {
+    "incidents": 75,
+    "missed": 0,
+    "opened_by_law": {
+     "L18_data_completeness": 75,
+     "L7_voltage_sensitivity": 3
+    },
+    "opened_model_only": null,
+    "opened_physics": 75
+   },
+   "meter_frozen": {
+    "incidents": 53,
+    "missed": 28,
+    "opened_by_law": {
+     "L7_voltage_sensitivity": 25
+    },
+    "opened_model_only": null,
+    "opened_physics": 25
+   },
+   "pv_partial_shading": {
+    "incidents": 18,
+    "missed": 0,
+    "opened_by_law": {
+     "L17_pv_neighbours": 18,
+     "L7_voltage_sensitivity": 3
+    },
+    "opened_model_only": null,
+    "opened_physics": 18
+   },
+   "sustained_undervoltage": {
+    "incidents": 130,
+    "missed": 16,
+    "opened_by_law": {
+     "L7_voltage_sensitivity": 114
+    },
+    "opened_model_only": null,
+    "opened_physics": 114
+   },
+   "transformer_overload": {
+    "incidents": 117,
+    "missed": 0,
+    "opened_by_law": {
+     "L12_thermal_loading": 117,
+     "L7_voltage_sensitivity": 69
+    },
+    "opened_model_only": null,
+    "opened_physics": 117
+   }
+  },
+  "dataset": "injected",
+  "dropped_label_types": [],
+  "from": "2018-08-08T03:00:00+01:00",
+  "gaps": 0,
+  "incidents": 552,
+  "incidents_coordinator": 510,
+  "leads": 1504,
+  "llm": false,
+  "margin_minutes": 15,
+  "min_consecutive": 1,
+  "nodes": [
+   "house_01",
+   "house_02",
+   "house_03",
+   "house_04",
+   "house_05",
+   "house_06",
+   "house_07",
+   "house_08",
+   "house_09",
+   "house_10",
+   "house_11",
+   "house_12",
+   "house_13"
+  ],
+  "opened_model_only_note": "not measured: needs the detector's verdicts on this data",
+  "opened_physics": 487,
+  "opened_physics_share": 0.8822463768115942,
+  "scan": "events_only",
+  "set_dir": null,
+  "to": "2019-01-01T00:00:00+01:00",
+  "unmatched_leads": 0,
+  "wall_seconds": 1172.7,
+  "window_s": 900,
+  "windows": 5879,
+  "with_detector": {
+   "by_class": {
+    "battery_charge_failure": {
+     "detector_alarm": 3,
+     "incidents": 3,
+     "missed": 0,
+     "opened_model_only": 0,
+     "opened_physics": 3
+    },
+    "battery_discharge_failure": {
+     "detector_alarm": 7,
+     "incidents": 9,
+     "missed": 0,
+     "opened_model_only": 0,
+     "opened_physics": 9
+    },
+    "localized_grid_outage": {
+     "detector_alarm": 25,
+     "incidents": 29,
+     "missed": 0,
+     "opened_model_only": 0,
+     "opened_physics": 29
+    },
+    "meter_bias": {
+     "detector_alarm": 8,
+     "incidents": 8,
+     "missed": 0,
+     "opened_model_only": 2,
+     "opened_physics": 6
+    },
+    "meter_drift": {
+     "detector_alarm": 6,
+     "incidents": 6,
+     "missed": 0,
+     "opened_model_only": 5,
+     "opened_physics": 1
+    },
+    "meter_dropout": {
+     "detector_alarm": 30,
+     "incidents": 30,
+     "missed": 0,
+     "opened_model_only": 0,
+     "opened_physics": 30
+    },
+    "meter_frozen": {
+     "detector_alarm": 21,
+     "incidents": 21,
+     "missed": 0,
+     "opened_model_only": 11,
+     "opened_physics": 10
+    },
+    "pv_partial_shading": {
+     "detector_alarm": 4,
+     "incidents": 4,
+     "missed": 0,
+     "opened_model_only": 0,
+     "opened_physics": 4
+    },
+    "sustained_undervoltage": {
+     "detector_alarm": 52,
+     "incidents": 52,
+     "missed": 0,
+     "opened_model_only": 3,
+     "opened_physics": 49
+    },
+    "transformer_overload": {
+     "detector_alarm": 52,
+     "incidents": 52,
+     "missed": 0,
+     "opened_model_only": 0,
+     "opened_physics": 52
+    }
+   },
+   "from": "2018-11-01T00:00:00+01:00",
+   "note": "detector verdicts of a recorded run: only the newest windows of each event were posted",
+   "to": "2019-01-01T00:00:00+01:00"
+  }
+ },
+ "injected_control_day": {
+  "agent_config": "agent-config-2",
+  "by_class": {},
+  "dataset": "injected",
+  "days": 1.0,
+  "dropped_label_types": [],
+  "from": "2018-08-21T00:00:00+01:00",
+  "gaps": 0,
+  "incidents": 0,
+  "incidents_coordinator": 8,
+  "leads": 8,
+  "leads_by_law": {
+   "L7_voltage_sensitivity": 8
+  },
+  "leads_per_day": 8.0,
+  "llm": false,
+  "margin_minutes": 15,
+  "min_consecutive": 1,
+  "nodes": [
+   "house_01",
+   "house_02",
+   "house_03",
+   "house_04",
+   "house_05",
+   "house_06",
+   "house_07",
+   "house_08",
+   "house_09",
+   "house_10",
+   "house_11",
+   "house_12",
+   "house_13"
+  ],
+  "opened_model_only_note": "not measured: needs the detector's verdicts on this data",
+  "opened_physics": 0,
+  "opened_physics_share": null,
+  "scan": "contiguous",
+  "set_dir": null,
+  "to": "2018-08-22T00:00:00+01:00",
+  "unmatched_leads": 8,
+  "wall_seconds": 169.0,
+  "window_s": 900,
+  "windows": 96,
+  "with_detector": null
+ }
+}

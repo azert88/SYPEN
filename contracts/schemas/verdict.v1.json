@@ -1,0 +1,540 @@
+{
+  "$defs": {
+    "ConfidenceComponents": {
+      "additionalProperties": false,
+      "description": "The four separate quantities of report Table 12. None = unknown, NEVER a reassuring 1.0.",
+      "properties": {
+        "surprise": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Surprise"
+        },
+        "cause": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cause"
+        },
+        "localisation": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Localisation"
+        },
+        "inputs": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inputs"
+        }
+      },
+      "title": "ConfidenceComponents",
+      "type": "object"
+    },
+    "ExplanationArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "node_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "model_run_id": {
+          "description": "the frozen model run that produced the verdict being explained",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Model Run Id",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "shap",
+            "lime",
+            "physics_rules",
+            "integrated_gradients",
+            "graph_explainer"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "target": {
+          "description": "the output explained, e.g. 'measurement_problem'",
+          "title": "Target",
+          "type": "string"
+        },
+        "attributions": {
+          "items": {
+            "$ref": "#/$defs/FeatureAttribution"
+          },
+          "title": "Attributions",
+          "type": "array"
+        },
+        "background": {
+          "description": "reference the attribution is relative to (SHAP background, LIME neighbourhood)",
+          "title": "Background",
+          "type": "string"
+        },
+        "fidelity": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fidelity"
+        },
+        "stability": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stability"
+        },
+        "limits": {
+          "description": "what this explanation does NOT show (mandatory)",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Limits",
+          "type": "array"
+        },
+        "input_hash": {
+          "description": "hash of the features the explanation was computed from",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "incident_id",
+        "node_id",
+        "model_run_id",
+        "method",
+        "method_version",
+        "target",
+        "background",
+        "limits",
+        "input_hash",
+        "created_at"
+      ],
+      "title": "ExplanationArtifact",
+      "type": "object"
+    },
+    "FeatureAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "contribution": {
+          "description": "signed weight relative to `background`; not a physical cause",
+          "title": "Contribution",
+          "type": "number"
+        }
+      },
+      "required": [
+        "feature",
+        "contribution"
+      ],
+      "title": "FeatureAttribution",
+      "type": "object"
+    },
+    "PhysicsCheckV1": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Check Id",
+          "type": "string"
+        },
+        "supported": {
+          "description": "False = could not be evaluated, NEVER counted as passed",
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passed"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "expected_lo": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Lo"
+        },
+        "expected_hi": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Hi"
+        },
+        "normalized_residual": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Residual"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "unit of observed/expected, e.g. V, W, 1 (2.2.0)",
+          "title": "Unit"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "supported"
+      ],
+      "title": "PhysicsCheckV1",
+      "type": "object"
+    },
+    "TopFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "contribution": {
+          "title": "Contribution",
+          "type": "number"
+        }
+      },
+      "required": [
+        "feature",
+        "contribution"
+      ],
+      "title": "TopFeature",
+      "type": "object"
+    },
+    "VerdictLabel": {
+      "description": "Output of the detector. `unresolved` is a routing outcome, not a model class.",
+      "enum": [
+        "normal",
+        "measurement_problem",
+        "physical_event",
+        "unresolved"
+      ],
+      "title": "VerdictLabel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "incident_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "node_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Node Id",
+      "type": "string"
+    },
+    "start": {
+      "format": "date-time",
+      "title": "Start",
+      "type": "string"
+    },
+    "end": {
+      "format": "date-time",
+      "title": "End",
+      "type": "string"
+    },
+    "probs": {
+      "description": "[p_normal, p_measurement, p_physical], calibrated",
+      "items": {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Probs",
+      "type": "array"
+    },
+    "label": {
+      "$ref": "#/$defs/VerdictLabel"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "channels": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Channels",
+      "type": "array"
+    },
+    "top_features": {
+      "items": {
+        "$ref": "#/$defs/TopFeature"
+      },
+      "title": "Top Features",
+      "type": "array"
+    },
+    "physics_checks": {
+      "items": {
+        "$ref": "#/$defs/PhysicsCheckV1"
+      },
+      "title": "Physics Checks",
+      "type": "array"
+    },
+    "explanation": {
+      "default": "",
+      "title": "Explanation",
+      "type": "string"
+    },
+    "model_version": {
+      "default": "",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "policy_version": {
+      "default": "",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "proposed_action": {
+      "default": "",
+      "title": "Proposed Action",
+      "type": "string"
+    },
+    "window": {
+      "additionalProperties": true,
+      "title": "Window",
+      "type": "object"
+    },
+    "window_id": {
+      "default": "",
+      "title": "Window Id",
+      "type": "string"
+    },
+    "content_hash": {
+      "default": "",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "model_run_id": {
+      "default": "",
+      "title": "Model Run Id",
+      "type": "string"
+    },
+    "topology_snapshot_id": {
+      "default": "",
+      "title": "Topology Snapshot Id",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "contradiction_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Contradiction Ids",
+      "type": "array"
+    },
+    "missing": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "hypotheses": {
+      "description": "'kind' or 'kind:channel'",
+      "items": {
+        "type": "string"
+      },
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "confidence_components": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConfidenceComponents"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "novel_regime": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "None = unknown, treated as True by the policy",
+      "title": "Novel Regime"
+    },
+    "attribution": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExplanationArtifact"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "2.3.0, optional: the ML owner's SHAP/LIME attribution of THIS verdict (model behaviour, never a physical cause); same node and incident"
+    }
+  },
+  "required": [
+    "incident_id",
+    "node_id",
+    "start",
+    "end",
+    "probs",
+    "label",
+    "confidence"
+  ],
+  "title": "VerdictV1",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/verdict.json",
+  "x-contract-version": "2.7.0"
+}

@@ -1,0 +1,76 @@
+{
+ "detector": "sha256:96e955ee4dc3610b426eecf74af839a718ba885578ed5c751239229ac34096a1",
+ "note": "STAND-IN detector on physically consistent injected incidents; not a Goal 1 result",
+ "summary": {
+  "in_house": {
+   "measurement_problem": {
+    "precision": 0.486,
+    "recall": 0.827,
+    "f1": 0.612
+   },
+   "physical_event": {
+    "precision": 0.541,
+    "recall": 0.975,
+    "f1": 0.696
+   },
+   "event_macro_f1": 0.654,
+   "false_alarms_per_day": 0.654,
+   "benign_alarm_rate": 1.0
+  },
+  "held_out": {
+   "measurement_problem": {
+    "precision": 0.043,
+    "recall": 0.955,
+    "f1": 0.082
+   },
+   "physical_event": {
+    "precision": 0.538,
+    "recall": 0.967,
+    "f1": 0.692
+   },
+   "event_macro_f1": 0.387,
+   "false_alarms_per_day": 3.147,
+   "benign_alarm_rate": 1.0
+  }
+ },
+ "raw": {
+  "in_house": {
+   "tp": {
+    "1": 86,
+    "2": 665
+   },
+   "fn": {
+    "1": 18,
+    "2": 17
+   },
+   "fp": {
+    "1": 91,
+    "2": 565
+   },
+   "days": 1003.2916666666669,
+   "benign_alarm": [
+    369,
+    369
+   ]
+  },
+  "held_out": {
+   "tp": {
+    "1": 21,
+    "2": 119
+   },
+   "fn": {
+    "1": 1,
+    "2": 4
+   },
+   "fp": {
+    "1": 472,
+    "2": 102
+   },
+   "days": 182.41666666666666,
+   "benign_alarm": [
+    65,
+    65
+   ]
+  }
+ }
+}

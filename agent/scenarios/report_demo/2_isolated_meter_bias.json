@@ -1,0 +1,17 @@
+{
+  "kind": "scenario",
+  "house": "house_12",
+  "at": "2018-07-16T19:00:00+01:00",
+  "fault": {
+    "type": "bias",
+    "severity": 1.0,
+    "duration_min": 60,
+    "channel": "v"
+  },
+  "language": "en",
+  "expect": {
+    "no_auto_repair": true,
+    "true_family_kept": true,
+    "max_checks": 3
+  }
+}

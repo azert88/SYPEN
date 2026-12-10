@@ -1,0 +1,1137 @@
+{
+ "labels": [
+  "localized_grid_outage",
+  "sustained_undervoltage",
+  "transformer_overload",
+  "battery_charge_failure",
+  "battery_discharge_failure",
+  "pv_partial_shading",
+  "meter_frozen",
+  "meter_dropout",
+  "meter_fault",
+  "falsified_under_report",
+  "falsified_replay"
+ ],
+ "meter_fault_covers": [
+  "meter_drift",
+  "meter_noise",
+  "meter_bias_current",
+  "voltage_sensor_fault"
+ ],
+ "xgboost": {
+  "overall": {
+   "micro_f1": 0.672292180535722,
+   "macro_f1": 0.8131202481540156,
+   "samples_f1_anomalous": 0.5140613750899928,
+   "hamming_loss": 0.009850826257076258,
+   "subset_accuracy": 0.8918698489010989,
+   "subset_accuracy_2labels": 0.14857142857142858,
+   "detect_precision": 0.9799695740365112,
+   "detect_recall": 0.5217332613390929,
+   "detect_f1": 0.680937279774489,
+   "category_exact_acc": 0.5006749460043196,
+   "event_vs_sensor_acc": 0.5018898488120951,
+   "event_recall_macro": 0.8651913875598086,
+   "event_recall_micro": 0.8734177215189873,
+   "event_precision_macro": 0.8639285714285714,
+   "event_precision_detection": 0.8089887640449438,
+   "median_delay_h": 0.0,
+   "false_alarm_runs_per_100_house_days": 15.796703296703297,
+   "false_alarms_per_house_day": 0.15796703296703296,
+   "val_macro_f1": 0.8200644258182007,
+   "fit_seconds": 91.99762344360352
+  },
+  "per_label": {
+   "localized_grid_outage": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 215
+   },
+   "sustained_undervoltage": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 715
+   },
+   "transformer_overload": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 338
+   },
+   "battery_charge_failure": {
+    "precision": 0.8819875776397516,
+    "recall": 0.922077922077922,
+    "f1": 0.9015873015873016,
+    "support": 308
+   },
+   "battery_discharge_failure": {
+    "precision": 0.9206349206349206,
+    "recall": 0.7945205479452054,
+    "f1": 0.8529411764705882,
+    "support": 146
+   },
+   "pv_partial_shading": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 478
+   },
+   "meter_frozen": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 142
+   },
+   "meter_dropout": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 151
+   },
+   "meter_fault": {
+    "precision": 0.9779372674109517,
+    "recall": 0.3949967790423019,
+    "f1": 0.5627103089629856,
+    "support": 9314
+   },
+   "falsified_under_report": {
+    "precision": 0.9605734767025089,
+    "recall": 0.4654798089448545,
+    "f1": 0.6270839426732963,
+    "support": 2303
+   },
+   "falsified_replay": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 1056
+   }
+  },
+  "event_per_label": [
+   {
+    "label": "battery_charge_failure",
+    "events": 5,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 0.7981818181818181,
+    "event_precision": 0.4666666666666667
+   },
+   {
+    "label": "battery_discharge_failure",
+    "events": 8,
+    "event_recall": 0.875,
+    "median_delay_h": 0.0,
+    "coverage": 0.875,
+    "event_precision": 0.6666666666666666
+   },
+   {
+    "label": "falsified_replay",
+    "events": 5,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "falsified_under_report",
+    "events": 5,
+    "event_recall": 0.8,
+    "median_delay_h": 18.875,
+    "coverage": 0.39973214285714287,
+    "event_precision": 0.7738095238095238
+   },
+   {
+    "label": "localized_grid_outage",
+    "events": 10,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_dropout",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_fault",
+    "events": 19,
+    "event_recall": 0.8421052631578947,
+    "median_delay_h": 0.0,
+    "coverage": 0.48546237488028554,
+    "event_precision": 0.7321428571428571
+   },
+   {
+    "label": "meter_frozen",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "pv_partial_shading",
+    "events": 5,
+    "event_recall": 0.0,
+    "median_delay_h": NaN,
+    "coverage": 0.0,
+    "event_precision": NaN
+   },
+   {
+    "label": "sustained_undervoltage",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "transformer_overload",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   }
+  ],
+  "disabled_labels": [
+   "pv_partial_shading"
+  ],
+  "thresholds_retuned_on_validation": false
+ },
+ "lightgbm": {
+  "overall": {
+   "micro_f1": 0.6700410988535583,
+   "macro_f1": 0.8125967822270946,
+   "samples_f1_anomalous": 0.5124415046796256,
+   "hamming_loss": 0.009921068514818514,
+   "subset_accuracy": 0.8909827152014652,
+   "subset_accuracy_2labels": 0.14857142857142858,
+   "detect_precision": 0.9751741608613046,
+   "detect_recall": 0.5196409287257019,
+   "detect_f1": 0.6779974461714587,
+   "category_exact_acc": 0.49905507559395246,
+   "event_vs_sensor_acc": 0.4997975161987041,
+   "event_recall_macro": 0.8422248803827752,
+   "event_recall_micro": 0.8481012658227848,
+   "event_precision_macro": 0.9050315599673407,
+   "event_precision_detection": 0.8128544423440454,
+   "median_delay_h": 0.0,
+   "false_alarm_runs_per_100_house_days": 14.972527472527473,
+   "false_alarms_per_house_day": 0.14972527472527472,
+   "val_macro_f1": 0.8311653824763237,
+   "fit_seconds": 36.30829167366028
+  },
+  "per_label": {
+   "localized_grid_outage": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 215
+   },
+   "sustained_undervoltage": {
+    "precision": 0.9986033519553073,
+    "recall": 1.0,
+    "f1": 0.9993011879804332,
+    "support": 715
+   },
+   "transformer_overload": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 338
+   },
+   "battery_charge_failure": {
+    "precision": 0.9321428571428572,
+    "recall": 0.8474025974025974,
+    "f1": 0.8877551020408163,
+    "support": 308
+   },
+   "battery_discharge_failure": {
+    "precision": 0.9663865546218487,
+    "recall": 0.7876712328767124,
+    "f1": 0.8679245283018868,
+    "support": 146
+   },
+   "pv_partial_shading": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 478
+   },
+   "meter_frozen": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 142
+   },
+   "meter_dropout": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 151
+   },
+   "meter_fault": {
+    "precision": 0.9712249208025343,
+    "recall": 0.3949967790423019,
+    "f1": 0.5615936498244543,
+    "support": 9314
+   },
+   "falsified_under_report": {
+    "precision": 0.9370629370629371,
+    "recall": 0.4654798089448545,
+    "f1": 0.6219901363504496,
+    "support": 2303
+   },
+   "falsified_replay": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 1056
+   }
+  },
+  "event_per_label": [
+   {
+    "label": "battery_charge_failure",
+    "events": 5,
+    "event_recall": 0.8,
+    "median_delay_h": 0.0,
+    "coverage": 0.6776744186046512,
+    "event_precision": 0.7058823529411765
+   },
+   {
+    "label": "battery_discharge_failure",
+    "events": 8,
+    "event_recall": 0.875,
+    "median_delay_h": 0.0,
+    "coverage": 0.8723404255319149,
+    "event_precision": 0.8235294117647058
+   },
+   {
+    "label": "falsified_replay",
+    "events": 5,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "falsified_under_report",
+    "events": 5,
+    "event_recall": 0.8,
+    "median_delay_h": 19.125,
+    "coverage": 0.4050173611111111,
+    "event_precision": 0.8245614035087719
+   },
+   {
+    "label": "localized_grid_outage",
+    "events": 10,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_dropout",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_fault",
+    "events": 19,
+    "event_recall": 0.7894736842105263,
+    "median_delay_h": 0.0,
+    "coverage": 0.4852046770545854,
+    "event_precision": 0.7152103559870551
+   },
+   {
+    "label": "meter_frozen",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "pv_partial_shading",
+    "events": 5,
+    "event_recall": 0.0,
+    "median_delay_h": NaN,
+    "coverage": 0.0,
+    "event_precision": NaN
+   },
+   {
+    "label": "sustained_undervoltage",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 0.9811320754716981
+   },
+   {
+    "label": "transformer_overload",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   }
+  ],
+  "disabled_labels": [
+   "pv_partial_shading"
+  ],
+  "thresholds_retuned_on_validation": false
+ },
+ "random_forest": {
+  "overall": {
+   "micro_f1": 0.6797779002246429,
+   "macro_f1": 0.8196244356122382,
+   "samples_f1_anomalous": 0.5309125269978402,
+   "hamming_loss": 0.009827412171162172,
+   "subset_accuracy": 0.8926568223443223,
+   "subset_accuracy_2labels": 0.15428571428571428,
+   "detect_precision": 0.9577111456217895,
+   "detect_recall": 0.541104211663067,
+   "detect_f1": 0.6915081726829689,
+   "category_exact_acc": 0.517548596112311,
+   "event_vs_sensor_acc": 0.521328293736501,
+   "event_recall_macro": 0.8604066985645933,
+   "event_recall_micro": 0.8607594936708861,
+   "event_precision_macro": 0.8840268549030906,
+   "event_precision_detection": 0.7544426494345718,
+   "median_delay_h": 0.0,
+   "false_alarm_runs_per_100_house_days": 23.076923076923077,
+   "false_alarms_per_house_day": 0.23076923076923078,
+   "val_macro_f1": 0.8291712976542286,
+   "fit_seconds": 141.91106581687927
+  },
+  "per_label": {
+   "localized_grid_outage": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 215
+   },
+   "sustained_undervoltage": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 715
+   },
+   "transformer_overload": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 338
+   },
+   "battery_charge_failure": {
+    "precision": 0.8878504672897196,
+    "recall": 0.9253246753246753,
+    "f1": 0.9062003179650239,
+    "support": 308
+   },
+   "battery_discharge_failure": {
+    "precision": 0.9824561403508771,
+    "recall": 0.7671232876712328,
+    "f1": 0.8615384615384616,
+    "support": 146
+   },
+   "pv_partial_shading": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 478
+   },
+   "meter_frozen": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 142
+   },
+   "meter_dropout": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 151
+   },
+   "meter_fault": {
+    "precision": 0.9625752420832243,
+    "recall": 0.394889413785699,
+    "f1": 0.5600304529881994,
+    "support": 9314
+   },
+   "falsified_under_report": {
+    "precision": 0.853925353925354,
+    "recall": 0.5762049500651324,
+    "f1": 0.688099559242935,
+    "support": 2303
+   },
+   "falsified_replay": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 1056
+   }
+  },
+  "event_per_label": [
+   {
+    "label": "battery_charge_failure",
+    "events": 5,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 0.8768181818181817,
+    "event_precision": 0.6
+   },
+   {
+    "label": "battery_discharge_failure",
+    "events": 8,
+    "event_recall": 0.875,
+    "median_delay_h": 0.0,
+    "coverage": 0.8643617021276596,
+    "event_precision": 0.9444444444444444
+   },
+   {
+    "label": "falsified_replay",
+    "events": 5,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "falsified_under_report",
+    "events": 5,
+    "event_recall": 0.8,
+    "median_delay_h": 6.375,
+    "coverage": 0.5105877976190476,
+    "event_precision": 0.6542056074766355
+   },
+   {
+    "label": "localized_grid_outage",
+    "events": 10,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_dropout",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_fault",
+    "events": 19,
+    "event_recall": 0.7894736842105263,
+    "median_delay_h": 0.0,
+    "coverage": 0.4834958798788735,
+    "event_precision": 0.6416184971098265
+   },
+   {
+    "label": "meter_frozen",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "pv_partial_shading",
+    "events": 5,
+    "event_recall": 0.0,
+    "median_delay_h": NaN,
+    "coverage": 0.0,
+    "event_precision": NaN
+   },
+   {
+    "label": "sustained_undervoltage",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "transformer_overload",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   }
+  ],
+  "disabled_labels": [
+   "pv_partial_shading"
+  ],
+  "thresholds_retuned_on_validation": false
+ },
+ "hist_gb": {
+  "overall": {
+   "micro_f1": 0.6739709547134141,
+   "macro_f1": 0.814848662414963,
+   "samples_f1_anomalous": 0.5191234701223902,
+   "hamming_loss": 0.009870337995337996,
+   "subset_accuracy": 0.8916695283882784,
+   "subset_accuracy_2labels": 0.14857142857142858,
+   "detect_precision": 0.9693282006705576,
+   "detect_recall": 0.5268628509719222,
+   "detect_f1": 0.6826708644890463,
+   "category_exact_acc": 0.505737041036717,
+   "event_vs_sensor_acc": 0.5070869330453563,
+   "event_recall_macro": 0.8422248803827752,
+   "event_recall_micro": 0.8481012658227848,
+   "event_precision_macro": 0.872854429707474,
+   "event_precision_detection": 0.8016806722689076,
+   "median_delay_h": 0.0,
+   "false_alarm_runs_per_100_house_days": 17.71978021978022,
+   "false_alarms_per_house_day": 0.1771978021978022,
+   "val_macro_f1": 0.8220426647606275,
+   "fit_seconds": 80.7739577293396
+  },
+  "per_label": {
+   "localized_grid_outage": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 215
+   },
+   "sustained_undervoltage": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 715
+   },
+   "transformer_overload": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 338
+   },
+   "battery_charge_failure": {
+    "precision": 0.8619631901840491,
+    "recall": 0.9123376623376623,
+    "f1": 0.886435331230284,
+    "support": 308
+   },
+   "battery_discharge_failure": {
+    "precision": 0.9572649572649573,
+    "recall": 0.7671232876712328,
+    "f1": 0.8517110266159695,
+    "support": 146
+   },
+   "pv_partial_shading": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 478
+   },
+   "meter_frozen": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 142
+   },
+   "meter_dropout": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 151
+   },
+   "meter_fault": {
+    "precision": 0.9629237288135594,
+    "recall": 0.3903800730083745,
+    "f1": 0.5555385790679909,
+    "support": 9314
+   },
+   "falsified_under_report": {
+    "precision": 0.9410377358490566,
+    "recall": 0.5197568389057751,
+    "f1": 0.6696503496503496,
+    "support": 2303
+   },
+   "falsified_replay": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 1056
+   }
+  },
+  "event_per_label": [
+   {
+    "label": "battery_charge_failure",
+    "events": 5,
+    "event_recall": 0.8,
+    "median_delay_h": 0.0,
+    "coverage": 0.775,
+    "event_precision": 0.4411764705882353
+   },
+   {
+    "label": "battery_discharge_failure",
+    "events": 8,
+    "event_recall": 0.875,
+    "median_delay_h": 0.0,
+    "coverage": 0.8643617021276596,
+    "event_precision": 0.8095238095238095
+   },
+   {
+    "label": "falsified_replay",
+    "events": 5,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "falsified_under_report",
+    "events": 5,
+    "event_recall": 0.8,
+    "median_delay_h": 10.25,
+    "coverage": 0.42256200396825394,
+    "event_precision": 0.7547169811320755
+   },
+   {
+    "label": "localized_grid_outage",
+    "events": 10,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_dropout",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_fault",
+    "events": 19,
+    "event_recall": 0.7894736842105263,
+    "median_delay_h": 0.0,
+    "coverage": 0.4781952809041378,
+    "event_precision": 0.7231270358306189
+   },
+   {
+    "label": "meter_frozen",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "pv_partial_shading",
+    "events": 5,
+    "event_recall": 0.0,
+    "median_delay_h": NaN,
+    "coverage": 0.0,
+    "event_precision": NaN
+   },
+   {
+    "label": "sustained_undervoltage",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "transformer_overload",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   }
+  ],
+  "disabled_labels": [
+   "pv_partial_shading"
+  ],
+  "thresholds_retuned_on_validation": true
+ },
+ "mlp": {
+  "overall": {
+   "micro_f1": 0.6709508307614256,
+   "macro_f1": 0.7996794424366304,
+   "samples_f1_anomalous": 0.5252699784017278,
+   "hamming_loss": 0.010123990592740592,
+   "subset_accuracy": 0.8900097298534798,
+   "subset_accuracy_2labels": 0.13428571428571429,
+   "detect_precision": 0.9469562121751512,
+   "detect_recall": 0.5386069114470843,
+   "detect_f1": 0.6866583487501613,
+   "category_exact_acc": 0.511811555075594,
+   "event_vs_sensor_acc": 0.5178185745140389,
+   "event_recall_macro": 0.8556220095693781,
+   "event_recall_micro": 0.8481012658227848,
+   "event_precision_macro": 0.8127371451525454,
+   "event_precision_detection": 0.7395171537484116,
+   "median_delay_h": 0.0,
+   "false_alarm_runs_per_100_house_days": 29.945054945054945,
+   "false_alarms_per_house_day": 0.29945054945054944,
+   "val_macro_f1": 0.8002299119181736,
+   "fit_seconds": 114.50437903404236
+  },
+  "per_label": {
+   "localized_grid_outage": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 215
+   },
+   "sustained_undervoltage": {
+    "precision": 0.9957142857142857,
+    "recall": 0.9748251748251748,
+    "f1": 0.9851590106007068,
+    "support": 715
+   },
+   "transformer_overload": {
+    "precision": 0.9853801169590644,
+    "recall": 0.9970414201183432,
+    "f1": 0.9911764705882353,
+    "support": 338
+   },
+   "battery_charge_failure": {
+    "precision": 0.903010033444816,
+    "recall": 0.8766233766233766,
+    "f1": 0.8896210873146623,
+    "support": 308
+   },
+   "battery_discharge_failure": {
+    "precision": 0.8275862068965517,
+    "recall": 0.6575342465753424,
+    "f1": 0.732824427480916,
+    "support": 146
+   },
+   "pv_partial_shading": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 478
+   },
+   "meter_frozen": {
+    "precision": 0.9790209790209791,
+    "recall": 0.9859154929577465,
+    "f1": 0.9824561403508771,
+    "support": 142
+   },
+   "meter_dropout": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 151
+   },
+   "meter_fault": {
+    "precision": 0.9358878036563987,
+    "recall": 0.40122396392527376,
+    "f1": 0.5616592770722176,
+    "support": 9314
+   },
+   "falsified_under_report": {
+    "precision": 0.8411088573360379,
+    "recall": 0.5401650021710812,
+    "f1": 0.6578529878371232,
+    "support": 2303
+   },
+   "falsified_replay": {
+    "precision": 0.9990467111534795,
+    "recall": 0.9924242424242424,
+    "f1": 0.9957244655581948,
+    "support": 1056
+   }
+  },
+  "event_per_label": [
+   {
+    "label": "battery_charge_failure",
+    "events": 5,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 0.8315109023096889,
+    "event_precision": 0.7
+   },
+   {
+    "label": "battery_discharge_failure",
+    "events": 8,
+    "event_recall": 0.875,
+    "median_delay_h": 0.0,
+    "coverage": 0.7940229563269877,
+    "event_precision": 0.6521739130434783
+   },
+   {
+    "label": "falsified_replay",
+    "events": 5,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 0.9958333333333332,
+    "event_precision": 0.875
+   },
+   {
+    "label": "falsified_under_report",
+    "events": 5,
+    "event_recall": 0.8,
+    "median_delay_h": 4.625,
+    "coverage": 0.5116517857142857,
+    "event_precision": 0.5097087378640777
+   },
+   {
+    "label": "localized_grid_outage",
+    "events": 10,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_dropout",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_fault",
+    "events": 19,
+    "event_recall": 0.7368421052631579,
+    "median_delay_h": 0.0,
+    "coverage": 0.48427972417642245,
+    "event_precision": 0.6666666666666666
+   },
+   {
+    "label": "meter_frozen",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 0.9285714285714286,
+    "event_precision": 0.7777777777777778
+   },
+   {
+    "label": "pv_partial_shading",
+    "events": 5,
+    "event_recall": 0.0,
+    "median_delay_h": NaN,
+    "coverage": 0.0,
+    "event_precision": NaN
+   },
+   {
+    "label": "sustained_undervoltage",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 0.9849498327759197,
+    "event_precision": 0.9649122807017544
+   },
+   {
+    "label": "transformer_overload",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 0.9982517482517482,
+    "event_precision": 0.9811320754716981
+   }
+  ],
+  "disabled_labels": [
+   "pv_partial_shading"
+  ],
+  "thresholds_retuned_on_validation": true
+ },
+ "extra_trees": {
+  "overall": {
+   "micro_f1": 0.6474506789648988,
+   "macro_f1": 0.792499036081963,
+   "samples_f1_anomalous": 0.5015073794096472,
+   "hamming_loss": 0.01073926073926074,
+   "subset_accuracy": 0.8824547847985348,
+   "subset_accuracy_2labels": 0.14,
+   "detect_precision": 0.9236399121737009,
+   "detect_recall": 0.5110691144708424,
+   "detect_f1": 0.6580342400278092,
+   "category_exact_acc": 0.48805345572354214,
+   "event_vs_sensor_acc": 0.49034827213822896,
+   "event_recall_macro": 0.8312713602187287,
+   "event_recall_micro": 0.8227848101265823,
+   "event_precision_macro": 0.8886366732898099,
+   "event_precision_detection": 0.5949685534591195,
+   "median_delay_h": 0.0,
+   "false_alarm_runs_per_100_house_days": 46.7032967032967,
+   "false_alarms_per_house_day": 0.46703296703296704,
+   "val_macro_f1": 0.824419895148246,
+   "fit_seconds": 76.44887280464172
+  },
+  "per_label": {
+   "localized_grid_outage": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 215
+   },
+   "sustained_undervoltage": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 715
+   },
+   "transformer_overload": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 338
+   },
+   "battery_charge_failure": {
+    "precision": 0.8801261829652997,
+    "recall": 0.9058441558441559,
+    "f1": 0.8928,
+    "support": 308
+   },
+   "battery_discharge_failure": {
+    "precision": 1.0,
+    "recall": 0.5753424657534246,
+    "f1": 0.7304347826086957,
+    "support": 146
+   },
+   "pv_partial_shading": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 478
+   },
+   "meter_frozen": {
+    "precision": 1.0,
+    "recall": 0.971830985915493,
+    "f1": 0.9857142857142858,
+    "support": 142
+   },
+   "meter_dropout": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 151
+   },
+   "meter_fault": {
+    "precision": 0.8676296471702581,
+    "recall": 0.3933863001932575,
+    "f1": 0.5413311664327399,
+    "support": 9314
+   },
+   "falsified_under_report": {
+    "precision": 0.9270935960591133,
+    "recall": 0.4085974815458098,
+    "f1": 0.567209162145871,
+    "support": 2303
+   },
+   "falsified_replay": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 1056
+   }
+  },
+  "event_per_label": [
+   {
+    "label": "battery_charge_failure",
+    "events": 5,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 0.8317124735729386,
+    "event_precision": 0.6923076923076923
+   },
+   {
+    "label": "battery_discharge_failure",
+    "events": 8,
+    "event_recall": 0.75,
+    "median_delay_h": 0.0,
+    "coverage": 0.6350579740574841,
+    "event_precision": 1.0
+   },
+   {
+    "label": "falsified_replay",
+    "events": 5,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "falsified_under_report",
+    "events": 5,
+    "event_recall": 0.8,
+    "median_delay_h": 12.75,
+    "coverage": 0.3676860119047619,
+    "event_precision": 0.79
+   },
+   {
+    "label": "localized_grid_outage",
+    "events": 10,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_dropout",
+    "events": 7,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "meter_fault",
+    "events": 19,
+    "event_recall": 0.7368421052631579,
+    "median_delay_h": 0.0,
+    "coverage": 0.478220462310517,
+    "event_precision": 0.4040590405904059
+   },
+   {
+    "label": "meter_frozen",
+    "events": 7,
+    "event_recall": 0.8571428571428571,
+    "median_delay_h": 0.0,
+    "coverage": 0.8571428571428571,
+    "event_precision": 1.0
+   },
+   {
+    "label": "pv_partial_shading",
+    "events": 5,
+    "event_recall": 0.0,
+    "median_delay_h": NaN,
+    "coverage": 0.0,
+    "event_precision": NaN
+   },
+   {
+    "label": "sustained_undervoltage",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   },
+   {
+    "label": "transformer_overload",
+    "events": 4,
+    "event_recall": 1.0,
+    "median_delay_h": 0.0,
+    "coverage": 1.0,
+    "event_precision": 1.0
+   }
+  ],
+  "disabled_labels": [
+   "pv_partial_shading"
+  ],
+  "thresholds_retuned_on_validation": false
+ }
+}

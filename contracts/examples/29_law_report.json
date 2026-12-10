@@ -1,0 +1,80 @@
+{
+  "evidence_id": "E97",
+  "asset_id": "H12",
+  "results": [
+    {
+      "law_id": "L1_meter_consistency",
+      "status": "verified",
+      "check": {
+        "check_id": "L1_meter_consistency",
+        "supported": true,
+        "passed": true,
+        "observed": 0.004,
+        "expected_lo": 0.0,
+        "expected_hi": 0.0198,
+        "normalized_residual": 0.2,
+        "unit": "1",
+        "note": ""
+      },
+      "missing": [],
+      "meters": [
+        "meter:H12"
+      ],
+      "fallback": null
+    },
+    {
+      "law_id": "L6_branch_kvl",
+      "status": "violated",
+      "check": {
+        "check_id": "L6_branch_kvl",
+        "supported": true,
+        "passed": false,
+        "observed": 6.8,
+        "expected_lo": 0.3,
+        "expected_hi": 0.54,
+        "normalized_residual": 26.1,
+        "unit": "V",
+        "note": "drop from J1 to H12: expected 0.42 V, measured 6.8 V"
+      },
+      "missing": [],
+      "meters": [
+        "meter:H12",
+        "meter:J1"
+      ],
+      "fallback": null
+    },
+    {
+      "law_id": "L10_pv_bounds",
+      "status": "not_applicable",
+      "check": {
+        "check_id": "L10_pv_bounds",
+        "supported": false,
+        "passed": null,
+        "observed": null,
+        "expected_lo": null,
+        "expected_hi": null,
+        "normalized_residual": null,
+        "unit": null,
+        "note": "house without PV"
+      },
+      "missing": [
+        "asset.pv_kwp",
+        "meter channel pv"
+      ],
+      "meters": [],
+      "fallback": null
+    }
+  ],
+  "source_lineage": [
+    "meter:H12",
+    "meter:J1",
+    "window:W44",
+    "snapshot:G44"
+  ],
+  "measurement_gaps": [
+    "meter:H12/v: 1 missing, 1 interpolated sample (not counted)"
+  ],
+  "topology_snapshot_id": "G44",
+  "duration_ms": 184,
+  "symptoms": []
+}

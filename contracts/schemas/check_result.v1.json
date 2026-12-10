@@ -1,0 +1,197 @@
+{
+  "$defs": {
+    "HypothesisKind": {
+      "description": "Closed list of causes the investigation can reason about.",
+      "enum": [
+        "grid_voltage_event",
+        "outage",
+        "demand_change",
+        "service_connection_fault",
+        "phase_imbalance",
+        "sensor_bias",
+        "sensor_drift",
+        "sensor_scale",
+        "sensor_noise",
+        "frozen_or_dropout",
+        "delay_or_replay",
+        "falsified_reporting",
+        "benign_new_load",
+        "benign_pv_ramp",
+        "transformer_overload",
+        "pv_underperformance",
+        "battery_charge_failure",
+        "battery_discharge_failure",
+        "model_mismatch"
+      ],
+      "title": "HypothesisKind",
+      "type": "string"
+    },
+    "PhysicsCheckV1": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Check Id",
+          "type": "string"
+        },
+        "supported": {
+          "description": "False = could not be evaluated, NEVER counted as passed",
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passed"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "expected_lo": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Lo"
+        },
+        "expected_hi": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Hi"
+        },
+        "normalized_residual": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Residual"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "unit of observed/expected, e.g. V, W, 1 (2.2.0)",
+          "title": "Unit"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "supported"
+      ],
+      "title": "PhysicsCheckV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_check_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Request Check Id",
+      "type": "string"
+    },
+    "evidence_id": {
+      "description": "new evidence written to the ledger",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "check": {
+      "$ref": "#/$defs/PhysicsCheckV1"
+    },
+    "discriminates": {
+      "description": "hypotheses this outcome speaks against or for",
+      "items": {
+        "$ref": "#/$defs/HypothesisKind"
+      },
+      "title": "Discriminates",
+      "type": "array"
+    },
+    "outcome": {
+      "description": "short machine code, e.g. 'neighbours_normal'",
+      "title": "Outcome",
+      "type": "string"
+    },
+    "source_lineage": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "title": "Source Lineage",
+      "type": "array"
+    },
+    "solver_status": {
+      "default": "ok",
+      "title": "Solver Status",
+      "type": "string"
+    },
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "request_check_id",
+    "evidence_id",
+    "check",
+    "outcome",
+    "source_lineage",
+    "duration_ms"
+  ],
+  "title": "CheckResult",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/check_result.json",
+  "x-contract-version": "2.7.0"
+}

@@ -1,0 +1,10 @@
+{
+  "template_id": "voltage_drop_fit",
+  "hypothesis": "grid_voltage_event",
+  "target_asset_id": "H12",
+  "bounded_parameters": {
+    "sag_pct": 5.0
+  },
+  "topology_snapshot_id": "G44",
+  "scope_token": "scope.H12.feeder-F1.demo"
+}

@@ -1,0 +1,13 @@
+# The v4 houses before injection, the view the law tolerances and check thresholds are learned on: the grid-only houses
+# from Cleandt/_baseline_measured_with_battery (the same simulation, its own meter noise draw); the PV houses and the
+# transformer from v4's measured files (Cleandt's PV houses are another simulation; v4 ships no clean transformer),
+# with the spans their injected events touch never sampled (layout.unclean_windows). Never served to the
+# agent's checks as measurements of the live feeder.
+extends: dataset_v4.yaml
+name: dataset-v4-clean
+layout:
+  measured_dir: 3_clean_data_without_anomalies/houses
+  boundary_file: 3_clean_data_without_anomalies/transformer.csv
+  # the spans calibration never samples: fault events on the PV houses (their clean view is their measured series:
+  # the clean folder's PV houses are another simulation's) and real grid events (the measured transformer stands in)
+  unclean_windows: 3_clean_data_without_anomalies/unclean_windows.csv

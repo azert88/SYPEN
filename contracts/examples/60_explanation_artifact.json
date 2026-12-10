@@ -1,0 +1,24 @@
+{
+  "artifact_id": "X17",
+  "incident_id": "I17",
+  "node_id": "H12",
+  "model_run_id": "M3",
+  "method": "shap",
+  "method_version": "shap-0.46",
+  "target": "measurement_problem",
+  "attributions": [
+    {
+      "feature": "v_mean_dev_7d",
+      "contribution": 0.31
+    }
+  ],
+  "background": "train_median",
+  "fidelity": 0.97,
+  "stability": 0.88,
+  "limits": [
+    "relative to the stated background",
+    "not proof of a physical cause"
+  ],
+  "input_hash": "sha256:f6a5e7fb4b1593661e628988ef227f2c517ba6f9f2b6285a5f1dbe516b56438a",
+  "created_at": "2026-07-14T17:15:30Z"
+}

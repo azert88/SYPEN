@@ -1,0 +1,87 @@
+# The published EnergyMind dataset (report 4.2). Fetched once by `python -m energymind_services.data.fetch`.
+name: dataset-1
+source:
+  kaggle: azertyqsdfghqsdfgh/pes-test
+  url: https://www.kaggle.com/api/v1/datasets/download/azertyqsdfghqsdfgh/pes-test
+  archive_sha256: d45e1efa0d989f04bf3009d4e68526ddadde82a1856c57048c61724b9a968c42
+  licence: ODbL-1.0
+layout:
+  root: data/raw/pes-test/output
+  measured_dir: clean/measured          # what the checks and the detector may read
+  ground_truth_dir: clean/ground_truth  # benchmark generator ONLY (true loads for the power flow), never a check
+  inventory: clean/house_inventory.csv
+  bus_voltage: clean/grid_bus_voltage_pu.csv
+  transformer: clean/grid_transformer.csv
+  meter_calibration: meter_calibration.json
+grid:
+  simbench_code: 1-LV-rural1--0-no_sw   # Phase 1 baseline_dataset/config.py
+  nominal_phase_voltage_v: 230
+  transformer_bus_column: LV_bus_04_transformer_secondary
+  feeder_id: FDR-1
+  upstream_meter_id: TRAFO_LV                 # simulated meter: published meter model applied to the power flow
+  step_minutes: 15
+  timezone: Africa/Tunis
+  # site of the PV resource the dataset was adapted to (Phase 1 report 4.2: "Adaptation to Tunisia ... Tunis solar");
+  # declared, used only by the PV-bounds law (L10) through the node context
+  site_latitude: 36.81
+  site_longitude: 10.18
+  steps: 35040
+  houses: 13
+replay:
+  # the dataset instant that is mapped to "now" when the service starts on the clean view (report 1.2: July, 18:15)
+  anchor: "2018-07-14T18:15:00+01:00"
+
+# Channel registry: the dataset's columns -> the contract's channels (TEAM_CONTRACTS §4). `map` entry (frame column):
+# [dataset column, contract channel, phase, unit] or {column, channel, phase, unit, kind, scale}. `scale` converts a
+# dataset unit into the contract's unit (percent -> fraction); a derived frame column exists only if every part does.
+channels:
+  map:
+    v_l1: [U_1, v, L1, "V"]
+    v_l2: [U_2, v, L2, "V"]
+    v_l3: [U_3, v, L3, "V"]
+    i_l1: [I_1, i, L1, "A"]
+    i_l2: [I_2, i, L2, "A"]
+    i_l3: [I_3, i, L3, "A"]
+    p_l1: [P_1, p, L1, "W"]
+    p_l2: [P_2, p, L2, "W"]
+    p_l3: [P_3, p, L3, "W"]
+    q_l1: [Q_1, q, L1, "var"]
+    q_l2: [Q_2, q, L2, "var"]
+    q_l3: [Q_3, q, L3, "var"]
+    s_l1: [S_1, s, L1, "VA"]
+    s_l2: [S_2, s, L2, "VA"]
+    s_l3: [S_3, s, L3, "VA"]
+    pf_l1: [PF_1, pf, L1, "1"]
+    pf_l2: [PF_2, pf, L2, "1"]
+    pf_l3: [PF_3, pf, L3, "1"]
+    p: [P_TOT, p, total, "W"]
+    q: [Q_TOT, q, total, "var"]
+    s: [S_TOT, s, total, "VA"]
+    pf: [PF_TOT, pf, total, "1"]
+    pv: [P_PV_W, pv, total, "W"]
+  derived:
+    v: {from: [v_l1, v_l2, v_l3], how: mean, unit: V}
+    i: {from: [i_l1, i_l2, i_l3], how: sum, unit: A}
+  undeclared: [i, pf, pf_l1, pf_l2, pf_l3]   # in the frame for the checks; not declared in contexts nor served (as before)
+  net_of_pv: [p]                       # contract channels whose value already subtracts PV
+  unused_prefixes: [app_]              # per-appliance columns reveal occupants' habits (report Table 17)
+  unused: [P_load_W]                   # ground-truth view only
+
+# Where the houses' readings come from. csv_per_node: layout.measured_dir/<node>.csv. wide_table: one parquet/csv with
+# a node column and a time column (keys: path, node_column, time_column).
+measured:
+  format: csv_per_node
+# Paths a source may never open (rule R10): labels, events, physical state, ground truth. Case-insensitive globs: with a `/` on the whole path, else on the file name and its folder.
+never_read: ["**/ground_truth/**", "*ground_truth*", "*label*", "**/events/**", "**/physical_state/**", "*physical_state*"]
+
+# The boundary (transformer) meter. `simulated`: channels computed from the power flow through the published meter model
+# (the dataset publishes no measured view of it). `map`: channels the measurement source itself holds, same entry form
+# as channels.map. A channel in neither is not declared, and every law and check that needs it says so.
+boundary:
+  simulated: [v, p, q]
+  map: {}
+
+# Where the learned check thresholds (current.json) and law tolerances (laws.json) of this source are kept.
+calibration:
+  dir: data/work/calibration
+  trim_mad_k: null         # set when the learning slice holds injected events (see dataset_injected.yaml)

@@ -1,0 +1,20 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/work/
+.stack.env
+.hypothesis/
+.pytest_cache/
+*.egg-info/
+services/data/
+agent/data/
+data/lightgbm_ready/
+.superpowers/
+data/models/
+agent/keys/
+services/configs/dataset_upload_*.yaml
+
+# demo recordings and the jury demo data backup (large, local only)
+demo-video/

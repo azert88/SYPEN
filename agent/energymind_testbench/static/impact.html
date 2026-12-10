@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnergyMind Impact</title>
+  <link rel="stylesheet" href="/impact/impact.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span><b>EnergyMind</b> · impact of the agent layer
+    <span id="scope" class="muted"></span></div>
+  <div class="hdr-right">
+    <a href="/console" class="link">test bench</a>
+    <input id="key" type="password" placeholder="test bench key" autocomplete="off">
+    <button id="load" class="primary">Load</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Same detector verdicts. Two ways to act.</h1>
+  <p class="lede">The ML team's detector scored their data. Its verdicts went two ways: the Phase 1 rule acts on
+    the verdict alone; the agent investigates first (physical laws, checks, policy) and asks a person when physics
+    cannot decide. Their labels were opened only after the run, to score both.</p>
+  <div id="tiles" class="tiles"><div class="empty">Enter the test bench key and load.</div></div>
+  <p id="note" class="hint"></p>
+</section>
+
+<section class="panel">
+  <h2>By anomaly type</h2>
+  <div id="bytype"></div>
+</section>
+
+<main>
+  <section class="panel list">
+    <h2>Cases <span id="count" class="muted"></span></h2>
+    <div id="filters" class="chips"></div>
+    <ol id="cases" class="cases"></ol>
+  </section>
+  <section class="panel file">
+    <div id="case"><div class="empty">Pick a case to replay what the agent did.</div></div>
+  </section>
+</main>
+<script src="/impact/impact.js"></script>
+</body>
+</html>

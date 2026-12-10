@@ -1,0 +1,1647 @@
+[
+  {
+    "incident_id": "I-house_11-20181225T1345",
+    "node_id": "house_11",
+    "start": "2018-12-25T13:45:00+00:00",
+    "end": "2018-12-25T14:00:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "battery_soc_percent",
+        "contribution": 3.710236
+      },
+      {
+        "feature": "charge_deficit_w",
+        "contribution": 2.236601
+      },
+      {
+        "feature": "battery_voltage_v",
+        "contribution": 0.843194
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.528084
+      },
+      {
+        "feature": "P_TOT",
+        "contribution": 0.463599
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_11-20181225T1345",
+    "content_hash": "sha256:876ff82c17118d047ae8393174bfed02e6314c1c6753d153f0f3c7c34ab4747e",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_04-20181105T1545",
+    "node_id": "house_04",
+    "start": "2018-11-05T15:45:00+00:00",
+    "end": "2018-11-05T16:00:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "battery_soc_percent",
+        "contribution": 3.674964
+      },
+      {
+        "feature": "charge_deficit_w",
+        "contribution": 2.058938
+      },
+      {
+        "feature": "battery_voltage_v",
+        "contribution": 0.819299
+      },
+      {
+        "feature": "pv_clear_sky_ratio",
+        "contribution": 0.526695
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.511343
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_04-20181105T1545",
+    "content_hash": "sha256:3389d8f479d19e29c3e69c2f5a357d91b8b8e5451de9d35106b12bcbc955d64d",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_11-20181225T1530",
+    "node_id": "house_11",
+    "start": "2018-12-25T15:30:00+00:00",
+    "end": "2018-12-25T15:45:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "battery_soc_percent",
+        "contribution": 4.388508
+      },
+      {
+        "feature": "charge_deficit_w",
+        "contribution": 2.291364
+      },
+      {
+        "feature": "battery_voltage_v",
+        "contribution": 1.011532
+      },
+      {
+        "feature": "P_TOT",
+        "contribution": 0.528824
+      },
+      {
+        "feature": "pv_clear_sky_ratio",
+        "contribution": 0.333021
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_11-20181225T1530",
+    "content_hash": "sha256:59a04d744e7d7e579dd90c9712a1493f218f35dddd165a09c9d119b6514b48a7",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_09-20181116T1830",
+    "node_id": "house_09",
+    "start": "2018-11-16T18:30:00+00:00",
+    "end": "2018-11-16T18:45:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 4.281661
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 2.243731
+      },
+      {
+        "feature": "PF_2",
+        "contribution": 0.763785
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.732866
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.566395
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_09-20181116T1830",
+    "content_hash": "sha256:cb52b3ec5584a84315945bac1efb29481d3ca55656a26f8c4bf8939e403cdedf",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_04-20181125T0000",
+    "node_id": "house_04",
+    "start": "2018-11-25T00:00:00+00:00",
+    "end": "2018-11-25T00:15:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 3.879468
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 2.075263
+      },
+      {
+        "feature": "battery_soc_percent",
+        "contribution": 1.117698
+      },
+      {
+        "feature": "PF_2",
+        "contribution": 0.785563
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.588695
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_04-20181125T0000",
+    "content_hash": "sha256:7ded5264a2c7e50f67af6d85832528a26ab47820edbacc04f46f26e2309c562b",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_09-20181116T1815",
+    "node_id": "house_09",
+    "start": "2018-11-16T18:15:00+00:00",
+    "end": "2018-11-16T18:30:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 4.072859
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 2.136652
+      },
+      {
+        "feature": "PF_2",
+        "contribution": 0.742137
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.741748
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.55274
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_09-20181116T1815",
+    "content_hash": "sha256:15cc125f2276fa91041318debb8d0045e075789d494cefbae1d2c89509185fdf",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_02-20181225T1245",
+    "node_id": "house_02",
+    "start": "2018-12-25T12:45:00+00:00",
+    "end": "2018-12-25T13:00:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 3.433319
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 1.914838
+      },
+      {
+        "feature": "battery_soc_percent",
+        "contribution": 1.084311
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.620411
+      },
+      {
+        "feature": "PF_2",
+        "contribution": 0.591061
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_02-20181225T1245",
+    "content_hash": "sha256:2bd6d79d2b7a6cc64cf539bf673bdc47c581ecdb492298f46601c0f4157f9b11",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_13-20181108T0715",
+    "node_id": "house_13",
+    "start": "2018-11-08T07:15:00+00:00",
+    "end": "2018-11-08T07:30:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 4.273568
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 2.239396
+      },
+      {
+        "feature": "PF_2",
+        "contribution": 0.753012
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.722663
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.55404
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_13-20181108T0715",
+    "content_hash": "sha256:e968dde2649a5012e8e756d503192378f65e04a4ce692bb2f6e99dc323a1e3a1",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_07-20181225T1300",
+    "node_id": "house_07",
+    "start": "2018-12-25T13:00:00+00:00",
+    "end": "2018-12-25T13:15:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 4.278804
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 2.239663
+      },
+      {
+        "feature": "PF_2",
+        "contribution": 0.760356
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.701014
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.545215
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_07-20181225T1300",
+    "content_hash": "sha256:305fe3df4af11ec4b02307326b06d142f470c7c79d30525df523c6d1c98f6b62",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_09-20181112T2030",
+    "node_id": "house_09",
+    "start": "2018-11-12T20:30:00+00:00",
+    "end": "2018-11-12T20:45:00+00:00",
+    "probs": [
+      0.0001,
+      0.9999,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 0.9999,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 3.375454
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 0.874585
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.860664
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.197484
+      },
+      {
+        "feature": "I_1",
+        "contribution": -0.116192
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_09-20181112T2030",
+    "content_hash": "sha256:b7f0f958f1ef47bdc05df8097a3079bc3df82c375ff3100b96a49ea004f6e972",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_13-20181223T2145",
+    "node_id": "house_13",
+    "start": "2018-12-23T21:45:00+00:00",
+    "end": "2018-12-23T22:00:00+00:00",
+    "probs": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 4.122874
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 1.145033
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.316897
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.192412
+      },
+      {
+        "feature": "P_resid_rel_mean_96",
+        "contribution": 0.125117
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_13-20181223T2145",
+    "content_hash": "sha256:2597e95c8cebfd6af5d69d1d32947ef5ec70fc6f13f6cae96fb1df5b07f4c966",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_10-20181102T0800",
+    "node_id": "house_10",
+    "start": "2018-11-02T08:00:00+00:00",
+    "end": "2018-11-02T08:15:00+00:00",
+    "probs": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 4.112265
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 1.137976
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.43559
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.197773
+      },
+      {
+        "feature": "P_resid_rel_mean_96",
+        "contribution": 0.159658
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_10-20181102T0800",
+    "content_hash": "sha256:7f030f34032959c4ee41c7f9b159419ff43dc48c8cb3e28cf6360ba16144c456",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_10-20181221T0000",
+    "node_id": "house_10",
+    "start": "2018-12-21T00:00:00+00:00",
+    "end": "2018-12-21T00:15:00+00:00",
+    "probs": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 3.960257
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 1.096613
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.338759
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.219922
+      },
+      {
+        "feature": "doy_cos",
+        "contribution": 0.147351
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_10-20181221T0000",
+    "content_hash": "sha256:57dbfe8d5b701247de6f306739a90d621f53db1126b0ce774bd21effeaa2153b",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_08-20181218T1230",
+    "node_id": "house_08",
+    "start": "2018-12-18T12:30:00+00:00",
+    "end": "2018-12-18T12:45:00+00:00",
+    "probs": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 3.386598
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 1.075352
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.916108
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.225104
+      },
+      {
+        "feature": "doy_cos",
+        "contribution": 0.144548
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_08-20181218T1230",
+    "content_hash": "sha256:b4ebe808b8f4097aa12333f861e936119a562919032bf927f0398d4a72b0fb8d",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_08-20181217T1645",
+    "node_id": "house_08",
+    "start": "2018-12-17T16:45:00+00:00",
+    "end": "2018-12-17T17:00:00+00:00",
+    "probs": [
+      0.9991,
+      0.0009,
+      0.0
+    ],
+    "label": "normal",
+    "confidence": 0.9991,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 1.646989
+      },
+      {
+        "feature": "U_mean",
+        "contribution": 0.583124
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 0.422804
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.382234
+      },
+      {
+        "feature": "hour_sin",
+        "contribution": 0.249168
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_08-20181217T1645",
+    "content_hash": "sha256:8b092f35dba86d2602835ba88055e854ce6ab98278c8a386222a812b4318aa39",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_07-20181130T0745",
+    "node_id": "house_07",
+    "start": "2018-11-30T07:45:00+00:00",
+    "end": "2018-11-30T08:00:00+00:00",
+    "probs": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 4.343219
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 1.139553
+      },
+      {
+        "feature": "P_2",
+        "contribution": 0.299865
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": -0.26971
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.177995
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_07-20181130T0745",
+    "content_hash": "sha256:b8a5091d1b868d6bf707cc0425c7fd268f429378a6d6815738f24c498c43c4e8",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_04-20181113T1545",
+    "node_id": "house_04",
+    "start": "2018-11-13T15:45:00+00:00",
+    "end": "2018-11-13T16:00:00+00:00",
+    "probs": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 4.405107
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 1.151973
+      },
+      {
+        "feature": "P_2",
+        "contribution": 0.27322
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": -0.217525
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.170916
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_04-20181113T1545",
+    "content_hash": "sha256:a162723e831c16347530777715219c7c1881e0c343cc462e55d59483492f83b4",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_04-20181113T1530",
+    "node_id": "house_04",
+    "start": "2018-11-13T15:30:00+00:00",
+    "end": "2018-11-13T15:45:00+00:00",
+    "probs": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 4.36735
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 1.151543
+      },
+      {
+        "feature": "P_2",
+        "contribution": 0.273191
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": -0.20502
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.18933
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_04-20181113T1530",
+    "content_hash": "sha256:0128d30fcaf811701ee2dcebcc5603e71165e6714a97c5984ab4c98b062ec6ab",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_05-20181102T0700",
+    "node_id": "house_05",
+    "start": "2018-11-02T07:00:00+00:00",
+    "end": "2018-11-02T07:15:00+00:00",
+    "probs": [
+      0.0001,
+      0.9999,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 0.9999,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 3.464505
+      },
+      {
+        "feature": "P_TOT_std_16",
+        "contribution": 0.514861
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": -0.323309
+      },
+      {
+        "feature": "meter_repeat_run",
+        "contribution": 0.306872
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.27933
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_05-20181102T0700",
+    "content_hash": "sha256:082c61197023a328a99fca91062d650257c60c595f7a1c22343b982b52bf5c28",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_07-20181226T1815",
+    "node_id": "house_07",
+    "start": "2018-12-26T18:15:00+00:00",
+    "end": "2018-12-26T18:30:00+00:00",
+    "probs": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 3.244185
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 0.910271
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.870675
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.24022
+      },
+      {
+        "feature": "meter_repeat_run",
+        "contribution": 0.196872
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_07-20181226T1815",
+    "content_hash": "sha256:67c5192f030d96912b85cf257c21e98637941194353300198194e36c5792f4ba",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_09-20181122T1600",
+    "node_id": "house_09",
+    "start": "2018-11-22T16:00:00+00:00",
+    "end": "2018-11-22T16:15:00+00:00",
+    "probs": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "label": "measurement_problem",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 3.394041
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 1.07247
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.928387
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.222387
+      },
+      {
+        "feature": "meter_repeat_run",
+        "contribution": 0.204566
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_09-20181122T1600",
+    "content_hash": "sha256:a32368b16420422c47dc23e9b992aea225ec561601e8c57d1552fff0278db98d",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_02-20181118T0900",
+    "node_id": "house_02",
+    "start": "2018-11-18T09:00:00+00:00",
+    "end": "2018-11-18T09:15:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "S_pq_residual",
+        "contribution": 3.581624
+      },
+      {
+        "feature": "PF_2",
+        "contribution": 2.19535
+      },
+      {
+        "feature": "PF_3",
+        "contribution": 0.734192
+      },
+      {
+        "feature": "PF_TOT",
+        "contribution": 0.626006
+      },
+      {
+        "feature": "pv_clear_sky_ratio",
+        "contribution": 0.602119
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_02-20181118T0900",
+    "content_hash": "sha256:d89881b54ea201b8eb0736c8077c08da58ceebf3fd69ec41ee9ab9cf7f9d5f5f",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_11-20181129T1100",
+    "node_id": "house_11",
+    "start": "2018-11-29T11:00:00+00:00",
+    "end": "2018-11-29T11:15:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "S_pq_residual",
+        "contribution": 3.975184
+      },
+      {
+        "feature": "PF_2",
+        "contribution": 2.350027
+      },
+      {
+        "feature": "PF_3",
+        "contribution": 0.72275
+      },
+      {
+        "feature": "PF_TOT",
+        "contribution": 0.628676
+      },
+      {
+        "feature": "pv_clear_sky_ratio",
+        "contribution": 0.61368
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_11-20181129T1100",
+    "content_hash": "sha256:fd1c7bccb2047dc57c8db04f018fe1b81a69b7b6977e265b143386a76311ec4b",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_02-20181118T0915",
+    "node_id": "house_02",
+    "start": "2018-11-18T09:15:00+00:00",
+    "end": "2018-11-18T09:30:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "S_pq_residual",
+        "contribution": 3.623824
+      },
+      {
+        "feature": "PF_2",
+        "contribution": 2.336624
+      },
+      {
+        "feature": "PF_3",
+        "contribution": 0.734192
+      },
+      {
+        "feature": "PF_TOT",
+        "contribution": 0.641812
+      },
+      {
+        "feature": "pv_clear_sky_ratio",
+        "contribution": 0.595906
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_02-20181118T0915",
+    "content_hash": "sha256:078fd54bff06803d187bf47d51a1e1e048fa647eafbde782ab9263b6d017372f",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_12-20181225T2045",
+    "node_id": "house_12",
+    "start": "2018-12-25T20:45:00+00:00",
+    "end": "2018-12-25T21:00:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 4.465861
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 2.440699
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 1.058942
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.667816
+      },
+      {
+        "feature": "U_2",
+        "contribution": 0.596625
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_12-20181225T2045",
+    "content_hash": "sha256:9015f94dd55f8915102b3a7db661d9b9bab458f640552b937470b2ccd89aac02",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_10-20181231T1845",
+    "node_id": "house_10",
+    "start": "2018-12-31T18:45:00+00:00",
+    "end": "2018-12-31T19:00:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 4.316033
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 2.359114
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 1.063673
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.652011
+      },
+      {
+        "feature": "U_2",
+        "contribution": 0.567646
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_10-20181231T1845",
+    "content_hash": "sha256:9fe9b8c237ca6f564205a5ad181a738b67381d76332c5aa0cb091cdb4741e3ed",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_11-20181225T1930",
+    "node_id": "house_11",
+    "start": "2018-12-25T19:30:00+00:00",
+    "end": "2018-12-25T19:45:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 3.905061
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 2.159986
+      },
+      {
+        "feature": "battery_soc_percent",
+        "contribution": 1.130671
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 0.931631
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.572761
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_11-20181225T1930",
+    "content_hash": "sha256:b2d55909fe3c9ab5437e2b600fafffe2883486bd170e45b1bec4a20f5fbba7cf",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_12-20181227T1700",
+    "node_id": "house_12",
+    "start": "2018-12-27T17:00:00+00:00",
+    "end": "2018-12-27T17:15:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 4.302147
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 2.356335
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 1.525172
+      },
+      {
+        "feature": "dU_mean",
+        "contribution": 0.470105
+      },
+      {
+        "feature": "U_2",
+        "contribution": 0.421548
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_12-20181227T1700",
+    "content_hash": "sha256:7b45fe9a14be4fc7a36a2c2923103300055eca6e28bde931ba07dc0c26dcfd2a",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_10-20181227T1715",
+    "node_id": "house_10",
+    "start": "2018-12-27T17:15:00+00:00",
+    "end": "2018-12-27T17:30:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 2.995977
+      },
+      {
+        "feature": "transformer_loading_percent",
+        "contribution": 2.264686
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 1.563227
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 1.029852
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.543267
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_10-20181227T1715",
+    "content_hash": "sha256:23dad5da77bf90b7cd9165edce3f0bc5636c9668599dcacf4f820a139efa3e9b",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_11-20181116T0815",
+    "node_id": "house_11",
+    "start": "2018-11-16T08:15:00+00:00",
+    "end": "2018-11-16T08:30:00+00:00",
+    "probs": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "label": "physical_event",
+    "confidence": 1.0,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "network_U_pu_min",
+        "contribution": 3.060223
+      },
+      {
+        "feature": "transformer_loading_percent",
+        "contribution": 2.076354
+      },
+      {
+        "feature": "network_U_pu_mean",
+        "contribution": 1.627611
+      },
+      {
+        "feature": "U_std_4",
+        "contribution": 1.098947
+      },
+      {
+        "feature": "U_1",
+        "contribution": 0.531417
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_11-20181116T0815",
+    "content_hash": "sha256:c218cfceb547748ad61b53189e0d0266ec1f1e7e0fb7248330cef64b34e56ec4",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_09-20181108T1415",
+    "node_id": "house_09",
+    "start": "2018-11-08T14:15:00+00:00",
+    "end": "2018-11-08T14:30:00+00:00",
+    "probs": [
+      0.9994,
+      0.0006,
+      0.0
+    ],
+    "label": "normal",
+    "confidence": 0.9994,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 1.762367
+      },
+      {
+        "feature": "U_mean",
+        "contribution": 0.599241
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 0.381859
+      },
+      {
+        "feature": "U_pu",
+        "contribution": 0.179948
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": -0.16114
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_09-20181108T1415",
+    "content_hash": "sha256:902d39712900b87da33003a66d64a1123ef5abc0011a722c1abc1980a00c4184",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_08-20181126T2300",
+    "node_id": "house_08",
+    "start": "2018-11-26T23:00:00+00:00",
+    "end": "2018-11-26T23:15:00+00:00",
+    "probs": [
+      0.9991,
+      0.0009,
+      0.0
+    ],
+    "label": "normal",
+    "confidence": 0.9991,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 1.715933
+      },
+      {
+        "feature": "U_mean",
+        "contribution": 0.595615
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.463684
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 0.410446
+      },
+      {
+        "feature": "P_TOT_std_16",
+        "contribution": -0.183099
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_08-20181126T2300",
+    "content_hash": "sha256:785a5c07e6fe90decdea36afe34a311091d183612a3ffdf89a6f6db3c20d913d",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_06-20181224T0230",
+    "node_id": "house_06",
+    "start": "2018-12-24T02:30:00+00:00",
+    "end": "2018-12-24T02:45:00+00:00",
+    "probs": [
+      0.9988,
+      0.0012,
+      0.0
+    ],
+    "label": "normal",
+    "confidence": 0.9988,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 1.638476
+      },
+      {
+        "feature": "U_mean",
+        "contribution": 0.583908
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.452668
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 0.397868
+      },
+      {
+        "feature": "U_pu",
+        "contribution": 0.186026
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_06-20181224T0230",
+    "content_hash": "sha256:2f71f2aaa545864f6e2a3b58853211e5788ef142a08b8fda610596311a1c67b9",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_10-20181121T2115",
+    "node_id": "house_10",
+    "start": "2018-11-21T21:15:00+00:00",
+    "end": "2018-11-21T21:30:00+00:00",
+    "probs": [
+      0.9991,
+      0.0009,
+      0.0
+    ],
+    "label": "normal",
+    "confidence": 0.9991,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 1.498254
+      },
+      {
+        "feature": "U_mean",
+        "contribution": 0.605248
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 0.458486
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.268182
+      },
+      {
+        "feature": "P_2",
+        "contribution": 0.221318
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_10-20181121T2115",
+    "content_hash": "sha256:c912cb4f40542800cb8bfbdaaa9b4e846e98f961916d90adc163780550ca9dd6",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  },
+  {
+    "incident_id": "I-house_08-20181206T0345",
+    "node_id": "house_08",
+    "start": "2018-12-06T03:45:00+00:00",
+    "end": "2018-12-06T04:00:00+00:00",
+    "probs": [
+      0.9985,
+      0.0015,
+      0.0
+    ],
+    "label": "normal",
+    "confidence": 0.9985,
+    "channels": [],
+    "top_features": [
+      {
+        "feature": "P_residual_rel",
+        "contribution": 1.636517
+      },
+      {
+        "feature": "U_mean",
+        "contribution": 0.587344
+      },
+      {
+        "feature": "P_residual_W",
+        "contribution": 0.478902
+      },
+      {
+        "feature": "P_resid_rel_mean_8",
+        "contribution": 0.406877
+      },
+      {
+        "feature": "P_TOT_std_16",
+        "contribution": 0.219564
+      }
+    ],
+    "physics_checks": [],
+    "hypotheses": [],
+    "missing": [],
+    "window_id": "W-house_08-20181206T0345",
+    "content_hash": "sha256:c338a4c120dd18cf4210b32229b397d4685cd131166bef8779b1738ccca837a4",
+    "model_run_id": "run-1",
+    "model_version": "lgbm-3class-v1",
+    "topology_snapshot_id": "",
+    "evidence_ids": [],
+    "contradiction_ids": [],
+    "novel_regime": null
+  }
+]

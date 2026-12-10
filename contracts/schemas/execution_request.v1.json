@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "execution_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "proposal_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "action_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Action Hash",
+      "type": "string"
+    },
+    "policy_request_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Policy Request Id",
+      "type": "string"
+    },
+    "approval_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "required when authority=human",
+      "title": "Approval Id"
+    },
+    "expected_incident_version": {
+      "minimum": 1,
+      "title": "Expected Incident Version",
+      "type": "integer"
+    },
+    "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "execution_id",
+    "proposal_id",
+    "action_hash",
+    "policy_request_id",
+    "expected_incident_version",
+    "idempotency_key"
+  ],
+  "title": "ExecutionRequest",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/execution_request.json",
+  "x-contract-version": "2.7.0"
+}

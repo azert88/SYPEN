@@ -1,0 +1,46 @@
+# Physical-law engine (physics_laws.md): how tolerances are LEARNED, never set. Every value used by a law lives here
+# or is learned from clean data with these settings (energymind_services/lawdata/calibrate.py).
+name: laws-1
+target_fpr: 0.01           # same false-positive target as the checks (checks_calibration.yaml)
+margin: 1.5                # tolerance = margin x the (1 - target_fpr) quantile of the clean statistic
+train_fraction: 0.6        # learned on the first 60 % of the year (report 6.2 split)
+windows_per_node: 150      # clean training windows sampled per node
+window_steps: 3            # learning window length, in steps (the detector's window)
+baseline_steps: 8          # L7: changes are measured against this many earlier steps
+min_coverage: 0.66         # share of MEASURED samples a series needs in a window for a law to be evaluated
+balance_floor_w: 500       # L4/L5: residual relative to max(|boundary power|, floor) so it stays defined at low load
+night_elevation_deg: -6.0  # L10: below this sun elevation (civil twilight) PV output must be ~0
+min_neighbours: 2          # L7: verified neighbours with a voltage meter (same meaning as the agent's setting)
+seed: 17                   # window sampling for learning
+store_timeout_s: 10.0       # seconds the law engine waits for the measurement store (POST /v1/measurements:query)
+# A source whose relearned tolerance is wider than the clean reference's by more than this ratio is refused
+# (lawdata.calibrate --guard-against): injected anomalies inside the learning slice must not silently widen a law.
+relearn_max_ratio: 1.25
+# 2.4.0 laws. L15, L16, L18 compare with a DECLARED bound, not a learned tolerance: their event (an idle charger, an
+# unmet backup load, a missing sample) is what an injected learning slice is full of, while a working device has a
+# known behaviour. The values are design targets, stated here.
+charge_min_pv_w: 800          # L15: PV this high is "available" (the data owner's charge-failure trigger, 0.8 kW)
+charge_max_soc: 0.98          # L15: below this the battery has room to charge
+charge_zero_w: 50             # L15: below this the battery is not charging
+charge_idle_share_max: 0.5    # L15: violated when idle in more than half of the eligible samples
+grid_off_below: 0.5           # L16: grid_available below this = outage
+backup_min_soc: 0.2           # L16: the battery still has charge to give
+backup_unmet_max: 0.1         # L16: violated when more than 10 % of the backup load is unmet
+missing_share_max: 0.34       # L18: violated when more than a third of a channel's samples are missing
+# Smallest learned half-width per tolerance key: on the injected source the battery's energy balance is exact in the
+# learning slice (half-width 0), so any rounding would read as a violation. 1 % of capacity.
+min_half_width:
+  L14_battery_energy_balance: 0.01
+# Symptom screen (contract 2.4.0 LawReport.symptoms): per channel, the window against its own baseline. Supports only.
+symptoms:
+  clean_hit_rate_max: 0.1     # test guard: share of clean published windows allowed to show any symptom
+  # measured 2026-11-14 on 200 clean windows: household power drops to zero and steps by kilowatts by nature, so
+  # zero/repeats/shift findings on power-like channels are noise; they are screened for missing samples only
+  full_screen_channels: [v]
+  default:
+    min_baseline: 4           # baseline samples needed
+    zero_frac: 0.05           # "zero": window median within 5 % of nothing while the baseline was not
+    shift_k: 6.0              # "level_shift"/"ramp": beyond 6 robust sigmas of the baseline...
+    floor_frac: 0.01          # ...or 1 % of the baseline level, whichever is larger...
+    floor_abs: 1.0            # ...and never less than 1 unit
+  channels: {}

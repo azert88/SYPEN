@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "HypothesisKind": {
+      "description": "Closed list of causes the investigation can reason about.",
+      "enum": [
+        "grid_voltage_event",
+        "outage",
+        "demand_change",
+        "service_connection_fault",
+        "phase_imbalance",
+        "sensor_bias",
+        "sensor_drift",
+        "sensor_scale",
+        "sensor_noise",
+        "frozen_or_dropout",
+        "delay_or_replay",
+        "falsified_reporting",
+        "benign_new_load",
+        "benign_pv_ramp",
+        "transformer_overload",
+        "pv_underperformance",
+        "battery_charge_failure",
+        "battery_discharge_failure",
+        "model_mismatch"
+      ],
+      "title": "HypothesisKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What to do next in the investigation loop.",
+  "properties": {
+    "next_step": {
+      "enum": [
+        "run_check",
+        "simulate",
+        "retrieve_cases",
+        "stop"
+      ],
+      "title": "Next Step",
+      "type": "string"
+    },
+    "check_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "must be one of the allowed checks given in the prompt",
+      "title": "Check Id"
+    },
+    "simulation_template_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Simulation Template Id"
+    },
+    "target_hypotheses": {
+      "description": "hypotheses this step should separate",
+      "items": {
+        "$ref": "#/$defs/HypothesisKind"
+      },
+      "title": "Target Hypotheses",
+      "type": "array"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "next_step",
+    "check_id",
+    "simulation_template_id",
+    "target_hypotheses",
+    "reason"
+  ],
+  "title": "PlannerDecision",
+  "type": "object"
+}

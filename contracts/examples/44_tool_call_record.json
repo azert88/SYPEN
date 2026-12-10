@@ -1,0 +1,9 @@
+{
+  "tool": "run_supported_check",
+  "request_hash": "sha256:8869ad22943e917a9e5aae887407895ca2687608588cb6f5e154e6cc4c617642",
+  "response_hash": "sha256:9e2600195d657991fb57288e7458a0cc17a0c0fea215c849b16df7ca65ee9a7c",
+  "evidence_id": "E94",
+  "status": "ok",
+  "started_at": "2026-07-14T17:15:30Z",
+  "duration_ms": 412
+}

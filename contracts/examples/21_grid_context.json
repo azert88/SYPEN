@@ -1,0 +1,47 @@
+{
+  "asset_id": "H12",
+  "asset_type": "house",
+  "feeder_id": "F1",
+  "section_id": "F1-S3",
+  "transformer_id": "TR1",
+  "bus_id": "bus-9",
+  "phases": [
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "meter_ids": [
+    "meter:H12"
+  ],
+  "pv_kwp": 0.0,
+  "equipment_class": "smart-3ph",
+  "upstream": {
+    "meter_id": "meter:TR1-M",
+    "transformer_id": "TR1"
+  },
+  "neighbours": [
+    {
+      "asset_id": "H11",
+      "meter_id": "meter:H11",
+      "relation": "SAME_SECTION",
+      "electrical_distance_ohm": 0.021,
+      "phase": null,
+      "has_independent_meter": true,
+      "has_pv": false,
+      "inferred": false
+    },
+    {
+      "asset_id": "H13",
+      "meter_id": "meter:H13",
+      "relation": "SAME_FEEDER",
+      "electrical_distance_ohm": 0.064,
+      "phase": null,
+      "has_independent_meter": true,
+      "has_pv": true,
+      "inferred": false
+    }
+  ],
+  "topology_snapshot_id": "G44",
+  "snapshot_hash": "sha256:8bfec6d7ec7f492984970ee3daf60aaad5fef25270383a56588660b5e1ccf75d",
+  "valid_from": "2026-06-14T17:00:00Z"
+}

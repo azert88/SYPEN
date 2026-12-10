@@ -1,0 +1,154 @@
+{
+  "$defs": {
+    "Neighbour": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "relation": {
+          "description": "CONNECTS_TO | SUPPLIES | MEASURES | SAME_FEEDER | SAME_PHASE",
+          "title": "Relation",
+          "type": "string"
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phase"
+        },
+        "has_independent_meter": {
+          "title": "Has Independent Meter",
+          "type": "boolean"
+        },
+        "inferred": {
+          "default": false,
+          "description": "True if the edge is not measured/verified",
+          "title": "Inferred",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset_id",
+        "relation",
+        "has_independent_meter"
+      ],
+      "title": "Neighbour",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "asset_type": {
+      "description": "house | meter | transformer | feeder | pv | load",
+      "title": "Asset Type",
+      "type": "string"
+    },
+    "feeder_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Feeder Id"
+    },
+    "phase": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Phase"
+    },
+    "meter_class": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Meter Class"
+    },
+    "upstream_meter_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Upstream Meter Id"
+    },
+    "neighbours": {
+      "items": {
+        "$ref": "#/$defs/Neighbour"
+      },
+      "title": "Neighbours",
+      "type": "array"
+    },
+    "topology_snapshot_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Topology Snapshot Id",
+      "type": "string"
+    },
+    "supported_checks": {
+      "description": "checks this instrumentation can actually run",
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "title": "Supported Checks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "asset_id",
+    "asset_type",
+    "topology_snapshot_id",
+    "supported_checks"
+  ],
+  "title": "AssetContext",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/asset_context.json",
+  "x-contract-version": "2.7.0"
+}

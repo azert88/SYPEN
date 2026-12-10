@@ -1,0 +1,150 @@
+# Texte du gabarit d'explication et des justifications d'actions (français). Aucun chiffre ni identifiant ici :
+# tout ce qui est factuel vient des preuves de l'enquête.
+labels:
+  method_unknown: "méthode non précisée"
+  normal: normal
+  measurement_problem: problème de mesure
+  physical_event: événement réel du réseau
+  unresolved: non résolu
+  law_status: {verified: vérifiée, violated: violée}
+template:
+  verdict: "Verdict du détecteur : {label}, confiance {conf}."
+  opened_physics: "Ouvert par la physique : {laws} violée(s) (preuve {eid})."
+  opened_model_only: "Ouvert par le détecteur ; aucune loi physique n'est violée : simple soupçon du modèle, une personne vérifie."
+  verdict_unscored: "Aucun score du détecteur pour cette fenêtre : pas de confiance calibrée."
+  check: "Vérification {check} : résultat {outcome} (preuve {eid}){obs}."
+  obs: ", valeur observée {v:g}"
+  unsupported: "{check} interrogée, sans réponse décisive : {why} ; elle ne compte ni pour ni contre une cause."
+  unsupported_why: "les données ne permettent pas de trancher"
+  law: "Loi physique {law} : {status} (preuve {eid}), observé {obs}{unit}, attendu de {lo} à {hi}{unit}."
+  law_unsized: "Loi physique {law} : {status} (preuve {eid}) ; son ampleur n'a pas pu être mesurée sur cette fenêtre."
+  law_na: "Lois physiques non vérifiables avec les données reçues : {items}."
+  attribution: "Comportement du modèle ({method}, pas une cause physique) : {items}."
+  ruled_out: "Causes écartées : {items}."
+  remaining: "Causes restantes : {items}."
+  missing: "Mesure manquante : {items}."
+  stop: "Enquête arrêtée : {reason}."
+  stop_reasons:
+    tool_failure: "un outil ou le modèle d'IA n'a pas répondu ; les preuves ci-dessus sont conservées et une personne décide"
+    deadline: "son délai est écoulé ; les preuves ci-dessus sont conservées et une personne décide"
+    budget_exhausted: "toutes ses vérifications ont été utilisées ; les preuves ci-dessus sont conservées et une personne décide"
+  no_action: "Aucune action nécessaire : une seule cause bénigne reste soutenue."
+  ev: "{kind} (preuve {ids})"
+  case: "Cas passé {case} (indice seulement, non validé ici) : cause vérifiée {cause}."
+  contradiction: "Contradiction signalée par la recherche : {items}."
+  simulation: "Simulation {template} ({hypothesis}) : écart de prédiction {res:g} sur les compteurs non utilisés pour l'ajustement, {status} (preuve {eid}) ; une simulation n'est jamais une source."
+rationale:
+  flag_sample: "Lectures suspectes : marquage réversible, valeur brute conservée."
+  advisory_estimate: "Estimation indicative séparée de la mesure ; la valeur brute est conservée."
+  quarantine_channel: "Cause de mesure établie par une preuve indépendante ; mise en quarantaine réversible."
+  request_inspection: "Une mesure sur site est nécessaire pour trancher entre les causes restantes."
+  recalibrate_meter: "Une seule cause d'étalonnage reste ; décision humaine avant toute modification."
+  isolate_load: "Action physique : décision humaine et autorisation exacte requises ; bac à sable dans le prototype."
+  dispatch_crew: "Une équipe est nécessaire sur place : les preuves indiquent un défaut physique que seule une intervention peut réparer."
+  notify_customers: "Les clients de l'alimentation touchée doivent savoir ce qui est connu et quand attendre des nouvelles."
+  billing_review: "De l'énergie est comptée différemment à deux endroits : le service de facturation doit revoir ces comptes."
+  security_check: "Les relevés divergent d'une façon qui justifie de contrôler sur place les scellés, le coffret et la liaison du compteur."
+  relief_plan: "Le transformateur dépasse sa capacité : maintenir sur batterie les maisons avec PV et batterie et conseiller de décaler la charge."
+  remote_meter_restart: "Une seule cause de communication reste : le redémarrage à distance du compteur est le correctif le moins coûteux, avec retour arrière."
+
+# 2026-12-08 (actions orientées valeur) : titres, ordre de travail reçu quand une action est approuvée, valeur en mots et
+# raison d'une valeur non calculable. Aucun nombre ici : chaque chiffre vient des preuves et de value.yaml.
+why: "{rationale} Cause : {cause}. Preuves : {ids}."
+actions:
+  flag_sample: {title: "Marquer les lectures"}
+  advisory_estimate: {title: "Garder une estimation indicative"}
+  quarantine_channel: {title: "Mettre la voie en quarantaine"}
+  request_inspection: {title: "Inspecter sur site"}
+  recalibrate_meter: {title: "Réétalonner le compteur"}
+  isolate_load: {title: "Isoler la charge"}
+  dispatch_crew: {title: "Envoyer une équipe"}
+  notify_customers: {title: "Prévenir les clients touchés"}
+  billing_review: {title: "Revoir la facturation"}
+  security_check: {title: "Contrôler la sécurité du compteur sur site"}
+  relief_plan: {title: "Soulager le transformateur"}
+  remote_meter_restart: {title: "Redémarrer le compteur à distance"}
+work_order:
+  roles:
+    field_crew: "Équipe de terrain"
+    customer_service: "Service clientèle"
+    billing_office: "Service de facturation"
+    metering_security: "Équipe sécurité des compteurs"
+    operations_planner: "Planificateur d'exploitation"
+    metering_operator: "Opérateur de comptage"
+    field_inspector: "Inspecteur de terrain"
+  what:
+    dispatch_crew: "Se rendre à {node}, trouver et réparer le défaut indiqué par les preuves, et rétablir l'alimentation."
+    notify_customers: "Informer les clients alimentés via {node} de ce qui est connu sur l'interruption et de quand attendre des nouvelles."
+    billing_review: "Revoir la facturation de {node} et de sa zone pour la période où les relevés divergent."
+    security_check: "Contrôler le compteur de {node} : scellés, coffret, registres et liaison de communication."
+    relief_plan: "Soulager le transformateur qui alimente {node} : maintenir sur batterie les maisons avec PV et batterie et conseiller de décaler la charge."
+    remote_meter_restart: "Redémarrer à distance le compteur de {node} et confirmer que des relevés frais arrivent."
+    request_inspection: "Se rendre à {node} et mesurer sur site pour trancher entre les causes restantes."
+    recalibrate_meter: "Réétalonner le compteur de {node} une fois la cause confirmée, en gardant les constantes précédentes."
+    isolate_load: "Isoler la charge à {node} après un nouveau contrôle des préconditions."
+  steps:
+    confirm_on_site: "Confirmer la situation sur place"
+    secure_area: "Sécuriser la zone"
+    locate_fault: "Localiser le défaut"
+    restore_supply: "Rétablir l'alimentation"
+    report_cause: "Rapporter la cause trouvée"
+    list_affected: "Lister les clients touchés"
+    send_notice: "Envoyer l'avis"
+    give_restoration_status: "Donner l'état du rétablissement quand il est connu"
+    log_contacts: "Consigner les personnes contactées"
+    pull_register_history: "Extraire l'historique des registres"
+    compare_second_meter: "Comparer avec le second compteur"
+    estimate_unbilled: "Estimer l'énergie mal facturée"
+    decide_correction: "Décider de la correction"
+    record_decision: "Consigner la décision"
+    inspect_seals: "Inspecter les scellés"
+    check_enclosure: "Contrôler le coffret"
+    compare_registers: "Comparer les registres avec le second compteur"
+    check_communication: "Contrôler la liaison de communication"
+    record_findings: "Consigner les constats"
+    list_pv_battery_houses: "Lister les maisons avec PV et batterie sur ce transformateur"
+    hold_on_battery: "Maintenir ces maisons sur leur batterie"
+    advise_load_shift: "Conseiller aux clients de décaler la charge"
+    watch_loading: "Surveiller la charge du transformateur"
+    release_plan: "Lever le plan quand la charge repasse sous la capacité"
+    confirm_meter_online: "Confirmer que le compteur répond"
+    send_restart: "Envoyer le redémarrage"
+    check_fresh_readings: "Vérifier que des relevés frais arrivent"
+    rollback_if_silent: "Revenir en arrière et escalader si le compteur reste muet"
+    go_to_site: "Se rendre sur le site"
+    measure_on_site: "Mesurer sur site"
+    compare_with_remote: "Comparer avec les relevés à distance"
+    report_finding: "Rapporter le constat"
+    record_constants: "Consigner les constantes actuelles"
+    apply_correction: "Appliquer la correction"
+    verify_against_second_meter: "Vérifier avec le second compteur"
+    rollback_if_worse: "Revenir en arrière si les relevés se dégradent"
+    confirm_precondition: "Confirmer la précondition"
+    open_supply: "Ouvrir l'alimentation"
+    verify_isolation: "Vérifier l'isolement"
+    record_rollback: "Consigner comment revenir en arrière"
+value_text:
+  outage_customer_minutes: "{customers} clients sans alimentation pendant {minutes} minutes : {amount} clients-minutes (preuve {eids})."
+  billing_gap_tnd: "Environ {kwh} kWh comptés différemment sur {hours} heures : {amount} TND au tarif supposé de {tariff} TND/kWh (preuve {eids}). Une estimation, pas une facture."
+  meter_misbilling_kwh: "Un écart de {gap_w} W sur {hours} heures : environ {amount} kWh mal facturés si le compteur reste non corrigé (preuve {eids})."
+  overload_exposure: "Charge maximale de {peak} % de la capacité dans une fenêtre de {hours} heures (preuve {eids}). Les heures au-dessus de la capacité sont inconnues."
+  avoided_truck_roll: "Une cause bénigne est soutenue (preuve {eids}) : aucun déplacement n'est nécessaire, un coût évité de {amount} TND (hypothèse)."
+value_reasons:
+  outage_not_supported: "Non calculé : aucune coupure n'est soutenue par les preuves."
+  no_footprint: "Non calculé : le nombre de maisons sans alimentation est inconnu (pas d'empreinte du départ)."
+  no_energy_gap: "Non calculé : aucun écart d'énergie mesuré (il faut la loi du bilan de zone violée, ou le contrôle du second compteur avec le contexte de charge)."
+  no_overload: "Non calculé : la loi de charge thermique n'a pas été évaluée comme violée."
+  not_benign: "Non calculé : aucune cause bénigne seule n'est soutenue."
+  no_alarm: "Non calculé : le détecteur n'a levé aucune alarme à éviter."
+  unknown_model: "Non calculé : aucun modèle de valeur de ce nom."
+  no_model: "Aucun modèle de valeur ne s'applique à cette action : aucun chiffre n'est donné."
+  claim_failed: "Écartée : le texte de la valeur ne correspondait pas à ses preuves ({why})."
+value_notes:
+  restoration_not_estimated: "Le temps de rétablissement n'est pas estimé : aucune preuve d'une prévision de rétablissement."
+  customers_lower_bound: "Les clients comptés sont les maisons qui ont alarmé dans cet incident : un minimum."
+  estimate_not_bill: "Une estimation de l'énergie comptée différemment à deux endroits sur le temps observé, pas une facture."
+  no_cause_asserted: "Aucune cause de l'écart n'est affirmée."
+  not_extrapolated: "Seul le temps observé est compté : un défaut qui continue n'est pas extrapolé."
+  hours_not_computed: "Les heures au-dessus de la capacité ne sont pas calculées : la loi donne le pic, pas la série de charge."
+  no_ageing_estimate: "Pas d'estimation du vieillissement : aucune règle mesurée n'existe."
+  avoided_cost_assumption: "Un coût évité sous hypothèses énoncées, pas une économie mesurée sur une facture."

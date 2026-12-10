@@ -1,0 +1,25 @@
+{
+  "request_check_id": "neighbour_voltage_consistency",
+  "evidence_id": "E94",
+  "check": {
+    "check_id": "neighbour_voltage_consistency",
+    "supported": true,
+    "passed": true,
+    "observed": 229.4,
+    "expected_lo": 220.0,
+    "expected_hi": 240.0,
+    "normalized_residual": 0.1,
+    "unit": null,
+    "note": ""
+  },
+  "discriminates": [
+    "grid_voltage_event"
+  ],
+  "outcome": "neighbours_normal",
+  "source_lineage": [
+    "meter:H11",
+    "meter:H13"
+  ],
+  "solver_status": "ok",
+  "duration_ms": 412
+}

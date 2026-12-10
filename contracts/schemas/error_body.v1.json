@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "ErrorCode": {
+      "enum": [
+        "MALFORMED_INPUT",
+        "UNAUTHORIZED_SCOPE",
+        "NOT_FOUND",
+        "STALE_INCIDENT",
+        "IDEMPOTENCY_CONFLICT",
+        "PRECONDITION_FAILED",
+        "INCOMPATIBLE_INPUT",
+        "BUDGET_EXCEEDED",
+        "DEPENDENCY_UNAVAILABLE",
+        "UNSUPPORTED_CHECK"
+      ],
+      "title": "ErrorCode",
+      "type": "string"
+    },
+    "ErrorDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Version"
+        },
+        "current_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Version"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "title": "ErrorDetail",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "error": {
+      "$ref": "#/$defs/ErrorDetail"
+    }
+  },
+  "required": [
+    "request_id",
+    "error"
+  ],
+  "title": "ErrorBody",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/error_body.json",
+  "x-contract-version": "2.7.0"
+}

@@ -1,0 +1,62 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "check_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Check Id",
+      "type": "string"
+    },
+    "window_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Window Id",
+      "type": "string"
+    },
+    "target_asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Target Asset Id",
+      "type": "string"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "title": "Parameters",
+      "type": "object"
+    },
+    "scope_token": {
+      "title": "Scope Token",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "check_id",
+    "window_id",
+    "target_asset_id",
+    "scope_token",
+    "idempotency_key"
+  ],
+  "title": "CheckRequest",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/check_request.json",
+  "x-contract-version": "2.7.0"
+}

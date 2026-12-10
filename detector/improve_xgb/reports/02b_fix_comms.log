@@ -1,0 +1,2 @@
+150 features, data built in 7s (train 73,620 balanced rows, val 69,888, test 69,888)
+without ['dur_run_p_nan', 'dur_epi_p_nan']: val macro F1 0.6579 (best 0.6476) | FA/house-day 0.930 | hn_comms_maintenance FA 0.407 | meter_dropout F1 0.659 -> RETAINED: macro F1 +0.0102 > +0.002922502230086499

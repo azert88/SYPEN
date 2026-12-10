@@ -1,0 +1,1606 @@
+{
+ "source": "injected",
+ "dataset": "dataset-1-injected",
+ "tolerances": "G-472de5a82b",
+ "per_cell": "events",
+ "events": 552,
+ "clean_windows": 200,
+ "seed": 29,
+ "window_steps": 3,
+ "after": "2018-08-08T02:00:00+01:00",
+ "note": "the ML owner's labelled events of the injected dataset after the tolerance-learning slice, one window per event and house; clean windows have no labelled row in them or their baseline",
+ "symptoms": {
+  "frozen_or_dropout": {
+   "missing:v": 300,
+   "missing:i": 225,
+   "missing:p": 300,
+   "missing:q": 300,
+   "missing:s": 300,
+   "repeats:v": 212
+  },
+  "outage": {
+   "zero:v": 360
+  },
+  "battery_discharge_failure": {
+   "zero:v": 96
+  },
+  "grid_voltage_event": {
+   "level_shift:v": 520
+  }
+ },
+ "rows": [
+  {
+   "law": "L10_pv_bounds",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 10,
+   "n": 10
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 24,
+   "n": 24
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 140,
+   "verified": 60,
+   "n": 200
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 87,
+   "verified": 41,
+   "n": 128
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 90,
+   "verified": 40,
+   "n": 130
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 71,
+   "verified": 20,
+   "n": 91
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 18,
+   "n": 18
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 4,
+   "not_applicable": 17,
+   "n": 21
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 3,
+   "not_applicable": 10,
+   "n": 13
+  },
+  {
+   "law": "L10_pv_bounds",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 81,
+   "verified": 36,
+   "n": 117
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 10,
+   "n": 10
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 24,
+   "n": 24
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 200,
+   "n": 200
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 128,
+   "n": 128
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 130,
+   "n": 130
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 91,
+   "n": 91
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 18,
+   "n": 18
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 21,
+   "n": 21
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 13,
+   "n": 13
+  },
+  {
+   "law": "L12_thermal_loading",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "violated": 104,
+   "verified": 13,
+   "n": 117
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 10,
+   "n": 10
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 24,
+   "n": 24
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 91,
+   "n": 91
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L13_device_limits",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  },
+  {
+   "law": "L14_battery_energy_balance",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 10,
+   "n": 10
+  },
+  {
+   "law": "L14_battery_energy_balance",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 22,
+   "not_applicable": 2,
+   "n": 24
+  },
+  {
+   "law": "L14_battery_energy_balance",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 140,
+   "verified": 60,
+   "n": 200
+  },
+  {
+   "law": "L14_battery_energy_balance",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 90,
+   "verified": 38,
+   "n": 128
+  },
+  {
+   "law": "L14_battery_energy_balance",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 98,
+   "verified": 32,
+   "n": 130
+  },
+  {
+   "law": "L14_battery_energy_balance",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 79,
+   "verified": 12,
+   "n": 91
+  },
+  {
+   "law": "L14_battery_energy_balance",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 18,
+   "n": 18
+  },
+  {
+   "law": "L14_battery_energy_balance",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 4,
+   "not_applicable": 17,
+   "n": 21
+  },
+  {
+   "law": "L14_battery_energy_balance",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 3,
+   "not_applicable": 10,
+   "n": 13
+  },
+  {
+   "law": "L14_battery_energy_balance",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 81,
+   "verified": 36,
+   "n": 117
+  },
+  {
+   "law": "L15_charge_availability",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "violated": 5,
+   "not_applicable": 5,
+   "n": 10
+  },
+  {
+   "law": "L15_charge_availability",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 24,
+   "n": 24
+  },
+  {
+   "law": "L15_charge_availability",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L15_charge_availability",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L15_charge_availability",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L15_charge_availability",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 91,
+   "n": 91
+  },
+  {
+   "law": "L15_charge_availability",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L15_charge_availability",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L15_charge_availability",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L15_charge_availability",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  },
+  {
+   "law": "L16_backup_supply",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 10,
+   "n": 10
+  },
+  {
+   "law": "L16_backup_supply",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "violated": 24,
+   "n": 24
+  },
+  {
+   "law": "L16_backup_supply",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L16_backup_supply",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L16_backup_supply",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L16_backup_supply",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 71,
+   "verified": 18,
+   "violated": 2,
+   "n": 91
+  },
+  {
+   "law": "L16_backup_supply",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L16_backup_supply",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L16_backup_supply",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L16_backup_supply",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  },
+  {
+   "law": "L17_pv_neighbours",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 10,
+   "n": 10
+  },
+  {
+   "law": "L17_pv_neighbours",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 15,
+   "verified": 9,
+   "n": 24
+  },
+  {
+   "law": "L17_pv_neighbours",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 171,
+   "verified": 29,
+   "n": 200
+  },
+  {
+   "law": "L17_pv_neighbours",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 87,
+   "verified": 41,
+   "n": 128
+  },
+  {
+   "law": "L17_pv_neighbours",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L17_pv_neighbours",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 86,
+   "verified": 5,
+   "n": 91
+  },
+  {
+   "law": "L17_pv_neighbours",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "violated": 18,
+   "n": 18
+  },
+  {
+   "law": "L17_pv_neighbours",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 3,
+   "not_applicable": 18,
+   "n": 21
+  },
+  {
+   "law": "L17_pv_neighbours",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 2,
+   "not_applicable": 11,
+   "n": 13
+  },
+  {
+   "law": "L17_pv_neighbours",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 81,
+   "verified": 36,
+   "n": 117
+  },
+  {
+   "law": "L18_data_completeness",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 10,
+   "n": 10
+  },
+  {
+   "law": "L18_data_completeness",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 24,
+   "n": 24
+  },
+  {
+   "law": "L18_data_completeness",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 200,
+   "n": 200
+  },
+  {
+   "law": "L18_data_completeness",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "violated": 75,
+   "verified": 53,
+   "n": 128
+  },
+  {
+   "law": "L18_data_completeness",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 130,
+   "n": 130
+  },
+  {
+   "law": "L18_data_completeness",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 91,
+   "n": 91
+  },
+  {
+   "law": "L18_data_completeness",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 18,
+   "n": 18
+  },
+  {
+   "law": "L18_data_completeness",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 21,
+   "n": 21
+  },
+  {
+   "law": "L18_data_completeness",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 13,
+   "n": 13
+  },
+  {
+   "law": "L18_data_completeness",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 117,
+   "n": 117
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 10,
+   "n": 10
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 24,
+   "n": 24
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 91,
+   "n": 91
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L1_meter_consistency",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 10,
+   "n": 10
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 24,
+   "n": 24
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 91,
+   "n": 91
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L2_power_triangle",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 10,
+   "n": 10
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 24,
+   "n": 24
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 91,
+   "n": 91
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L3_frequency",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 10,
+   "n": 10
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 24,
+   "n": 24
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 91,
+   "n": 91
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L4_zone_balance_p",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 10,
+   "n": 10
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 24,
+   "n": 24
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 91,
+   "n": 91
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L5_zone_balance_q",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 10,
+   "n": 10
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 24,
+   "n": 24
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 91,
+   "n": 91
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L6_branch_kvl",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  },
+  {
+   "law": "L7_voltage_sensitivity",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 75,
+   "n": 75
+  },
+  {
+   "law": "L7_voltage_sensitivity:no_impedance",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 8,
+   "violated": 2,
+   "n": 10
+  },
+  {
+   "law": "L7_voltage_sensitivity:no_impedance",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 4,
+   "violated": 20,
+   "n": 24
+  },
+  {
+   "law": "L7_voltage_sensitivity:no_impedance",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 200,
+   "n": 200
+  },
+  {
+   "law": "L7_voltage_sensitivity:no_impedance",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 50,
+   "violated": 3,
+   "n": 53
+  },
+  {
+   "law": "L7_voltage_sensitivity:no_impedance",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "violated": 106,
+   "verified": 24,
+   "n": 130
+  },
+  {
+   "law": "L7_voltage_sensitivity:no_impedance",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 27,
+   "violated": 64,
+   "n": 91
+  },
+  {
+   "law": "L7_voltage_sensitivity:no_impedance",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 17,
+   "violated": 1,
+   "n": 18
+  },
+  {
+   "law": "L7_voltage_sensitivity:no_impedance",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 21,
+   "n": 21
+  },
+  {
+   "law": "L7_voltage_sensitivity:no_impedance",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "verified": 13,
+   "n": 13
+  },
+  {
+   "law": "L7_voltage_sensitivity:no_impedance",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "verified": 82,
+   "violated": 35,
+   "n": 117
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 10,
+   "n": 10
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 24,
+   "n": 24
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 91,
+   "n": 91
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L8_energy_register",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "battery_charge_failure",
+   "kind": "battery_charge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 10,
+   "n": 10
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "battery_discharge_failure",
+   "kind": "battery_discharge_failure",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 24,
+   "n": 24
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "clean",
+   "kind": "none",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 200,
+   "n": 200
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "frozen_or_dropout",
+   "kind": "frozen_or_dropout",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 128,
+   "n": 128
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "grid_voltage_event",
+   "kind": "grid_voltage_event",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 130,
+   "n": 130
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "outage",
+   "kind": "outage",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 91,
+   "n": 91
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "pv_underperformance",
+   "kind": "pv_underperformance",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 18,
+   "n": 18
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "sensor_bias:p",
+   "kind": "sensor_bias",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 21,
+   "n": 21
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "sensor_drift:p",
+   "kind": "sensor_drift",
+   "channel": "p",
+   "severity": 0.0,
+   "not_applicable": 13,
+   "n": 13
+  },
+  {
+   "law": "L9_load_voltage_coupling",
+   "incident": "transformer_overload",
+   "kind": "transformer_overload",
+   "channel": null,
+   "severity": 0.0,
+   "not_applicable": 117,
+   "n": 117
+  }
+ ]
+}

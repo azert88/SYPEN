@@ -1,0 +1,30 @@
+150 features, data built in 7s (train 73,620 balanced rows, val 69,888, test 69,888)
+with duration features: val macro F1 0.6423 (best 0.6306) | FA/house-day 0.804 | hard-negative FA 0.122 | 98 trees, 62s -> RETAINED: macro F1 +0.0117 > +0.002922502230086499
+
+false-alarm rate per hard negative (val)        before    after
+  hn_appliance_failure            0.036    0.059
+  hn_cloud_passage                0.015    0.010
+  hn_comms_maintenance            0.472    0.620  <- target
+  hn_heavy_load_day               0.017    0.006
+  hn_holiday_absence              0.005    0.004
+  hn_meter_exchange               0.157    0.140
+  hn_new_appliance                0.000    0.000
+  hn_overload_transient           0.990    0.631  <- target
+  hn_voltage_dip_ok               0.432    0.425  <- target
+  hn_voltage_transient            0.734    0.543  <- target
+
+per type val F1                 before   after
+  localized_grid_outage        0.982   0.982
+  sustained_undervoltage       0.697   0.739
+  transformer_overload         0.898   0.939
+  battery_charge_failure       0.734   0.740
+  battery_discharge_failure    0.148   0.231
+  pv_partial_shading           0.410   0.430
+  meter_frozen                 0.471   0.464
+  meter_dropout                0.686   0.649
+  meter_drift                  0.369   0.346
+  meter_noise                  0.781   0.785
+  meter_bias_current           0.310   0.295
+  voltage_sensor_fault         0.866   0.867
+  falsified_under_report       0.564   0.611
+  falsified_replay             0.913   0.913

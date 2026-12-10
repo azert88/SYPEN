@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "DraftClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "title": "Claim",
+          "type": "string"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "cited_numbers": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Cited Numbers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim",
+        "evidence_id",
+        "cited_numbers"
+      ],
+      "title": "DraftClaim",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Grounded explanation; every number must appear in the evidence packet.",
+  "properties": {
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/DraftClaim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "recommended_check": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Recommended Check"
+    }
+  },
+  "required": [
+    "text",
+    "claims",
+    "recommended_check"
+  ],
+  "title": "ExplanationDraft",
+  "type": "object"
+}

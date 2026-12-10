@@ -1,0 +1,13 @@
+{
+  "incident_id": "I17",
+  "incident_version": 3,
+  "signature": {
+    "v_dev": -0.08,
+    "p_dev": 0.01,
+    "duration_min": 15.0
+  },
+  "equipment_class": "smart-1ph",
+  "text_query": null,
+  "top_k": 3,
+  "scope_token": "scope.H12.feeder-F1.demo"
+}

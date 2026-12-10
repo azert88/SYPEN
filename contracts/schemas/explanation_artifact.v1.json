@@ -1,0 +1,153 @@
+{
+  "$defs": {
+    "FeatureAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "contribution": {
+          "description": "signed weight relative to `background`; not a physical cause",
+          "title": "Contribution",
+          "type": "number"
+        }
+      },
+      "required": [
+        "feature",
+        "contribution"
+      ],
+      "title": "FeatureAttribution",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "incident_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "node_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Node Id",
+      "type": "string"
+    },
+    "model_run_id": {
+      "description": "the frozen model run that produced the verdict being explained",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Model Run Id",
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "shap",
+        "lime",
+        "physics_rules",
+        "integrated_gradients",
+        "graph_explainer"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "method_version": {
+      "title": "Method Version",
+      "type": "string"
+    },
+    "target": {
+      "description": "the output explained, e.g. 'measurement_problem'",
+      "title": "Target",
+      "type": "string"
+    },
+    "attributions": {
+      "items": {
+        "$ref": "#/$defs/FeatureAttribution"
+      },
+      "title": "Attributions",
+      "type": "array"
+    },
+    "background": {
+      "description": "reference the attribution is relative to (SHAP background, LIME neighbourhood)",
+      "title": "Background",
+      "type": "string"
+    },
+    "fidelity": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fidelity"
+    },
+    "stability": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stability"
+    },
+    "limits": {
+      "description": "what this explanation does NOT show (mandatory)",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Limits",
+      "type": "array"
+    },
+    "input_hash": {
+      "description": "hash of the features the explanation was computed from",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "incident_id",
+    "node_id",
+    "model_run_id",
+    "method",
+    "method_version",
+    "target",
+    "background",
+    "limits",
+    "input_hash",
+    "created_at"
+  ],
+  "title": "ExplanationArtifact",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/explanation_artifact.json",
+  "x-contract-version": "2.7.0"
+}

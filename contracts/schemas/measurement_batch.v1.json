@@ -1,0 +1,153 @@
+{
+  "$defs": {
+    "ChannelKind": {
+      "enum": [
+        "instantaneous",
+        "mean",
+        "min",
+        "max",
+        "register"
+      ],
+      "title": "ChannelKind",
+      "type": "string"
+    },
+    "MeasurementQuality": {
+      "enum": [
+        "measured",
+        "interpolated",
+        "estimated",
+        "missing",
+        "late"
+      ],
+      "title": "MeasurementQuality",
+      "type": "string"
+    },
+    "MeasurementSeries": {
+      "additionalProperties": false,
+      "properties": {
+        "meter_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Meter Id",
+          "type": "string"
+        },
+        "channel": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Channel",
+          "type": "string"
+        },
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit"
+        },
+        "kind": {
+          "$ref": "#/$defs/ChannelKind"
+        },
+        "cadence_s": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cadence S"
+        },
+        "timestamps": {
+          "items": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "title": "Timestamps",
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "quality": {
+          "items": {
+            "$ref": "#/$defs/MeasurementQuality"
+          },
+          "title": "Quality",
+          "type": "array"
+        }
+      },
+      "required": [
+        "meter_id",
+        "channel",
+        "phase",
+        "unit",
+        "kind",
+        "timestamps",
+        "values",
+        "quality"
+      ],
+      "title": "MeasurementSeries",
+      "type": "object"
+    },
+    "Phase": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "total"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "Unit": {
+      "enum": [
+        "V",
+        "A",
+        "W",
+        "var",
+        "VA",
+        "Hz",
+        "Wh",
+        "varh",
+        "1"
+      ],
+      "title": "Unit",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "series": {
+      "items": {
+        "$ref": "#/$defs/MeasurementSeries"
+      },
+      "title": "Series",
+      "type": "array"
+    },
+    "unavailable": {
+      "description": "'<meter_id>/<channel>' that were asked for and do not exist",
+      "items": {
+        "type": "string"
+      },
+      "title": "Unavailable",
+      "type": "array"
+    }
+  },
+  "title": "MeasurementBatch",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/measurement_batch.json",
+  "x-contract-version": "2.7.0"
+}

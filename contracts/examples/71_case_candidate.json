@@ -1,0 +1,13 @@
+{
+  "candidate_id": "K17",
+  "outcome_id": "O17",
+  "equipment_class": "smart-1ph",
+  "verified_cause": "sensor_bias",
+  "supported_checks": [
+    "upstream_voltage_consistency"
+  ],
+  "proposed_scope": "epoch:2026-Q4/equipment:smart-1ph",
+  "expires_at": "2026-08-13T17:15:30Z",
+  "origin": "reviewed",
+  "signature": {}
+}

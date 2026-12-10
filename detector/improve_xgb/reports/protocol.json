@@ -1,0 +1,26 @@
+{
+ "macro_f1_noise_eps": 0.002922502230086499,
+ "macro_f1_noise_eps_measured": 0.002922502230086499,
+ "seed_val_macro_f1": {
+  "0": 0.6306467567608054,
+  "1": 0.6314059343395897,
+  "2": 0.6284834321095032
+ },
+ "fa_per_house_day_limit": 1.0576923076923077,
+ "seed_val_fa_per_house_day": {
+  "0": 0.9285714285714286,
+  "1": 1.0576923076923077,
+  "2": 1.0494505494505495
+ },
+ "fa_limit_definition": "max validation FA/house-day of v4 over its saved model and 3 seed retrainings",
+ "retention_rule": "retained iff val FA/house-day <= limit AND (val macro F1 > best + eps, or |delta| <= eps and val FA/house-day lower than the current best)",
+ "decisions_on": "validation blocks 6, 12, 19, 24 only; test blocks 3, 9, 16, 22 read once, at step 6",
+ "reproduction_of_v4": {
+  "max_abs_prob_diff_vs_saved": 5.960464477539063e-08,
+  "val_macro_f1": 0.6306467567608054,
+  "best_iteration": 91,
+  "fit_seconds": 72.82716274261475
+ },
+ "v4_val_macro_f1_reported": 0.6306467567608054,
+ "written_before_any_experiment": true
+}

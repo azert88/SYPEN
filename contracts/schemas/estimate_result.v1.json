@@ -1,0 +1,95 @@
+{
+  "additionalProperties": false,
+  "description": "A replacement value, written on `estimate:<channel>`, never over the raw value (report Table 15).",
+  "properties": {
+    "evidence_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "channel": {
+      "pattern": "^estimate:[a-z0-9_]+$",
+      "title": "Channel",
+      "type": "string"
+    },
+    "method": {
+      "description": "e.g. neighbour_median, own_profile",
+      "title": "Method",
+      "type": "string"
+    },
+    "values": {
+      "items": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Values",
+      "type": "array"
+    },
+    "timestamps": {
+      "items": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "title": "Timestamps",
+      "type": "array"
+    },
+    "uncertainty": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "same unit as the values; None = unknown",
+      "title": "Uncertainty"
+    },
+    "source_lineage": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "title": "Source Lineage",
+      "type": "array"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "asset_id",
+    "channel",
+    "method",
+    "values",
+    "timestamps",
+    "source_lineage",
+    "expires_at"
+  ],
+  "title": "EstimateResult",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/estimate_result.json",
+  "x-contract-version": "2.7.0"
+}

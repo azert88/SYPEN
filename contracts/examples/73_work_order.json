@@ -1,0 +1,24 @@
+{
+  "work_order_id": "WO-3f9a1c2b7d10",
+  "investigation_id": "INV-I17-3",
+  "incident_id": "I17",
+  "incident_version": 3,
+  "action": "dispatch_crew",
+  "action_hash": "sha256:db6c273e829cdf161ab31a376bd5e11eff848e8a66f1cea5ed0473cff3e9ed25",
+  "approval_id": "A-9c1e5d2f40aa",
+  "approver_id": "op-1",
+  "node_id": "H12",
+  "who": "Field crew",
+  "what": "Go to H12, find and repair the fault that the evidence points to, and restore supply.",
+  "where": "H12",
+  "due": "2026-07-14T21:15:30Z",
+  "checklist": [
+    "Confirm the situation on site",
+    "Locate the fault",
+    "Restore supply"
+  ],
+  "status": "open",
+  "outcome_note": "",
+  "created_at": "2026-07-14T17:15:30Z",
+  "updated_at": "2026-07-14T17:15:30Z"
+}

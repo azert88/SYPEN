@@ -1,0 +1,56 @@
+{
+  "schema_version": "investigation-request/2",
+  "idempotency_key": "INC-F1-0001:v1",
+  "scope_token": "scope.H07.feeder-F1.demo",
+  "incident": {
+    "incident_id": "INC-F1-0001",
+    "incident_version": 1,
+    "evidence_version": "sha256:43d27d2224b1f34e0b2cadd76c0a8c4c70eaf086c37e07715cb70c1a7e1239b6",
+    "node_ids": [
+      "H07"
+    ],
+    "feeder_id": "F1",
+    "opened_at": "2026-07-14T17:15:00Z",
+    "verdicts": [],
+    "leads": [
+      {
+        "node_id": "H07",
+        "start": "2026-07-14T17:00:00Z",
+        "end": "2026-07-14T17:15:00Z",
+        "origin": "physics",
+        "law_evidence_id": "EV-L-1",
+        "violated_laws": [
+          "L1_meter_consistency"
+        ],
+        "channels": [
+          "s"
+        ]
+      }
+    ],
+    "feeder_evidence_ids": [],
+    "topology_snapshot_id": null
+  },
+  "constraints": {
+    "max_checks": 3,
+    "max_llm_calls": 8,
+    "deadline": "2026-07-14T17:18:30Z",
+    "allowed_tools": [
+      "get_asset_context",
+      "get_evidence",
+      "run_supported_check",
+      "simulate_hypothesis",
+      "retrieve_cases",
+      "propose_action",
+      "evaluate_laws"
+    ],
+    "allowed_actions": [
+      "flag_sample",
+      "advisory_estimate",
+      "quarantine_channel",
+      "request_inspection",
+      "recalibrate_meter",
+      "isolate_load"
+    ],
+    "policy_version": "policy-1.0"
+  }
+}

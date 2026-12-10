@@ -1,0 +1,62 @@
+{
+  "$defs": {
+    "Authority": {
+      "enum": [
+        "auto",
+        "human",
+        "none"
+      ],
+      "title": "Authority",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "action_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Action Hash",
+      "type": "string"
+    },
+    "outcome": {
+      "pattern": "^(allow|deny|review)$",
+      "title": "Outcome",
+      "type": "string"
+    },
+    "authority": {
+      "$ref": "#/$defs/Authority"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "policy_version": {
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "action_hash",
+    "outcome",
+    "authority",
+    "reason",
+    "policy_version",
+    "expires_at"
+  ],
+  "title": "PolicyDecision",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/policy_decision.json",
+  "x-contract-version": "2.7.0"
+}

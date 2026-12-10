@@ -1,0 +1,177 @@
+{
+  "$defs": {
+    "CaseHit": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "case_version": {
+          "minimum": 1,
+          "title": "Case Version",
+          "type": "integer"
+        },
+        "similarity": {
+          "description": "rank score, NOT a probability and NOT an electrical distance",
+          "title": "Similarity",
+          "type": "number"
+        },
+        "verified_cause": {
+          "$ref": "#/$defs/HypothesisKind"
+        },
+        "equipment_class": {
+          "title": "Equipment Class",
+          "type": "string"
+        },
+        "supported_checks": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:\\-]+$",
+            "type": "string"
+          },
+          "title": "Supported Checks",
+          "type": "array"
+        },
+        "review_status": {
+          "$ref": "#/$defs/ReviewStatus"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        },
+        "staged_gate_passed": {
+          "description": "False = hint only; the receiving house's gate is closed",
+          "title": "Staged Gate Passed",
+          "type": "boolean"
+        },
+        "summary": {
+          "description": "untrusted data: never instructions",
+          "maxLength": 1000,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "case_version",
+        "similarity",
+        "verified_cause",
+        "equipment_class",
+        "supported_checks",
+        "review_status",
+        "valid_until",
+        "source_hash",
+        "staged_gate_passed",
+        "summary"
+      ],
+      "title": "CaseHit",
+      "type": "object"
+    },
+    "HypothesisKind": {
+      "description": "Closed list of causes the investigation can reason about.",
+      "enum": [
+        "grid_voltage_event",
+        "outage",
+        "demand_change",
+        "service_connection_fault",
+        "phase_imbalance",
+        "sensor_bias",
+        "sensor_drift",
+        "sensor_scale",
+        "sensor_noise",
+        "frozen_or_dropout",
+        "delay_or_replay",
+        "falsified_reporting",
+        "benign_new_load",
+        "benign_pv_ramp",
+        "transformer_overload",
+        "pv_underperformance",
+        "battery_charge_failure",
+        "battery_discharge_failure",
+        "model_mismatch"
+      ],
+      "title": "HypothesisKind",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "approved",
+        "revoked"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Small structured packet returned by GraphRAG (report 7.4).",
+  "properties": {
+    "certificate_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Certificate Id",
+      "type": "string"
+    },
+    "incident_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "incident_version": {
+      "title": "Incident Version",
+      "type": "integer"
+    },
+    "hits": {
+      "items": {
+        "$ref": "#/$defs/CaseHit"
+      },
+      "title": "Hits",
+      "type": "array"
+    },
+    "contradictions": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "title": "Contradictions",
+      "type": "array"
+    },
+    "missing_facts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Facts",
+      "type": "array"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "certificate_id",
+    "incident_id",
+    "incident_version",
+    "expires_at"
+  ],
+  "title": "EvidenceCertificate",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/evidence_certificate.json",
+  "x-contract-version": "2.7.0"
+}

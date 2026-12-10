@@ -1,0 +1,151 @@
+# نص قالب الشرح ومبررات الإجراءات (العربية). لا يوجد هنا أي رقم أو معرّف: كل حقيقة تأتي من أدلة التحقيق.
+# Arabic template text: to be reviewed by a native speaker of the team (FINISH_PLAN Task 15). Identifiers of causes and
+# checks stay in their contract form (sensor_bias, neighbour_voltage_consistency) so an operator can search them.
+labels:
+  method_unknown: "الطريقة غير محددة"
+  normal: عادي
+  measurement_problem: مشكلة قياس
+  physical_event: حدث حقيقي في الشبكة
+  unresolved: غير محسوم
+  law_status: {verified: محقَّق, violated: مخالَف}
+template:
+  verdict: "حكم الكاشف: {label}، الثقة {conf}."
+  opened_physics: "فُتحت الحالة بسبب الفيزياء: {laws} مخالَفة (الدليل {eid})."
+  opened_model_only: "فتحها الكاشف؛ لم يُخالَف أي قانون فيزيائي: مجرد اشتباه من النموذج، ويتحقق منه إنسان."
+  verdict_unscored: "لا توجد درجة من الكاشف لهذه النافذة: لا ثقة معايَرة."
+  check: "الفحص {check}: النتيجة {outcome} (الدليل {eid}){obs}."
+  obs: "، القيمة المقاسة {v:g}"
+  unsupported: "طُرح {check} دون جواب حاسم: {why}؛ لا يُحسب لصالح أي سبب ولا ضده."
+  unsupported_why: "البيانات لا تكفي للحسم"
+  law: "القانون الفيزيائي {law}: {status} (الدليل {eid})، القيمة المرصودة {obs}{unit}، المتوقعة من {lo} إلى {hi}{unit}."
+  law_unsized: "القانون الفيزيائي {law}: {status} (الدليل {eid})؛ تعذّر قياس حجمه في هذه النافذة."
+  law_na: "قوانين فيزيائية لا يمكن التحقق منها بالبيانات المستلمة: {items}."
+  attribution: "سلوك النموذج ({method}، وليس سببا فيزيائيا): {items}."
+  ruled_out: "أسباب مستبعدة: {items}."
+  remaining: "أسباب ما زالت قائمة: {items}."
+  missing: "قياس ناقص: {items}."
+  stop: "توقف التحقيق: {reason}."
+  stop_reasons:
+    tool_failure: "لم تُجب أداة أو نموذج الذكاء الاصطناعي؛ الأدلة أعلاه محفوظة ويقرر شخص"
+    deadline: "انتهت مهلته؛ الأدلة أعلاه محفوظة ويقرر شخص"
+    budget_exhausted: "استُنفدت كل فحوصه؛ الأدلة أعلاه محفوظة ويقرر شخص"
+  no_action: "لا حاجة إلى أي إجراء: سبب واحد غير ضار ما زال مدعومًا."
+  ev: "{kind} (الدليل {ids})"
+  case: "حالة سابقة {case} (تلميح فقط، لم يُتحقق منه هنا): السبب المؤكد {cause}."
+  contradiction: "تناقض أبلغ عنه البحث: {items}."
+  simulation: "المحاكاة {template} ({hypothesis}): خطأ التنبؤ {res:g} على العدادات غير المستعملة في الملاءمة، {status} (الدليل {eid})؛ المحاكاة ليست مصدرًا أبدًا."
+rationale:
+  flag_sample: "قراءات مشبوهة: وسم قابل للتراجع، والقيمة الخام محفوظة."
+  advisory_estimate: "تقدير إرشادي منفصل عن القياس؛ والقيمة الخام محفوظة."
+  quarantine_channel: "سبب قياس ثبت بدليل مستقل؛ عزل قابل للتراجع."
+  request_inspection: "يلزم قياس في الموقع للفصل بين الأسباب المتبقية."
+  recalibrate_meter: "يبقى سبب معايرة واحد؛ يقرر إنسان قبل أي تعديل."
+  isolate_load: "إجراء مادي: يلزم قرار بشري وترخيص دقيق؛ بيئة معزولة في النموذج الأولي."
+  dispatch_crew: "يلزم فريق في الموقع: الأدلة تشير إلى عطل مادي لا يصلحه إلا التدخل الميداني."
+  notify_customers: "ينبغي إبلاغ الزبائن المتأثرين بما هو معروف وبموعد توقع الأخبار."
+  billing_review: "تُقاس طاقة بشكل مختلف في موضعين: على مصلحة الفوترة مراجعة هذه الحسابات."
+  security_check: "القراءات تتباين بشكل يستدعي فحص أختام العداد وصندوقه ووصلة الاتصال في الموقع."
+  relief_plan: "المحول فوق سعته: إبقاء المنازل ذات الألواح الشمسية والبطارية على بطاريتها والنصح بنقل الحمل."
+  remote_meter_restart: "يبقى سبب اتصال واحد: إعادة تشغيل العداد عن بعد أرخص حل، مع إمكانية التراجع."
+
+# 2026-12-08 (إجراءات موجهة بالقيمة): العناوين وأمر العمل الذي يتلقاه شخص عند الموافقة على إجراء، والقيمة بالكلمات،
+# وسبب تعذر حساب القيمة. لا رقم هنا: كل رقم يأتي من الأدلة ومن value.yaml.
+why: "{rationale} السبب: {cause}. الأدلة: {ids}."
+actions:
+  flag_sample: {title: "وسم القراءات"}
+  advisory_estimate: {title: "الاحتفاظ بتقدير إرشادي"}
+  quarantine_channel: {title: "عزل القناة"}
+  request_inspection: {title: "فحص في الموقع"}
+  recalibrate_meter: {title: "إعادة معايرة العداد"}
+  isolate_load: {title: "عزل الحمل"}
+  dispatch_crew: {title: "إرسال فريق"}
+  notify_customers: {title: "إبلاغ الزبائن المتأثرين"}
+  billing_review: {title: "مراجعة الفوترة"}
+  security_check: {title: "فحص أمان العداد في الموقع"}
+  relief_plan: {title: "تخفيف الحمل عن المحول"}
+  remote_meter_restart: {title: "إعادة تشغيل العداد عن بعد"}
+work_order:
+  roles:
+    field_crew: "فريق ميداني"
+    customer_service: "خدمة الزبائن"
+    billing_office: "مصلحة الفوترة"
+    metering_security: "فريق أمن العدادات"
+    operations_planner: "مخطط الاستغلال"
+    metering_operator: "مشغل العدادات"
+    field_inspector: "مفتش ميداني"
+  what:
+    dispatch_crew: "التوجه إلى {node} وإيجاد العطل الذي تشير إليه الأدلة وإصلاحه وإعادة التغذية."
+    notify_customers: "إبلاغ الزبائن المغذّين عبر {node} بما هو معروف عن الانقطاع وبموعد توقع الأخبار."
+    billing_review: "مراجعة فوترة {node} ومنطقته للفترة التي تتباين فيها القراءات."
+    security_check: "فحص عداد {node}: الأختام والصندوق والسجلات ووصلة الاتصال."
+    relief_plan: "تخفيف الحمل عن المحول المغذي لـ {node}: إبقاء المنازل ذات الألواح الشمسية والبطارية على بطاريتها والنصح بنقل الحمل."
+    remote_meter_restart: "إعادة تشغيل عداد {node} عن بعد والتأكد من وصول قراءات جديدة."
+    request_inspection: "التوجه إلى {node} والقياس في الموقع للفصل بين الأسباب المتبقية."
+    recalibrate_meter: "إعادة معايرة عداد {node} بعد تأكيد السبب مع الاحتفاظ بالثوابت السابقة."
+    isolate_load: "عزل الحمل في {node} بعد فحص جديد للشروط المسبقة."
+  steps:
+    confirm_on_site: "تأكيد الوضع في الموقع"
+    secure_area: "تأمين المنطقة"
+    locate_fault: "تحديد موضع العطل"
+    restore_supply: "إعادة التغذية"
+    report_cause: "الإبلاغ عن السبب الذي وُجد"
+    list_affected: "حصر الزبائن المتأثرين"
+    send_notice: "إرسال الإشعار"
+    give_restoration_status: "إعطاء حالة الإصلاح عند معرفتها"
+    log_contacts: "تسجيل من تم الاتصال بهم"
+    pull_register_history: "استخراج تاريخ السجلات"
+    compare_second_meter: "المقارنة مع العداد الثاني"
+    estimate_unbilled: "تقدير الطاقة غير المفوترة بشكل صحيح"
+    decide_correction: "تقرير التصحيح"
+    record_decision: "تسجيل القرار"
+    inspect_seals: "فحص الأختام"
+    check_enclosure: "فحص الصندوق"
+    compare_registers: "مقارنة السجلات مع العداد الثاني"
+    check_communication: "فحص وصلة الاتصال"
+    record_findings: "تسجيل النتائج"
+    list_pv_battery_houses: "حصر المنازل ذات الألواح الشمسية والبطارية على هذا المحول"
+    hold_on_battery: "إبقاء هذه المنازل على بطاريتها"
+    advise_load_shift: "نصح الزبائن بنقل الحمل"
+    watch_loading: "مراقبة حمل المحول"
+    release_plan: "رفع الخطة عند عودة الحمل تحت السعة"
+    confirm_meter_online: "التأكد من أن العداد يستجيب"
+    send_restart: "إرسال إعادة التشغيل"
+    check_fresh_readings: "التحقق من وصول قراءات جديدة"
+    rollback_if_silent: "التراجع والتصعيد إذا بقي العداد صامتًا"
+    go_to_site: "التوجه إلى الموقع"
+    measure_on_site: "القياس في الموقع"
+    compare_with_remote: "المقارنة مع القراءات عن بعد"
+    report_finding: "الإبلاغ عن النتيجة"
+    record_constants: "تسجيل الثوابت الحالية"
+    apply_correction: "تطبيق التصحيح"
+    verify_against_second_meter: "التحقق مع العداد الثاني"
+    rollback_if_worse: "التراجع إذا ساءت القراءات"
+    confirm_precondition: "تأكيد الشرط المسبق"
+    open_supply: "فتح التغذية"
+    verify_isolation: "التحقق من العزل"
+    record_rollback: "تسجيل كيفية التراجع"
+value_text:
+  outage_customer_minutes: "{customers} زبونًا بلا تغذية طوال {minutes} دقيقة: {amount} زبون-دقيقة (الدليل {eids})."
+  billing_gap_tnd: "نحو {kwh} كيلوواط ساعة مقيسة بشكل مختلف خلال {hours} ساعة: {amount} دينارًا بالتعريفة المفترضة {tariff} دينار/كيلوواط ساعة (الدليل {eids}). تقدير وليس فاتورة."
+  meter_misbilling_kwh: "فارق {gap_w} واط خلال {hours} ساعة: نحو {amount} كيلوواط ساعة مفوترة خطأً إذا بقي العداد دون تصحيح (الدليل {eids})."
+  overload_exposure: "ذروة الحمل {peak} % من السعة ضمن نافذة {hours} ساعة (الدليل {eids}). الساعات فوق السعة غير معروفة."
+  avoided_truck_roll: "سبب غير ضار مدعوم (الدليل {eids}): لا حاجة إلى إرسال فريق، كلفة متجنبة قدرها {amount} دينارًا (افتراض)."
+value_reasons:
+  outage_not_supported: "لم يُحسب: لا انقطاع تدعمه الأدلة."
+  no_footprint: "لم يُحسب: عدد المنازل بلا تغذية غير معروف (لا بصمة للمغذي)."
+  no_energy_gap: "لم يُحسب: لا فارق طاقة مقيس (يلزم قانون توازن المنطقة منتهكًا، أو فحص العداد الثاني مع سياق الحمل)."
+  no_overload: "لم يُحسب: لم يُقيَّم قانون الحمل الحراري على أنه منتهك."
+  not_benign: "لم يُحسب: لا سبب غير ضار وحده مدعوم."
+  no_alarm: "لم يُحسب: لم يرفع الكاشف إنذارًا يمكن تجنبه."
+  unknown_model: "لم يُحسب: لا نموذج قيمة بهذا الاسم."
+  no_model: "لا ينطبق نموذج قيمة على هذا الإجراء: لا يُعطى رقم."
+  claim_failed: "أُسقطت: نص القيمة لم يطابق أدلته ({why})."
+value_notes:
+  restoration_not_estimated: "لا يُقدَّر وقت الإصلاح: لا دليل على توقع للإصلاح."
+  customers_lower_bound: "الزبائن المحسوبون هم المنازل التي أطلقت إنذارًا في هذه الحادثة: حد أدنى."
+  estimate_not_bill: "تقدير للطاقة المقيسة بشكل مختلف في موضعين خلال الوقت المرصود، وليس فاتورة."
+  no_cause_asserted: "لا يُجزم بسبب الفارق."
+  not_extrapolated: "يُحتسب الوقت المرصود فقط: العطل المستمر لا يُستقرأ."
+  hours_not_computed: "الساعات فوق السعة غير محسوبة: القانون يعطي الذروة لا سلسلة الحمل."
+  no_ageing_estimate: "لا تقدير للتقادم: لا توجد قاعدة مقيسة."
+  avoided_cost_assumption: "كلفة متجنبة بافتراضات معلنة، وليست وفرًا مقيسًا على فاتورة."

@@ -1,0 +1,150 @@
+# The platform (/platform): its integration registry and its live view. Every external piece of EnergyMind is a URL
+# behind a contract; this list says who owns each one, which variable plugs it in, what contract it must speak and how
+# the platform checks it. Plugging a teammate's service in = setting that variable; nothing else changes.
+name: platform-1
+live:
+  events_page: 300          # newest audit entries sent per poll of /v1/platform/events
+  incidents: 200            # investigations listed, newest first
+  hide_below: 0.15          # a case whose detector confidence is under this is not listed (the stream opens none since
+                            # min_case_confidence; this hides the ones opened before). Its own page still opens by id.
+  probe_timeout_s: 3        # how long the integrations page waits for each service
+  scope_ttl_s: 60           # life of the read token the platform signs to draw the feeder from the node context
+  stream_budget_s: 3        # the live stream sends the LLM budget this often
+  stream_keepalive_s: 15    # a comment line this often keeps proxies from closing a quiet stream
+# Who a case concerns (field `audience` of /v1/platform/incidents), from the cause family the agent supports
+# (energymind_contracts.HYPOTHESIS_FAMILY): `asset` = the customer's own PV / battery / inverter, `measurement` covers a
+# meter fault and falsified reporting, `grid` the network (an outage is the exception: it concerns both).
+audience:
+  by_family: {asset: customer, benign: customer, grid: steg, measurement: steg, model: steg}
+  by_kind: {outage: both}
+  mixed: both              # supported causes that concern different audiences
+  undecided: steg          # no cause supported yet: the operator sees it first
+# What the platform names itself to each role (GET /v1/me)
+roles:
+  display: {operator: STEG operator, ops: Administrator, tech_manager: Technical manager, client: Client,
+            approvals: Approval service, detector: Detector, inspector: Inspector}
+  customer_display: "Home {house}"
+# Measured series for the charts (GET /v1/platform/houses/{house}/series, /transformer/series, /v1/customer/series)
+series:
+  hours_default: 48
+  hours_max: 336
+  voltage_band_v: [207, 253]        # EN 50160: 230 V -10 % / +10 %
+  house_channels: {main: p, check: meter2, voltage: v, pv: pv, soc: soc}     # the contract's channel names
+  phases: [L1, L2, L3]
+  boundary_channels: {loading: loading, voltage: v}
+  loading_fraction_to_pct: 100       # the store serves the transformer loading as a fraction of its rating
+  w_to_kw: 0.001
+# The customer space: facts from THEIR OWN readings, in plain words. Thresholds are measured here, not in code.
+customer:
+  messages_max: 100
+  request_text_max: 1000
+  request_subject_max: 120
+  comment_max: 500
+  evening_hours: [18, 22]            # the evening peak, in the hours of the meter's own clock
+  home_hours: 24
+  equipment_max: 30
+  equipment_kinds: [water_heater, air_conditioner, heater, fridge, washing_machine, dishwasher, oven, ev_charger, pump, lighting, tv_computer, solar_pv, battery, other]
+  percent: 100                       # share -> percent in the sentences
+  seconds_per_hour: 3600
+  # the price of a kWh the panels saved: the same ASSUMPTION as configs/value.yaml (not STEG's tranche tariff)
+  tariff_tnd_per_kwh: 0.30
+  advice:
+    evening_share_high: 0.40         # above this share of the day's use in the evening, suggest moving some of it
+    pv_self_use_low: 0.50            # below this share of the PV output used at home, suggest using more of it
+    battery_swing_low: 0.20          # a battery whose charge moves less than this over the day is barely used
+    text:
+      load_shift: "{share_pct} % of what you used in the last {hours} hours was between {from_h}:00 and {to_h}:00, when the whole neighbourhood draws most. Running the washing machine or the water heater earlier in the day or later at night eases the network and can lower your bill."
+      pv_self_use: "Your solar panels produced {pv_kwh} kWh in the last {hours} hours and {export_kwh} kWh of it left your home unused ({used_pct} % was used at home). Moving flexible uses to the sunny hours keeps more of it for you."
+      battery: "Your battery charge moved only {swing_pct} points in the last {hours} hours. Letting it fill from the sun and serve the evening would use your own solar energy when it is worth most."
+  plain:
+    # keyed by the cause family the agent supports; `outage` has its own words
+    by_family:
+      asset: {title: "A problem with your own equipment", what_happened: "Your readings suggest something is wrong with your own solar panels, battery or inverter. Your electricity supply itself is fine.", what_to_do: "Check the equipment's display or app and have it inspected if the problem continues."}
+      measurement: {title: "Your meter readings looked odd", what_happened: "Some readings from your meter looked unusual. This is most likely a reading problem, not a fault in your home.", what_to_do: "Nothing is needed from you. STEG is checking the meter data."}
+      grid: {title: "A problem on the network", what_happened: "The readings suggest a disturbance on the electricity network that serves your street.", what_to_do: "Nothing is needed from you. STEG is looking into it."}
+      benign: {title: "A change in how you use electricity", what_happened: "Your use changed in a way that looks normal, for example a new appliance or the sun coming and going.", what_to_do: "Nothing is needed. Tell us below if this was not you."}
+      model: {title: "A reading we could not explain", what_happened: "The system saw something unusual in your readings and could not yet explain it.", what_to_do: "Nothing is needed from you for now."}
+    by_kind:
+      outage: {title: "A power cut", what_happened: "Your readings show that the supply to your home was interrupted.", what_to_do: "Keep your appliances unplugged if the power is back unexpectedly. STEG has been told."}
+    undecided: {title: "We are looking at your readings", what_happened: "The system saw something unusual in your readings and is still checking what it is.", what_to_do: "Nothing is needed from you yet."}
+    closed_unresolved: {title: "Checked: no single cause confirmed", what_happened: "The system checked an unusual reading from your home. No single cause was confirmed; the causes it kept and ruled out are listed below.", what_to_do: "Nothing is needed from you. Tell us below if something changed in your home at that time."}
+  who_decides:
+    person: "A STEG operator decides what to do."
+    ai: "The system handled this on its own, with steps that can be undone."
+    none: "No action is needed."
+
+ports:
+  - port: detector_source
+    title: Detector verdicts (the ML model on each node)
+    owner: ML teammate
+    setting: replay_url
+    env: EM_REPLAY_URL
+    contract: "VerdictV1 + ExplanationArtifact -> POST /v1/verdicts, POST /v1/attributions"
+    probe: /readyz
+    plug_in: "Their producer posts to the agent's /v1/verdicts with the detector key. Until then: our replay service runs their detector unchanged on their data."
+  - port: node_context
+    title: Node context (grid graph, Neo4j)
+    owner: GraphRAG / backbone teammate
+    setting: node_context_url
+    fallback: feeder_url
+    env: EM_NODE_CONTEXT_URL
+    contract: "NodeContext 2.4.0 -> GET /v1/nodes/{id}/context"
+    probe: /readyz
+    plug_in: "Serve GET /v1/nodes/{id}/context; pass contracts/conformance/test_node_context_service.py."
+  - port: measurements_and_laws
+    title: Measurement store and physical-law engine
+    owner: backbone teammate (store) / us (laws)
+    setting: physics_url
+    fallback: feeder_url
+    env: EM_PHYSICS_URL
+    contract: "MeasurementBatch (POST /v1/measurements:query), LawRequest -> LawReport (POST /v1/laws/evaluate)"
+    probe: /readyz
+    plug_in: "The store serves POST /v1/measurements:query (conformance/test_measurement_service.py); our law engine reads it when EMS_MEASUREMENTS_URL is set."
+  - port: checks
+    title: Feeder checks, evidence, simulation
+    owner: us
+    setting: feeder_url
+    env: EM_FEEDER_URL
+    contract: "CheckRequest -> CheckResult, EvidenceRequest, SimulationRequest"
+    probe: /readyz
+    plug_in: "Ours; reads the store and the node context through their URLs."
+  - port: cases
+    title: Reviewed cases (Qdrant retrieval)
+    owner: GraphRAG / backbone teammate
+    setting: cases_url
+    env: EM_CASES_URL
+    contract: "CaseQuery -> EvidenceCertificate"
+    probe: /healthz
+    plug_in: "Serve POST /v1/cases:query; pass conformance/test_grid_and_retrieval_service.py."
+  - port: approvals
+    title: Approval service (human decisions)
+    owner: us
+    setting: approvals_url
+    env: EM_APPROVALS_URL
+    contract: "ApprovalRecord, ResumeRequest"
+    probe: /healthz
+    plug_in: "Ours; operators authenticate with their own key."
+  - port: policy
+    title: Policy (who may do what)
+    owner: governance (policy file now, OPA later)
+    setting: policy_url
+    env: EM_POLICY_URL
+    contract: "PolicyRequest -> PolicyDecision"
+    probe: /healthz
+    plug_in: "Unset = the versioned policy file configs/policy.yaml; set it to an OPA gateway that answers PolicyDecision."
+  - port: executor
+    title: Executor (applies allowed actions)
+    owner: governance
+    setting: executor_url
+    env: EM_EXECUTOR_URL
+    contract: "ExecutionRequest -> ExecutionState"
+    probe: /healthz
+    plug_in: "Unset = the agent's sandbox executor (reversible data actions only)."
+  - port: llm
+    title: Language model (orders checks, writes explanations)
+    owner: us (Groq)
+    setting: groq_api_key
+    env: GROQ_API_KEY, EM_LLM_ENABLED
+    contract: "structured outputs only; every explanation passes the claim checker"
+    probe: null
+    plug_in: "Set GROQ_API_KEY in agent/.env; EM_LLM_ENABLED=true."

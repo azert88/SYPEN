@@ -1,0 +1,12 @@
+# What the agent's model costs to run: declared inputs, each with its source and date. Never guessed: a value left
+# null is shown as "not set" on the platform. Read by benchmark/running_cost.py.
+model: openai/gpt-oss-120b
+limits:                          # Groq free tier, console.groq.com/docs/rate-limits, read 2026-11-26
+  requests_per_minute: 30
+  requests_per_day: 1000
+  tokens_per_minute: 8000
+  tokens_per_day: 200000
+price_per_mtok_in: null          # USD per million input tokens on a paid tier: to be given (groq.com/pricing did not
+price_per_mtok_out: null         # show it to our reader on 2026-11-26)
+price_source: null
+volumes_per_day: [10, 50, 200]   # investigations a day a site might need (the cost table's rows)

@@ -1,0 +1,56 @@
+150 features, data built in 9s (train 73,620 balanced rows, val 69,888, test 69,888)
+FA limit 1.058 / house-day (fixed at step 0) | 0 trials already done, running 40
+trial  0: val macro F1 0.6411 | FA/house-day 0.897 | 238 trees 61s
+trial  1: val macro F1 0.6324 | FA/house-day 1.048 | 67 trees 32s
+trial  2: val macro F1 0.6255 | FA/house-day 1.170  (over the limit) | 281 trees 83s
+trial  3: val macro F1 0.6376 | FA/house-day 0.846 | 226 trees 67s
+trial  4: val macro F1 0.6290 | FA/house-day 1.089  (over the limit) | 382 trees 77s
+trial  5: val macro F1 0.6354 | FA/house-day 0.880 | 175 trees 90s
+trial  6: val macro F1 0.6348 | FA/house-day 1.173  (over the limit) | 164 trees 85s
+trial  7: val macro F1 0.6305 | FA/house-day 1.157  (over the limit) | 104 trees 55s
+trial  8: val macro F1 0.6297 | FA/house-day 1.098  (over the limit) | 738 trees 165s
+trial  9: val macro F1 0.6313 | FA/house-day 0.968 | 41 trees 25s
+trial 10: val macro F1 0.6222 | FA/house-day 0.949 | 103 trees 41s
+trial 11: val macro F1 0.6374 | FA/house-day 0.735 | 281 trees 81s
+trial 12: val macro F1 0.6402 | FA/house-day 0.915 | 98 trees 33s
+trial 13: val macro F1 0.6212 | FA/house-day 0.846 | 245 trees 60s
+trial 14: val macro F1 0.6312 | FA/house-day 1.066  (over the limit) | 148 trees 37s
+trial 15: val macro F1 0.6325 | FA/house-day 0.837 | 152 trees 58s
+trial 16: val macro F1 0.6381 | FA/house-day 0.889 | 88 trees 48s
+trial 17: val macro F1 0.6287 | FA/house-day 1.043 | 130 trees 38s
+trial 18: val macro F1 0.6209 | FA/house-day 0.986 | 210 trees 49s
+trial 19: val macro F1 0.6212 | FA/house-day 0.927 | 75 trees 26s
+trial 20: val macro F1 0.6207 | FA/house-day 0.827 | 274 trees 63s
+trial 21: val macro F1 0.6341 | FA/house-day 0.823 | 335 trees 67s
+trial 22: val macro F1 0.6256 | FA/house-day 0.966 | 77 trees 29s
+trial 23: val macro F1 0.6424 | FA/house-day 0.860 | 78 trees 30s
+trial 24: val macro F1 0.6411 | FA/house-day 0.831 | 74 trees 27s
+trial 25: val macro F1 0.6220 | FA/house-day 1.016 | 49 trees 22s
+trial 26: val macro F1 0.6303 | FA/house-day 0.896 | 75 trees 29s
+trial 27: val macro F1 0.6272 | FA/house-day 0.940 | 109 trees 38s
+trial 28: val macro F1 0.6276 | FA/house-day 0.841 | 80 trees 30s
+trial 29: val macro F1 0.6406 | FA/house-day 0.930 | 75 trees 28s
+trial 30: val macro F1 0.6297 | FA/house-day 0.817 | 78 trees 29s
+trial 31: val macro F1 0.6280 | FA/house-day 0.900 | 66 trees 26s
+trial 32: val macro F1 0.6251 | FA/house-day 0.879 | 133 trees 38s
+trial 33: val macro F1 0.6330 | FA/house-day 0.867 | 143 trees 40s
+trial 34: val macro F1 0.6354 | FA/house-day 0.831 | 98 trees 32s
+trial 35: val macro F1 0.6405 | FA/house-day 0.952 | 129 trees 34s
+trial 36: val macro F1 0.6360 | FA/house-day 0.985 | 316 trees 60s
+trial 37: val macro F1 0.6281 | FA/house-day 0.908 | 76 trees 25s
+trial 38: val macro F1 0.6416 | FA/house-day 1.001 | 62 trees 24s
+trial 39: val macro F1 0.6375 | FA/house-day 0.852 | 46 trees 23s
+
+40 trials, 34 feasible (FA <= 1.058)
+best feasible: trial 23 val macro F1 0.6424 FA 0.860
+params: {
+ "learning_rate": 0.09183086251219781,
+ "max_depth": 10,
+ "min_child_weight": 1.383489993683182,
+ "subsample": 0.8075008786827659,
+ "colsample_bytree": 0.6627694250473061,
+ "reg_lambda": 1.126016194425471,
+ "reg_alpha": 0.03616873802779666,
+ "gamma": 4.657975339412732
+}
+re-run of trial 23: val macro F1 0.6424 | FA 0.860 -> not retained: macro F1 -0.0154, FA/house-day 0.930 -> 0.860

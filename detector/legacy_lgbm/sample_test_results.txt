@@ -1,0 +1,58 @@
+EnergyMind detector - 200-row sample test (100 anomalies + 100 normal, random_state=0, from test split)
+
+Accuracy: 0.9850 (197/200)
+Macro  P/R/F1: 0.9903 / 0.9844 / 0.9871
+Weighted F1: 0.9849
+MCC: 0.9759   Cohen kappa: 0.9755
+
+Binary anomaly detection: TP=97 FN=3 FP=0 TN=100  precision=1.0000 recall=0.9700 F1=0.9848 specificity=1.0000
+
+Per-class report:
+                     precision    recall  f1-score   support
+
+             normal     0.9709    1.0000    0.9852       100
+measurement_problem     1.0000    0.9531    0.9760        64
+     physical_event     1.0000    1.0000    1.0000        36
+
+           accuracy                         0.9850       200
+          macro avg     0.9903    0.9844    0.9871       200
+       weighted avg     0.9854    0.9850    0.9849       200
+
+Confusion matrix (rows=true, cols=pred) order: normal, measurement_problem, physical_event
+[[100   0   0]
+ [  3  61   0]
+ [  0   0  36]]
+
+Per anomaly type:
+                          n  correct  accuracy
+true_type                                     
+localized_grid_outage     6        6    1.0000
+meter_bias               25       25    1.0000
+meter_drift              31       28    0.9032
+meter_dropout             4        4    1.0000
+meter_frozen              4        4    1.0000
+normal                  100      100    1.0000
+pv_partial_shading        3        3    1.0000
+sustained_undervoltage   16       16    1.0000
+transformer_overload     11       11    1.0000
+
+Crosstab true_type x label:
+label                   measurement_problem  normal  physical_event
+true_type                                                          
+localized_grid_outage                     0       0               6
+meter_bias                               25       0               0
+meter_drift                              28       3               0
+meter_dropout                             4       0               0
+meter_frozen                              4       0               0
+normal                                    0     100               0
+pv_partial_shading                        0       0               3
+sustained_undervoltage                    0       0              16
+transformer_overload                      0       0              11
+
+Misclassified rows:
+          timestamp house_id   true_type  p_normal  p_measurement  p_physical  label
+2018-12-20 06:45:00 house_10 meter_drift    0.9988         0.0012         0.0 normal
+2018-12-03 08:45:00 house_03 meter_drift    0.9926         0.0074         0.0 normal
+2018-12-17 17:30:00 house_08 meter_drift    0.9976         0.0024         0.0 normal
+
+Note: sample is 50% anomalies; real test set is 2.3% anomalies, so use models/test_report.txt for full-set metrics.

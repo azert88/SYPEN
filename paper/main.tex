@@ -1,0 +1,305 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125em X}}
+
+\begin{document}
+
+\title{EnergyMind: A Trust Layer Between Anomaly Detection and Automated Action on Smart-Metered Low-Voltage Feeders, and What Iterating on It Taught Us}
+
+% ---- placeholders: the team fills in names, affiliations and e-mails ------------------------------------------
+\author{
+\IEEEauthorblockN{[Author 1], [Author 2], [Author 3], [Author 4]}
+\IEEEauthorblockA{\textit{[Team name]}\\
+\textit{[Affiliation, city, Tunisia]}\\
+\textit{[e-mail addresses]}}
+}
+
+\maketitle
+
+\begin{abstract}
+A smart-meter anomaly detector cannot simply be believed: when it is, it repairs readings it should have left alone; when it is ignored, its alarms are wasted. We present EnergyMind, a trust layer that stands between a detector and any automated action on a low-voltage feeder. A causal, leakage-audited XGBoost detector scores every house every 15 minutes. A large-language-model agent investigates each alarm by choosing tools over the grid graph, the readings, a physical-law engine and calibrated statistical checks, including the house's second meter. Cause probabilities move only through rules measured on labelled events, never through the model's text. A deny-by-default policy lets only reversible actions run alone, a person decides the rest, and every step enters a hash-chained audit log. We evaluate on a simulated Tunisian feeder (13 houses, 14 injected fault types, reported as 11) and report the iterations that led to the final system. On the harder final dataset, which adds normal events made to look like faults, the detector reaches macro F1 0.70 over 11 anomaly types, alarm precision 0.79 and alarm recall 0.84, yet alarms on 181 of 404 such hard negatives. The evidence layer made no wrong automatic repair in any of three settings, against 24 of 324 scenarios, 4 of 217 verdicts and 1 of 8 verdicts for a baseline that acts on the detector's label. The price is human workload: once hard negatives are included, automatic closing on the weighed evidence would be wrong in 38--43\,\% of closures, so no case closes on it alone. All results are on simulated data.
+\end{abstract}
+
+\begin{IEEEkeywords}
+smart meters, anomaly detection, explainability, LLM agents, human-AI escalation, low-voltage grids
+\end{IEEEkeywords}
+
+\section{Introduction}
+Low-voltage feeders in Tunisia, as elsewhere, are being instrumented with smart meters, and with them comes a stream of alarms: frozen or dropped-out meters, drifting or biased readings, tampering, but also real outages, undervoltage and transformer overload. An automatic response to an alarm is only as good as the alarm. Parasuraman and Riley's distinction between misuse (over-reliance) and disuse (neglect, often caused by false alarms) \cite{parasuraman1997humans} describes exactly the two ways a detector's flag can be mishandled: believed alone, it repairs data that was telling the truth; ignored, it is worth nothing.
+
+This paper describes the system we built for the TSYP14 EnergyMind Tunisia challenge, and the path that led to it. The one sentence we keep returning to is: \emph{the model proposes, the evidence confirms, people decide what matters.} The detector's answer is neither ignored nor believed alone: it is the first thing the agent tests.
+
+We see two gaps. First, a detector evaluated only on injected faults and clean data says little about the false alarms that matter in operation, which come from normal events that look like faults. Second, the work on LLM agents for diagnosis that we build on, such as cloud root-cause analysis \cite{wang2024rcagent,riddell2026stalled}, concentrates on accuracy and on the agent's reasoning, while the question that decides whether a utility can use an agent---what may it do without a person, and why?---is left to the deployment.
+
+We ask four research questions:
+\begin{itemize}
+\item \textbf{RQ1} How well does a causal, leakage-audited detector find 14 injected fault types (reported as 11) on held-out blocks, and what did our model and dataset iterations change?
+\item \textbf{RQ2} Does an evidence-gated LLM agent cut wrong automatic repairs compared with acting on the detector's label?
+\item \textbf{RQ3} Can the weighed evidence close cases automatically, and what happens once hard negatives are in the data?
+\item \textbf{RQ4} What does the safety cost, in human workload, latency and tokens?
+\end{itemize}
+Our contributions are: (i) a system, from a streaming detector to an auditable decision, in which the model never sets the status of a cause (Section~\ref{sec:system}); (ii) a dataset construction with hard negatives and a second meter (Section~\ref{sec:data}); (iii) a measured evidence-weighing method with a calibrated limit on automatic closing (Section~\ref{sec:invest}); and (iv) an account of what went wrong and what each measurement changed (Section~\ref{sec:history}). Everything is measured on a simulated feeder; we do not claim field performance.
+
+\section{Related Work and Problem Definition}
+\textbf{Smart-meter analytics.} Wang et al.\ review the applications of smart-meter data, anomaly detection among them \cite{wang2019review}. We treat the detector as one component whose verdicts must be tested.
+
+\textbf{Explainability.} SHAP \cite{lundberg2017shap} attributes a prediction to features and is exact for tree ensembles such as XGBoost \cite{chen2016xgboost}; LIME \cite{ribeiro2016lime} fits a local surrogate. We use both and report how far they agree (Section~\ref{sec:detect}).
+
+\textbf{LLM agents with tools.} ReAct interleaves reasoning with actions \cite{yao2023react}. RCAgent applies a tool-augmented agent to cloud root-cause analysis in an industrial setting \cite{wang2024rcagent}. Riddell et al.\ study where such agents go wrong, building a taxonomy of 16 reasoning failures for cloud root-cause analysis and finding that failures such as anchoring bias and not updating beliefs go with lower correctness \cite{riddell2026stalled}. We take this as a reason not to let the model move a cause's status: in our design the agent chooses what to look at, and measured rules decide what the answer means.
+
+\textbf{Sequential diagnosis.} Choosing the next test by its expected information goes back to decision-analytic diagnosis \cite{kalagnanam1988comparison} and Bayesian sequential change diagnosis \cite{dayanik2007bayesian}. Our weighing (Section~\ref{sec:invest}) uses the same idea with likelihoods counted on labelled events.
+
+\textbf{Problem definition.} At each 15-minute step the detector gives every house a verdict: a label, a probability for each fault type (14 in the model, 11 reported) and for \emph{normal}, and SHAP reasons. A verdict that is not normal opens a case. For a case the system must produce a \emph{proposal}: the causes still open and those ruled out, each with the evidence that moved it, and a set of actions. Each action has an \emph{authority}: automatic, or a person. The objectives are, in order: no wrong automatic action; the true cause never ruled out; as few cases sent to a person as the first two allow; and an audit trail of every step.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_architecture.pdf}
+\caption{The system. A case travels left to right; the audit log records every turn, tool call, rule and decision. Only reversible actions are automatic; the policy decides each action and a person decides what the policy does not release.}
+\label{fig:arch}
+\end{figure*}
+
+\section{System Overview}\label{sec:system}
+Fig.~\ref{fig:arch} shows the five stages. A \emph{feeder clock} replays the readings as a live stream, scoring one 15-minute step at a time, grouping alarms into one case per event and posting one case at a time until it settles. The \emph{detector} scores every house at every step. The \emph{agent} investigates one case at a time. The \emph{policy} and a \emph{person} decide actions. Approved cases become sealed \emph{cards} (Section~\ref{sec:invest}) that later investigations retrieve as hints, never as evidence; raw readings never leave the site.
+
+Seven invariants hold across the agent and keep it auditable. (1) One checkpointed model turn per step, with tools the only way to act. (2) A cause's status moves only through rules measured on labelled events. (3) The case file is re-rendered each turn from the evidence. (4) The agent must end with a forced final proposal. (5) A claim checker verifies that every number and identifier in the explanation appears in the evidence. (6) The policy is versioned and deny-by-default. (7) The audit log is hash-chained.
+
+The agent is \texttt{gpt-oss-120b} \cite{openai2025gptoss} served by Groq on its free tier. The grid graph is held in Neo4j and reviewed cases in Qdrant.
+
+\section{Data and Anomaly Simulation}\label{sec:data}
+\textbf{Feeder.} The feeder is a SimBench rural low-voltage grid \cite{meinecke2020simbench} adapted to Tunisia: 13 houses behind one 160\,kVA transformer, with four houses carrying rooftop PV and a battery. We use the year 2018 at 15-minute resolution (35\,040 steps per house).
+
+\textbf{Eleven anomaly types.} Injected faults are physical events run through a power flow (grid outage, sustained undervoltage, transformer overload, battery charge and discharge failure, PV partial shading) and faults of the measurement chain (frozen meter, dropout, and \emph{meter fault}, which covers drift, noise, current bias and a voltage-sensor fault), plus two kinds of tampering (under-reporting and replay of earlier readings): 11 types in all (Section~\ref{sec:detect}). The first version of the dataset that we used for the benchmark (v3) holds 492 events.
+
+\textbf{Splits.} The year is cut into 26 blocks of 14 days, assigned to train, validation or test \emph{before} injection, and every event lies inside one block. Four blocks are test: 728 house-days, 69\,888 house-steps. Features need the previous 28 days of each house, so the readings are not cut by split; labels say which rows belong to which split.
+
+\textbf{Hard negatives and extra sensors (v4).} The final dataset (v4) adds, to the injected faults (544), 454 \emph{hard negatives}: normal events made to look like faults, such as a cloud passing over PV, a voltage dip within limits, a heavy-load day, an overload transient, planned communications maintenance, a meter exchange, holiday absence and a new appliance. It also gives every house a second, independent meter and every PV house a roof sensor. These two additions change the problem: a false alarm is now measurable, and the agent has evidence that a real event moves both meters while a fault of the main meter moves only one.
+
+\textbf{Jury testbed.} For inspection by others we also cut a test feeder from the v4 test blocks only, with the 28 days of history before each, tiered easy, medium and hard, with 8 scenarios at least 4.5 days apart, so a demonstration meets one problem at a time; between them, background faults are replaced by the dataset's clean rows where it has a clean copy, and real grid events and faults on PV houses stay, marked in the answer key. Readings and answer key sit in separate PostgreSQL schemas, and only the inspection service's database role can read the key, so the truth firewall that the agent's tests guard is also enforced by the database. We report no detector score on it.
+
+\section{Detection and Explainability}\label{sec:detect}
+\textbf{Model.} The detector is an XGBoost classifier over 15 classes (normal plus the injected anomaly classes) using 148 features computed causally from raw meter, transformer and reference readings, with per-type thresholds and a review band near them. Features use 28 days of history (2\,688 steps), and a test pins that scoring a window with this history gives exactly the scores of scoring the whole year, which is what makes a live stream possible.
+
+\textbf{Meter fault.} A meter whose reading is off shows one physical symptom and calls for one action, recalibrate the meter, so drift, noise, current bias and a voltage-sensor fault are one anomaly type, \emph{meter fault}: precision 0.63, recall 0.58, F1 0.60, and 24 of its 24 events found. Macro F1 over the 11 types is 0.701.
+
+\textbf{Leakage audit.} Each feature is tested alone against the normal rows for each type; a pair with AUC $\ge 0.99$ is flagged and is \emph{expected} if the type is defined by that signal (an outage and zero voltage, a frozen meter and repeated values, a replay and readings identical to 24\,h earlier) and \emph{suspect} otherwise. The final audit has no suspect feature. On the earlier model, the audit led us to remove twelve (type, feature) pairs that used information only the simulator has, such as the exact appliance sum or an apparent-power check broken by the injection, and replace them with references built from the house's own history (Section~\ref{sec:history}).
+
+\textbf{Explanations.} On the earlier model, SHAP contributions plus the bias add up to the model output (largest probability difference $4.2\times10^{-7}$ on 300 test rows). The reasons are physically sensible: for a frozen meter the top feature is the length of the run of repeated values, for a replay the match with the readings 24\,h earlier, for an outage the grid-availability flag. LIME agrees only partly: on the earlier model its top five features overlapped SHAP's in 2.2 of 5 on average and named the same first feature in 50\,\% of rows. We therefore use SHAP as the explanation attached to a verdict and do not treat LIME as a second confirmation.
+
+\section{Investigation and Escalation}\label{sec:invest}
+\textbf{Leads, tools, checks.} A verdict opens a case. The detector's suspected fault is given to the agent as a \emph{lead}, with the check that tests it (a frozen or dropped-out meter with \texttt{frozen\_run}, a replay with \texttt{replay\_match}, noise with \texttt{noise\_level}, phase imbalance with \texttt{phase\_balance}). A lead is never evidence. Each turn the model reads the case file and calls a typed tool: grid graph, readings, physical laws, checks, a what-if simulation, reviewed past cases, the SHAP explanation, a note, or the final submission. There are 10 calibrated checks, one of them \texttt{check\_meter\_agreement}, which compares the main meter with the second one, a calendar check, \texttt{maintenance\_window}, that says whether work was planned on the house's link (it supports no fault and eliminates nothing: on the test blocks it fired on 34 of 34 communications-maintenance windows and none of 543 fault events), and a law engine with 18 physical laws whose tolerances are learned on a clean view of the data. Check thresholds are learned at a 1\,\% false-positive rate on clean windows.
+
+\textbf{Weighing.} Each case carries a probability over causes, started from the detector's own per-cause probabilities. After a check or law returns outcome $o$, each cause $s$ is reweighted (Eq.~(\ref{eq:update})) by how often that outcome was \emph{measured} under that cause on labelled events:
+\begin{equation}
+p'(s)\;\propto\;p(s)\,\frac{n(o,s)+\alpha}{N(s)+\alpha\,|O|},
+\label{eq:update}
+\end{equation}
+where $n(o,s)$ counts outcome $o$ under cause $s$, $N(s)$ is the total for $s$, $|O|$ the number of outcomes and $\alpha{=}1$ a Laplace smoothing. ``Cannot tell'' is an outcome like any other. The agent is told which check has the largest expected reduction in entropy, in the spirit of \cite{kalagnanam1988comparison}. The counts come from 1\,609 labelled events of the v4 study. A cause that a measured rule eliminates stays at zero; a probability never revives it.
+
+\textbf{Second meter.} Table~\ref{tab:second} shows why the second meter matters. On labelled v4 windows it disagreed with the main meter on 14 of 18 definite tampering windows and 23 of 25 frozen or dropped-out windows, and never under 48 outages; it also disagreed on 33 of 339 definite no-fault windows. It therefore \emph{weighs} the evidence and rules out only an outage.
+
+\begin{table}[t]
+\caption{Second meter versus main meter, v4 labelled windows (definite answers only); share = share of windows where the meters disagree}
+\label{tab:second}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Window type & Disagree & Agree & Share \\
+\midrule
+Tampering & 14 & 4 & 78\,\% \\
+Frozen or dropped-out meter & 23 & 2 & 92\,\% \\
+Outage & 0 & 48 & 0\,\% \\
+No fault (incl. hard negatives) & 33 & 306 & 10\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Claim checker and policy.} The explanation must pass the claim checker (one repair turn, else a template). A check that cannot decide is reported with its own reason (for example, the reading moved too little for the check to see) and counts neither for nor against a cause; when the model is unavailable, the template still states every law and check already run, so an open case keeps its evidence. A recommended action is kept only if the evidence allows it and may only be \emph{more} cautious. The policy (version \texttt{policy-1.5}) is deny-by-default with a per-action authority and minimum confidence; only reversible actions are automatic, for example flagging a sample while keeping its raw value. Its choices are pinned per case. Version 1.5 adds six actions that need a person (dispatch a crew, notify customers, billing review, security check, relief plan, remote meter restart); a proposal carries up to four of them, ranked by a value computed only from the case's own evidence and stated assumptions (tariff, crew cost), or marked not computable. Those money parameters are placeholders, not utility figures, and we report no saving.
+
+\textbf{Escalation.} Table~\ref{tab:escalate} is the escalation logic.
+
+\begin{table}[t]
+\caption{Who decides what}
+\label{tab:escalate}
+\centering
+\small
+\begin{tabular}{p{4.3cm}p{3.3cm}}
+\toprule
+Situation & Decided by \\
+\midrule
+One meter-fault family left, confirmed by the check that tests the model's suspect & Agent: reversible flag, case closes \\
+The check contradicts the model's suspect & Person \\
+A physical cause remains (outage, overload, voltage event, equipment) & Person: flag and inspection \\
+Falsified reporting suspected, or several families still open & Person \\
+Changing the asset (recalibration) & Person \\
+No model, quota spent, deadline & Person: flag and inspection (safe minimum) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Inspection, truth firewall and sharing.} An approved inspection is answered by a simulated inspector that returns what is really wrong with the house in the case's window. It is the only service that reads the labels; the agent never calls it, the agent's conclusion is in the audit log before the ticket opens, and a test guards this. A case confirmed by a check or by an inspection may become a card, described next; later investigations retrieve cards as hints, never as proof.
+
+\textbf{Sealed case cards.} A case becomes a card only when a client or a STEG operator approves it; a detector verdict alone never does. The card holds the lesson (equipment class, verified cause, the checks that ruled out a rival, a coarsened signature) and no house, time or series. The signature is generalised until at least $k{=}3$ houses or sites could match it, or the card is refused. The card is signed (Ed25519) and sealed (AES-256-GCM) with the data key wrapped per recipient (X25519), and is stored in PostgreSQL with a hash-chained ledger that the database refuses to update or delete. A reader receives a card only if it is a recipient, the card decrypts, the signature holds and its hash is the ledger's; otherwise no card is returned and the technical manager is alerted. This makes ``a person decides'' the rule for what leaves a site. The scheme is tamper-evident, not tamper-proof, and the peer sites' keys are generated on one machine, so no card has crossed a network.
+
+\textbf{Privacy model.} Readings reveal when people are home, so what a site shares is a verified lesson and never a reading: house identities, raw series, operator decisions and the agent's audit trail stay on the site that produced them. Four layers protect a lesson. It exists only after a person approves it. It carries a class, a cause, the checks that ruled out a rival, a coarsened signature and a quarter, and a validator refuses any field that could name a house. It is generalised until $k{\ge}3$ houses or sites could match it, or it is refused. It is signed, sealed and appended to a ledger the database cannot edit. Around the cards, access is by role: a customer's key is bound to one house; the answer key of the testbed sits in a database schema that only the inspection service's role can read, so the agent cannot reach it even by mistake; the vault's role cannot update or delete a ledger row. Anything unexpected, an unauthorized read, a changed card or a broken chain, returns no card and raises an alert for the technical manager. Two limits are stated: $k{=}3$ is counted over the 13 houses this site knows, so it is not anonymity in the world, and the case file reaches a hosted language model, so a deployment that cannot send readings off site needs a model on its own premises.
+
+\section{Iteration History}\label{sec:history}
+The numbers in Section~\ref{sec:results} are the last of a series, and the series is part of the result. Table~\ref{tab:history} lists the steps; each is stated with what it measured and what it changed.
+
+\begin{table*}[t]
+\caption{What we tried, what we measured, and what it changed}
+\label{tab:history}
+\centering
+\small
+\begin{tabular}{p{0.2cm}p{4.0cm}p{6.2cm}p{5.6cm}}
+\toprule
+\# & Tried & Measured & Changed \\
+\midrule
+1 & 3-class LightGBM (86 features) on the first injected dataset & Macro F1 0.99 on a natural split with 2.29\,\% anomalies & A near-perfect score suggested the task was easy; the team moved to a 14-type dataset with a 14-day block split (v3) \\
+2 & Six supervised and three unsupervised models on v3 & Supervised models: alarm F1 0.66--0.69, 0.15--0.47 false alarms per house-day. Unsupervised: F1 0.29--0.51, 0.38--3.73 & Unsupervised baselines not used further; tree ensembles are close, XGBoost kept \\
+3 & Leakage audit of the v3 features & Twelve (type, feature) pairs used simulator-only information & Removed, replaced by references from each house's own history; the audit became a gate on loading a model \\
+4 & Agent with rules only, on a stand-in detector (324 scenarios) & 24 wrong automatic repairs without the evidence layer, 0 with it & Evidence layer kept; the LLM loop was added on top \\
+5 & First live runs of the LLM agent on v3 & Failures that were ours: no time mount (the agent read live time, the data was 2018), one-step check windows, an optional artifact counted as a failure, every flagged step posted (quota gone) & Time mount, six-step check windows, event grouping and one case at a time \\
+6 & Weighing the evidence on v3 & 21 closures at a 0.99 threshold, none wrong (191 held-out events) & A rule to close automatically at 0.99 \\
+7 & Dataset v4: hard negatives, second meter, roof sensor; improved XGBoost & Detector macro F1 0.73 $\rightarrow$ 0.67; the same weighing closes wrongly 6 of 14 at 0.99 & No threshold keeps wrong closures within 10\,\%: nothing closes on the weighing; the rules that ruled causes out were re-audited \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Two points deserve emphasis. First, step 7 is not a regression. v3 and v4 are different datasets, and the detector and the evidence were both re-measured on the harder one; macro F1 falls from 0.73 to 0.67, but alarm recall rises from 0.52 to 0.84, so the same detector is being asked a different and fairer question. We do not report the v3 model on v4 data, so we cannot apportion the change between model and data. Second, the step that mattered most was not a modelling step: a close threshold measured on a dataset without hard negatives looked safe (21 closures, none wrong) and would have closed wrongly about four times in ten on the dataset with them.
+
+\section{Results}\label{sec:results}
+All detector numbers are from the platform's own streaming runtime on the four test blocks, with labels opened only after every step was scored.
+
+\subsection{RQ1: Detection}
+\textbf{Model comparison (v3).} Fig.~\ref{fig:bench} compares nine models. Five of the six supervised models lie within 0.02 alarm F1 of each other (0.67--0.69) with 0.15--0.25 false alarms per house-day, extra trees is slightly worse (0.66, 0.47), and the unsupervised baselines are far behind in either F1 or false alarms: the statistical baseline and Isolation Forest raise 2.87 and 3.73 false alarms per house-day, the one-class SVM 0.38 at F1 0.51. We kept XGBoost, and the reason is not accuracy: random forest has the highest alarm F1 (0.69 against 0.68). XGBoost's alarms are the most precise of the six (0.98) and it raises 0.16 false alarms per house-day, against 0.23 for random forest and 0.47 for extra trees. LightGBM, at 0.15, is equivalent, and we do not claim XGBoost beats it. XGBoost's trees give exact SHAP values for every alarm, its weights load from a JSON file with no pickle at run time, and missing readings need no imputation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_benchmark.pdf}
+\caption{Nine models on the v3 test blocks. Hatched orange bars are unsupervised models; blue bars are supervised.}
+\label{fig:bench}
+\end{figure}
+
+\textbf{v3 and v4.} Fig.~\ref{fig:v3v4} compares the two datasets on the same four test blocks and 13 houses. On v4 the detector reaches macro F1 0.70 over the 11 anomaly types, alarm precision 0.79, alarm recall 0.84 (alarm F1 0.82), and finds 89\,\% of events, but event precision is 0.47 and it raises 0.89 false alarms per house-day, against 0.14 on v3. (For a like-for-like comparison with v3, which was scored class by class, v4 gives macro F1 0.67 against 0.73 for v3; the figure 0.93 that appears in the v3 report is taken over the types the model detects only.)
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_v3_v4.pdf}
+\caption{The detector on the same test blocks, v3 versus v4. v4 adds hard negatives, a second meter and a roof sensor, and uses a different model.}
+\label{fig:v3v4}
+\end{figure}
+
+\textbf{Per type.} Fig.~\ref{fig:pertype} gives precision, recall and F1 for each of the 11 reported types on v4. Grid outage (1.00) and replay (0.99) are solved. The weak types are battery discharge failure (F1 0.20), a frozen meter (0.49) and, taken together, meter fault (0.60).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_pertype.pdf}
+\caption{v4 test: F1 per reported type (bars, 11 types), with precision and recall.}
+\label{fig:pertype}
+\end{figure}
+
+\textbf{Hard negatives.} The detector alarms on 181 of the 404 hard-negative windows (45\,\%). The share depends strongly on the kind (Table~\ref{tab:hn}): it alarms on 57 of 65 voltage dips that are within limits, but on only 17 of 96 cloud passages. A dip within limits is physically close to a real undervoltage, which may be why it is alarmed on most often. These are the alarms the trust layer exists to examine.
+
+\begin{table}[t]
+\caption{v4 test: hard-negative windows and alarms by kind}
+\label{tab:hn}
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Kind & Windows & Alarmed \\
+\midrule
+Voltage dip within limits & 65 & 57 \\
+Voltage transient & 91 & 33 \\
+Overload transient & 65 & 33 \\
+Heavy-load day & 65 & 23 \\
+Cloud passage & 96 & 17 \\
+Communications maintenance & 6 & 5 \\
+Appliance failure, meter exchange & 8 & 8 \\
+New appliance, holiday absence & 8 & 5 \\
+\midrule
+All & 404 & 181 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: Does the evidence layer reduce wrong repairs?}
+Table~\ref{tab:agent} compares a baseline that acts on the detector's label with the agent, in three settings of increasing realism. In none did the agent make a wrong automatic repair, while the baseline made 24 of 324 scenarios, 4 on 217 verdicts, and 1 on 8 verdicts. In the v3 run with the LLM, the true cause was kept open in every investigated event and never ruled out; it was backed by evidence in two of the three real events (67\,\%). The comparison on v3 covers five events, so we report it as a case study, not as a rate. The units differ between rows (the baseline acts on every flagged verdict, the agent investigates one house per event), which is why event counts differ.
+
+\begin{table}[t]
+\caption{Wrong automatic repairs: a baseline that acts on the detector's label versus the agent. Units are the scenarios or verdicts the baseline acted on, and the cases the agent handled.}
+\label{tab:agent}
+\centering
+\small
+\begin{tabular}{p{3.5cm}rrr}
+\toprule
+Setting & Units & Base & Agent \\
+\midrule
+Stand-in detector, injected scenarios, rules only & 324 / 324 & 24 & 0 \\
+First injected dataset, detector unchanged, LLM off & 217 / 72 & 4 & 0 \\
+v3, detector unchanged, LLM agent & 8 / 5 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ3: Can the weighed evidence close cases?}
+Fig.~\ref{fig:calib} is the measured answer. A case would close automatically when one meter or data fault reaches a confidence threshold and the evidence raised it above the detector's own start. We measured this on held-out events (415 events; 270 were not flagged by the detector and are skipped). From 0.80 to 0.97 the rule would close 16 events and 6 would be wrong (38\,\%); at 0.99 it would close 14 and 6 would be wrong (43\,\%), against a tolerated 10\,\%. The wrong closures are planned communications maintenance read as a dropped-out meter, and a cloud passage and a voltage-sensor fault read as replayed data. Even counting communications maintenance as a real dropout, 2 of 10 would be wrong. On v3 the same procedure had found a threshold of 0.99 with 21 closures and none wrong. On v4 no threshold passes, so none closes on the weighing alone, and the weighed estimate is shown to a person.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_calibration.pdf}
+\caption{v4 held-out events: closures the weighing would make at each threshold; labels give wrong closures over closures. From 0.80 to 0.97 the counts are identical.}
+\label{fig:calib}
+\end{figure}
+
+The one route to automatic closing that remains is a check that \emph{confirms the model's own suspect}: the reversible flag runs and the case closes.
+
+\subsection{RQ4: What does safety cost?}
+\textbf{Human workload.} On the stand-in scenarios the evidence layer sends 93.5\,\% of cases to a person, against 66.7\,\% without it (Table~\ref{tab:agent} setting 1). In a recorded live run on v3 (28 November), 5 cases settled, none closed by the agent alone, and all 5 went to a person: 3 because several families were still open, 2 because the diagnostics budget was spent. On v3 with the LLM, 4 of 5 events were concluded and 1 was not (the quota), and human load on real events was 67\,\%. This is the price in plain terms: on this data most cases end with a person, flagged and explained.
+
+\textbf{Tokens and latency.} An investigation costs a median of about 33\,000 model tokens and 8 calls. The free tier allows 200\,000 tokens a day, about five investigations a day. On v3, the median full investigation took 509\,s (95th percentile 616\,s), roughly 8.5 to 10 minutes. The recorded live run reported a median of 30\,s from alarm to the agent's decision; the two figures come from different runs and different case mixes and are not comparable. We did not benchmark detector scoring time separately; the agent's latency dominates.
+
+\section{Discussion}
+\textbf{The price of safety.} The evidence layer buys zero wrong automatic repairs in every setting we tested with a human workload that is high. We think that is the honest trade at this stage: on this data the checks' measured limits (for instance, a single transformer meter for 13 houses cannot separate a power-meter fault from a real load change) mean the layer often cannot tell, and says so, instead of guessing.
+
+\textbf{Why the second meter matters.} The most useful evidence on v4 is independent evidence. A real event moves both meters and a fault of the main meter moves one. This made the second meter's disagreement strong enough to rule an outage out (it never disagreed under 48 outages) while remaining uncertain enough, 33 disagreements on 339 no-fault windows, that it \emph{weighs} the other causes only.
+
+\textbf{Lessons.} (1) Measure the thing you will automate on data that contains its failure cases; our v3 threshold was safe on data without them. (2) Re-audit every rule that rules a cause out when the data changes; on v4, a frozen meter is no longer ruled out by a ``not frozen'' check, which was seen 21 times under a frozen meter. (3) Several of our early agent failures were plumbing: time, windows and quotas, not language.
+
+\textbf{Using it elsewhere.} The studies behind every rule are scripts. The tolerances, thresholds and rule tables describe this data and must be re-run on another feeder before they are reused. A different detector can be plugged in by writing a bundle with its feature code and a small predict module.
+
+\section{Limitations and Threats to Validity}
+\textbf{Simulated data.} All results are on a simulated feeder with faults injected by our generators. The calibration studies and the evaluation come from the same generator, held out by block; a different generator or real data could change every table. The inspector answers from the dataset's labels.
+
+\textbf{Scale.} One feeder and 13 houses; the agent comparison on v3 is five events, and the v3 and v4 comparison confounds dataset and model.
+
+\textbf{The model.} One LLM, one run per case, on a free tier; a case could end differently on another run. We did not study the agent's reasoning failures as in \cite{riddell2026stalled}.
+
+\textbf{Weak spots.} Battery discharge failure (F1 0.20), frozen meter (0.49), meter fault (0.60); 0.89 false alarms per house-day; alarms on 181 of 404 hard negatives.
+
+\textbf{Replay.} The live range replays the same two test weeks, so a card from a simulated inspection comes from the dataset's answer key. Cards are hints, never evidence.
+
+\textbf{Sharing.} Sharing between sites is a documented design inside one site, not a deployment between sites. The PostgreSQL vault has been tested against an in-memory store but not yet run live, and the money figures behind the ranked actions are placeholders.
+
+\textbf{Credit.} The detector, its training and injection code and the datasets were built by the team's ML member; the platform runs that feature code unchanged and measures it with its own scripts.
+
+\section{Conclusion}
+A detector's alarm is a claim to be tested. EnergyMind tests it with the feeder's physics, a second meter and counts measured on labelled events, lets only reversible actions run alone, and hands the rest to a person with the evidence. On a simulated Tunisian feeder this made no wrong automatic repair in three settings, at the price of sending most cases to a person, and the iterations behind it show why the price cannot be negotiated away yet: a threshold that looked safe without hard negatives was wrong about four times in ten with them. Next steps are field data, a second feeder, and a study of the agent's reasoning failures.
+
+\section*{Acknowledgment}
+Prepared for the TSYP14 EnergyMind Tunisia challenge (PES and IES Tunisia). [Team to complete.]
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

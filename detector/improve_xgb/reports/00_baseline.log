@@ -1,0 +1,36 @@
+127 features, data built in 12s (train 73,620 balanced rows, val 69,888, test 69,888)
+feature set identical to v4's saved model (127 columns, same order)
+v4 as saved: val macro F1 0.6306 (v4 reported 0.6306) | FA/house-day 0.929 | hard-negative FA 0.133
+  seed 0: val macro F1 0.6306 | FA/house-day 0.929 | 91 trees | 73s
+  seed 1: val macro F1 0.6314 | FA/house-day 1.058 | 112 trees | 83s
+  seed 2: val macro F1 0.6285 | FA/house-day 1.049 | 88 trees | 64s
+reproduction (seed 0) vs saved v4: max |dP| = 5.96e-08
+seed spread of val macro F1 = 0.0029 -> noise margin eps
+seed range of val FA/house-day = 0.929 .. 1.058 -> FA limit 1.058
+
+per type, val F1 (v4 as saved):
+  localized_grid_outage        0.982
+  sustained_undervoltage       0.697
+  transformer_overload         0.898
+  battery_charge_failure       0.734
+  battery_discharge_failure    0.148
+  pv_partial_shading           0.410
+  meter_frozen                 0.471
+  meter_dropout                0.686
+  meter_drift                  0.369
+  meter_noise                  0.781
+  meter_bias_current           0.310
+  voltage_sensor_fault         0.866
+  falsified_under_report       0.564
+  falsified_replay             0.913
+
+SNR band   v4 recall   rule recall   events
+  <2           0.857       0.429   7
+  2-5          1.000       0.200   10
+  5-10         0.889       0.444   9
+  10-20        0.824       0.529   17
+  20-50        0.750       0.833   12
+  >50            nan         nan   0
+
+hard-negative FA per kind (val): {'hn_appliance_failure': 0.036, 'hn_cloud_passage': 0.015, 'hn_comms_maintenance': 0.472, 'hn_heavy_load_day': 0.017, 'hn_holiday_absence': 0.005, 'hn_meter_exchange': 0.157, 'hn_new_appliance': 0.0, 'hn_overload_transient': 0.99, 'hn_voltage_dip_ok': 0.432, 'hn_voltage_transient': 0.734}
+

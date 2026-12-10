@@ -1,0 +1,406 @@
+{
+ "hashes": {
+  "model/model.json": "9b845a31325547c034d49e97c1c761141f59e1d33cddbd38e5151c812a4447b5",
+  "model/model_config.json": "bc9463c52f5f337be8e457298f90d2053d671582a65aefa170666818b8f5f560"
+ },
+ "rows": 69888,
+ "pairs": [
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_min_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_max_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_1_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_2_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_3_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_zero",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "PF_min_phase",
+   "auc": 0.9999,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_lag96_absdiff",
+   "auc": 0.9984,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "grid_available",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_pu_minus_med96",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_pu_minus_med672",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_rel_trafo",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_rel_trafo_minus_med96",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_rel_trafo_minus_med672",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_1_rel_trafo",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_2_rel_trafo",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_3_rel_trafo",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_phase_rel_trafo_max",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_phase_rel_trafo_min",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "U_dev_vs_trafo_dev",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "inverter_status_code",
+   "auc": 1.0,
+   "positives_covered": 0.274,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "backup_mode_active",
+   "auc": 1.0,
+   "positives_covered": 0.274,
+   "verdict": "expected"
+  },
+  {
+   "label": "localized_grid_outage",
+   "feature": "transfer_switch_battery",
+   "auc": 1.0,
+   "positives_covered": 0.274,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "U_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "U_min_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "U_max_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "U_1_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "U_2_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "U_3_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "U_lag96_absdiff",
+   "auc": 0.9905,
+   "positives_covered": 0.974,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "U_pu_minus_med96",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "U_pu_minus_med672",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "transformer_U_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "sustained_undervoltage",
+   "feature": "transformer_U_dev_med96",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "U_pu_minus_med96",
+   "auc": 0.9989,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "transformer_loading_percent",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "transformer_U_pu",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "transformer_U_dev_med96",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "trafo_loading_minus_med96",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "trafo_loading_max_8",
+   "auc": 0.9976,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "transformer_P_kw",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "transformer_Q_kvar",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "group_P_kw",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "group_P_minus_med96",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "rest_of_group_kw",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "transformer_overload",
+   "feature": "rest_of_group_minus_med96",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "meter_frozen",
+   "feature": "meter_repeat_run",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "meter_frozen",
+   "feature": "U_repeat_run",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "meter_dropout",
+   "feature": "meter_missing",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "meter_dropout",
+   "feature": "meter_missing_run",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "meter_dropout",
+   "feature": "meter_n_missing_6h",
+   "auc": 0.9992,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "falsified_replay",
+   "feature": "meter_lag96_match",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "falsified_replay",
+   "feature": "meter_lag96_match_run",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "falsified_replay",
+   "feature": "meter_lag96_match_frac_24h",
+   "auc": 0.9981,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  },
+  {
+   "label": "falsified_replay",
+   "feature": "U_lag96_absdiff",
+   "auc": 1.0,
+   "positives_covered": 1.0,
+   "verdict": "expected"
+  }
+ ],
+ "suspect": 0,
+ "expected": 56,
+ "low_coverage": 0,
+ "ran_at": "2026-11-25T19:39:31+00:00",
+ "note": "the teammate's leakage_lib.audit on every validation-block step of the dataset's houses"
+}

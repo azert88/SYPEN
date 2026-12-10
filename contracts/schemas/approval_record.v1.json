@@ -1,0 +1,198 @@
+{
+  "$defs": {
+    "ActionScope": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "feeder_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feeder Id"
+        }
+      },
+      "required": [
+        "node_id"
+      ],
+      "title": "ActionScope",
+      "type": "object"
+    },
+    "ActionType": {
+      "description": "Mirror of configs/policy.yaml `actions`. policy.yaml is the source of truth.",
+      "enum": [
+        "flag_sample",
+        "advisory_estimate",
+        "quarantine_channel",
+        "request_inspection",
+        "recalibrate_meter",
+        "isolate_load",
+        "dispatch_crew",
+        "notify_customers",
+        "billing_review",
+        "security_check",
+        "relief_plan",
+        "remote_meter_restart"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "ProposedAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ActionType"
+        },
+        "scope": {
+          "$ref": "#/$defs/ActionScope"
+        },
+        "params": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "rationale": {
+          "maxLength": 500,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "action_hash": {
+          "description": "energymind_contracts.canonical.action_hash(...)",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Action Hash",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "scope",
+        "rationale",
+        "action_hash",
+        "expires_at"
+      ],
+      "title": "ProposedAction",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Written by the approval service when an authenticated operator decides.",
+  "properties": {
+    "approval_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "incident_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "incident_version": {
+      "minimum": 1,
+      "title": "Incident Version",
+      "type": "integer"
+    },
+    "action_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Action Hash",
+      "type": "string"
+    },
+    "decision": {
+      "pattern": "^(approved|rejected|overridden|more_evidence)$",
+      "title": "Decision",
+      "type": "string"
+    },
+    "operator_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Operator Id",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "title": "Reason",
+      "type": "string"
+    },
+    "override_action": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProposedAction"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "decided_at": {
+      "format": "date-time",
+      "title": "Decided At",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "approval_id",
+    "incident_id",
+    "incident_version",
+    "action_hash",
+    "decision",
+    "operator_id",
+    "decided_at",
+    "expires_at"
+  ],
+  "title": "ApprovalRecord",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/approval_record.json",
+  "x-contract-version": "2.7.0"
+}

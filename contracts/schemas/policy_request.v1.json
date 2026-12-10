@@ -1,0 +1,180 @@
+{
+  "$defs": {
+    "ActionType": {
+      "description": "Mirror of configs/policy.yaml `actions`. policy.yaml is the source of truth.",
+      "enum": [
+        "flag_sample",
+        "advisory_estimate",
+        "quarantine_channel",
+        "request_inspection",
+        "recalibrate_meter",
+        "isolate_load",
+        "dispatch_crew",
+        "notify_customers",
+        "billing_review",
+        "security_check",
+        "relief_plan",
+        "remote_meter_restart"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "POST /v1/policy/evaluate (Phase 2) or policy.route() adapter (Phase 1). One per action.",
+  "properties": {
+    "request_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "incident_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "incident_version": {
+      "minimum": 1,
+      "title": "Incident Version",
+      "type": "integer"
+    },
+    "evidence_version": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Evidence Version",
+      "type": "string"
+    },
+    "proposal_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "action": {
+      "$ref": "#/$defs/ActionType"
+    },
+    "action_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Action Hash",
+      "type": "string"
+    },
+    "node_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Node Id",
+      "type": "string"
+    },
+    "channels": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Channels",
+      "type": "array"
+    },
+    "verdict_label": {
+      "title": "Verdict Label",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "independent_evidence_sources": {
+      "description": "distinct source lineages, not evidence count",
+      "minimum": 0,
+      "title": "Independent Evidence Sources",
+      "type": "integer"
+    },
+    "novel_regime": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "None = unknown; the policy treats it as True",
+      "title": "Novel Regime"
+    },
+    "repeat_count": {
+      "default": 0,
+      "description": "recent low-confidence detections on this channel",
+      "minimum": 0,
+      "title": "Repeat Count",
+      "type": "integer"
+    },
+    "evidence_age_s": {
+      "minimum": 0,
+      "title": "Evidence Age S",
+      "type": "integer"
+    },
+    "consequence_grade": {
+      "anyOf": [
+        {
+          "pattern": "^(none|overload)$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "2.2.0: thermal consequence of a real event on the supply path (law L12); None = not assessed",
+      "title": "Consequence Grade"
+    },
+    "lead_basis": {
+      "default": "scored",
+      "description": "2.5.0: scored = a detector verdict and a violated law (or no law screen needed); physics_unscored = opened by a physics lead, no verdict, no confidence; model_only = a detector verdict with no violated law",
+      "enum": [
+        "scored",
+        "physics_unscored",
+        "model_only",
+        "model_confirmed"
+      ],
+      "title": "Lead Basis",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "requested_by": {
+      "default": "agent",
+      "description": "service identity; real identity comes from mTLS/token",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Requested By",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "incident_id",
+    "incident_version",
+    "evidence_version",
+    "proposal_id",
+    "action",
+    "action_hash",
+    "node_id",
+    "verdict_label",
+    "confidence",
+    "independent_evidence_sources",
+    "evidence_age_s",
+    "expires_at"
+  ],
+  "title": "PolicyRequest",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/policy_request.json",
+  "x-contract-version": "2.7.0"
+}

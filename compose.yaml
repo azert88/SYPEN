@@ -1,0 +1,50 @@
+# sypen infrastructure on one workstation: the knowledge stores and the checkpoint database.
+# The Python services (graph context, physics, detector replay, agent) run from the venv (scripts/up.ps1).
+#
+#   docker compose --env-file .env up -d
+#   .venv\Scripts\python scripts\stack_check.py
+#
+# Every credential comes from .env (git-ignored); compose refuses to start without the Neo4j password.
+
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "5"}
+
+services:
+  neo4j:                 # the grid graph: buses, branches, assets, meters, channels, incidents, cases (spec 5.5)
+    image: neo4j:5-community
+    environment:
+      NEO4J_AUTH: "${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}"
+      NEO4J_server_memory_heap_max__size: 1G
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]
+    volumes: [neo4j-data:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:7474 >/dev/null || exit 1"]
+      interval: 10s
+      retries: 30
+    logging: *logging
+    restart: unless-stopped
+
+  qdrant:                # approved case cards: text + numeric-signature vectors (spec 5.6)
+    image: qdrant/qdrant:v1.15.4
+    ports: ["127.0.0.1:6333:6333", "127.0.0.1:6334:6334"]
+    volumes: [qdrant-data:/qdrant/storage]
+    logging: *logging
+    restart: unless-stopped
+
+  postgres:              # LangGraph checkpoints of every investigation
+    image: postgres:17
+    environment:
+      POSTGRES_USER: energymind
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: energymind
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U energymind"], interval: 5s, retries: 20}
+    logging: *logging
+    restart: unless-stopped
+
+volumes:
+  neo4j-data:
+  qdrant-data:
+  pg-data:

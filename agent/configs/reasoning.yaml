@@ -1,0 +1,336 @@
+# What each check outcome says about which causes (report 4.3 and plan section 4). Domain knowledge, versioned: the
+# content hash is pinned in every investigation. Check ids and outcomes are the contract's vocabulary (TEAM_CONTRACTS §3.C).
+#
+# Item syntax in supports/eliminates: a cause kind, "group:<name>", or "family:<grid|measurement|benign|model>".
+# `except` removes kinds from an eliminates list. Rules enforced in code (hypotheses.update_hypotheses):
+# - only evidence from an INDEPENDENT meter may eliminate a cause of another family;
+# - a local check may only separate causes of its own home_family, except effects flagged `exception`;
+# - `requires` = an earlier outcome that must have been observed; `channels` = suspect channels it applies to.
+name: reasoning-10
+
+# ADR-6 for checks AND laws: an outcome may rule a cause out only if the power study observed that cause at least this
+# many times under the check/law and never saw the outcome under it (tests/test_check_eliminations.py enforces it for
+# checks against configs/check_power.yaml; laws cite their study in comments below).
+elimination_min_observations: 18
+# A window with NO fault (a false alarm) is normal behaviour: these causes explain it. A check outcome the study saw on
+# clean windows may never rule them out (found 2026-11-10: frozen_run fires on a genuinely flat house).
+clean_data_is: [demand_change, benign_new_load, benign_pv_ramp]
+
+channel_sets:
+  v: [v]
+  power: [p, i, q, s]
+  battery: [soc, p_charge, p_discharge, backup_served, unmet_backup]     # reasoning-8 (contract 2.4.0)
+  pv: [pv, pv_energy]
+# A verdict that names no channel is investigated on these families (a missing field rules nothing out); the customer's
+# equipment is added from the node's meter instead (`equipment`), so a house without a battery never gets battery causes
+investigate_when_unnamed: [v, power]
+# reasoning-8: the node's meter declares this channel = the node has that equipment = its causes are considered
+equipment:
+  soc: [battery_charge_failure, battery_discharge_failure]
+  pv: [pv_underperformance]
+
+groups:
+  voltage_sensor_causes: [sensor_bias, sensor_drift, sensor_scale, frozen_or_dropout, delay_or_replay, falsified_reporting]
+  benign: [benign_new_load, benign_pv_ramp]
+
+checks:
+  neighbour_voltage_consistency:
+    lineage: independent
+    channels: v
+    effects:
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: delay_or_replay, falsified_reporting, sensor_bias, sensor_drift, sensor_scale
+      # v4 study (2026-11-30, check_power_v4): seen once under a frozen meter: frozen_or_dropout is no longer ruled out
+      neighbours_moved: {supports: [grid_voltage_event, outage], eliminates: ["group:voltage_sensor_causes"], channels: v, except: [delay_or_replay, falsified_reporting, frozen_or_dropout, sensor_bias, sensor_drift, sensor_scale]}
+      # MEASURED (check_power.json): an outage behind a line that feeds only the suspect leaves every neighbour
+      # normal, so normal neighbours rule out a feeder-wide voltage event, never an outage
+      neighbours_normal: {eliminates: [grid_voltage_event]}
+  upstream_voltage_consistency:
+    lineage: independent
+    channels: v
+    effects:
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: delay_or_replay, falsified_reporting, sensor_bias, sensor_drift, sensor_scale
+      # v4 study (2026-12-01, check_power_v4 on the corrected clean view): seen once under a frozen meter
+      upstream_moved: {supports: [grid_voltage_event], eliminates: ["group:voltage_sensor_causes"], channels: v, except: [delay_or_replay, falsified_reporting, frozen_or_dropout, sensor_bias, sensor_drift, sensor_scale]}
+      upstream_normal: {eliminates: [grid_voltage_event]}
+  feeder_power_balance:
+    lineage: independent
+    channels: power
+    effects:
+      # MEASURED 2026-11-10 (every check on every cause, 18 per cause): a broken balance was also seen under real
+      # demand steps (2/18) and new loads (2/18): it supports the power-sensor causes and rules nothing out (ADR-6)
+      balance_broken: {supports: [falsified_reporting, sensor_scale, sensor_bias], channels: power}
+      # MEASURED (energymind-services/results/check_power.json): on 15-minute data the balance residual noise
+      # (about 200 W) hides small power-sensor biases and drifts, so a consistent balance is NOT proof that the
+      # suspect's register is right. It supports the load causes and rules nothing out (doubt goes to a human).
+      balance_ok: {supports: [demand_change, benign_new_load, benign_pv_ramp], channels: power}
+  neighbour_pv_consistency:
+    lineage: independent
+    channels: power
+    effects:
+      # MEASURED 2026-11-10: "shared ramp" fired on 1 of 18 CLEAN windows: it supports a PV ramp, rules nothing out
+      # MEASURED 2026-12-09 (v4, check_power_v4.json): 18 of 2532 clean runs (10 of 712 on cloud-passage hard
+      # negatives), and 4 of 543 fault events (3 of 95 outage, 1 of 16 delay_or_replay): still supports only
+      pv_ramp_shared: {supports: [benign_pv_ramp]}
+      # MEASURED 2026-11-10: "not shared" was seen once under a real PV ramp (a ramp on one roof): supports only
+      # MEASURED 2026-12-09 (v4): 26 of 2532 clean runs (12 of 712 on cloud passages), 1 of 169 transformer_overload
+      pv_not_shared: {supports: [demand_change, benign_new_load]}
+  load_context:
+    lineage: local
+    channels: power
+    requires: balance_ok
+    effects:
+      # after a consistent feeder balance, history SUPPORTS new load vs demand step. It never eliminates: measured on
+      # real data it is right 58 % of the time when definite (energymind-services/results/check_power.json, 2026-11-08)
+      within_known_pattern: {supports: [benign_new_load], requires: balance_ok, exception: true}
+      outside_known_pattern: {supports: [demand_change], requires: balance_ok, exception: true}
+  phase_balance:
+    lineage: local
+    home_family: grid
+    effects:
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: phase_imbalance
+      phase_balanced: {eliminates: [phase_imbalance], except: [phase_imbalance]}
+      phase_unbalanced: {supports: [phase_imbalance]}
+  frozen_run:
+    lineage: local
+    home_family: measurement
+    effects:
+      # MEASURED 2026-11-10 (18+ runs per cause): a delayed or replayed series looks frozen (9/18), and so did single
+      # bias, drift, noise and grid-event windows on flat load: those stay open. It also fired on 1 of 18 CLEAN windows
+      # (a genuinely flat house), so it never rules out normal load behaviour (clean_data_is). It was never seen under
+      # the causes below, so it rules them out (the suspect's own series, hence `exception`)
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: falsified_reporting, phase_imbalance, sensor_scale, service_connection_fault
+      frozen_confirmed: {supports: [frozen_or_dropout], exception: true,
+                         eliminates: [falsified_reporting, outage, phase_imbalance, service_connection_fault,
+                                      sensor_scale], except: [falsified_reporting, phase_imbalance, sensor_scale, service_connection_fault]}
+      # v4 study (2026-11-30, check_power_v4): 'not frozen' was seen 21x under real frozen or dropped-out meters (v4's
+      # harder injection): it no longer rules them out; it weighs against them (configs/check_power.yaml)
+      not_frozen: {supports: [demand_change, benign_new_load]}
+  replay_match:
+    lineage: local
+    home_family: measurement
+    effects:
+      # MEASURED 2026-11-10 (18+ runs per cause): a frozen series matches a replay (13/18), as did single falsified,
+      # drift, noise and grid-event windows: those stay open. A replay match was NEVER seen under the causes below
+      # reasoning-7 (200 clean windows, 2026-11-12): a replay match also appeared on 1 of 200 CLEAN windows, so it never
+      # rules out normal load behaviour (clean_data_is)
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: phase_imbalance, sensor_scale, service_connection_fault
+      replay_confirmed: {supports: [delay_or_replay], exception: true,
+                         eliminates: [outage, phase_imbalance, service_connection_fault, sensor_scale, sensor_bias], except: [phase_imbalance, sensor_scale, service_connection_fault]}
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: delay_or_replay
+      no_replay: {eliminates: [delay_or_replay], except: [delay_or_replay]}
+  noise_level:
+    lineage: local
+    home_family: measurement
+    effects:
+      noise_high: {supports: [sensor_noise]}
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: sensor_noise
+      noise_normal: {eliminates: [sensor_noise], except: [sensor_noise]}
+  check_meter_agreement:
+    # v4 (2026-11-30): the house's second, independent meter against its main meter. A fault of the main meter moves
+    # it alone; a real event moves both. Another instrument than the suspect: independent evidence.
+    lineage: independent
+    channels: power
+    effects:
+      # v4 study (check_power_v4): a disagreement was never seen under an outage (95 windows): it rules one out. It was
+      # seen under real grid events (1 of 104), transformer overloads (3 of 169) and no-fault windows (33 of 1266): it rules
+      # nothing else out
+      meters_disagree: {supports: [frozen_or_dropout, delay_or_replay, falsified_reporting, sensor_drift, sensor_bias,
+                                   sensor_scale, sensor_noise], eliminates: [outage], channels: power}
+      meters_agree: {supports: [demand_change, benign_new_load, benign_pv_ramp, outage, grid_voltage_event,
+                                transformer_overload], channels: power}
+  maintenance_window:
+    # 2026-12-09: the site's planned-work calendar (an operational record, not a meter): was work planned on this
+    # house's link during the window? Measured on v4 (check_power_v4.json); its counts weigh every answer (belief).
+    lineage: independent
+    source: calendar          # not a meter: never planned to add an independent meter source (planner)
+    when_open: [frozen_or_dropout]   # its informative answer is rare: worth a diagnostic only against a frozen meter
+    effects:
+      # MEASURED 2026-12-09 (check_power_v4.json): planned work on 0 of 543 labelled fault events (0 of 36
+      # frozen_or_dropout). No-fault cells (check_power.yaml) = the conditional population, the hard negatives whose
+      # `mimics` names frozen_or_dropout (hn_comms_maintenance, hn_holiday_absence): planned on 17 of 29 windows per
+      # channel (all 17 comms-maintenance windows). On all clean runs: 36 of 2532 (2 from random windows overlapping
+      # a calendar entry). A perfect calendar by construction (built from the comms-maintenance rows; Task 7 measures
+      # 80 % coverage): it supports no fault and rules nothing out (a meter may fail during planned work)
+      planned_maintenance: {supports: [demand_change, benign_new_load, benign_pv_ramp]}
+
+# Causes considered for the affected channels, independent of the detector's label (rule 0: a label rules nothing out).
+default_hypotheses:
+  voltage: [grid_voltage_event, outage, service_connection_fault]
+  voltage_measurement: [sensor_bias, sensor_drift, sensor_scale, frozen_or_dropout, delay_or_replay]
+  power: [demand_change, benign_new_load, benign_pv_ramp]
+  power_per_phase: [phase_imbalance]
+  power_measurement: [sensor_bias, sensor_drift, sensor_scale, frozen_or_dropout, delay_or_replay,
+                      falsified_reporting, sensor_noise]
+  # a coordinated falsification satisfies every physical relation: always a candidate on power channels (report 4.3)
+  always_on_power: [falsified_reporting]
+  # reasoning-8 (contract 2.4.0): unmonitored demand on the shared transformer shows on the houses' power and voltage
+  grid_loading: [transformer_overload]
+  asset_battery: [battery_charge_failure, battery_discharge_failure]
+  asset_pv: [pv_underperformance]
+  # the rival of an equipment fault on its own channel: the sensor reporting it (review 2026-11-14)
+  equipment_measurement: [sensor_bias, sensor_drift, frozen_or_dropout, falsified_reporting]
+
+# Causes for which a meter recalibration may be proposed (a human decides).
+calibration_kinds: [sensor_bias, sensor_drift, sensor_scale]
+
+# When these causes are all still open, a remote check cannot separate them: recommend this on-site measurement.
+# design 2026-11-27 (5.3): the model's suspected fault is a LEAD the agent tests first, never evidence. Each entry names
+# the check that tests that suspect, the outcome that confirms it and the one that contradicts it (outcomes of that
+# check's measured effects above). A confirming check lifts a model_only case to model_confirmed (policy: not capped);
+# a contradicting one is a disagreement that goes to a person. Suspects with no testing check are not listed.
+model_leads:
+  frozen_or_dropout: {check: frozen_run, confirms: frozen_confirmed, contradicts: not_frozen}
+  delay_or_replay: {check: replay_match, confirms: replay_confirmed, contradicts: no_replay}
+  sensor_noise: {check: noise_level, confirms: noise_high, contradicts: noise_normal}
+  phase_imbalance: {check: phase_balance, confirms: phase_unbalanced, contradicts: phase_balanced}
+
+recommended_checks:
+  - when_open: [sensor_bias, service_connection_fault]
+    check: on_site_terminal_voltage
+    inspection_reason: bias_vs_service_fault
+
+# One approved simulation may run when no remaining check separates the open causes (report 8.2). A simulation is
+# never a source and never rules anything out: a good fit only marks its cause as supported.
+simulation:
+  support_max_residual: 0.3     # median relative error on held-out meters
+  templates:                    # cause -> (template, suspect channel family)
+    grid_voltage_event: {template: upstream_sag, channels: v}
+    demand_change: {template: demand_step_at_node, channels: power}
+    benign_pv_ramp: {template: pv_ramp, channels: power}
+
+# Physical laws (physics_laws.md), screened ONCE per investigation by the law engine (tool evaluate_laws), on the
+# node's context. Outcomes: verified | violated (not_applicable never changes anything). An outcome RULES A CAUSE OUT
+# only where the law power study (energymind-services/results/law_power.json, 2026-11-10: 6 incidents x 3 severities
+# per type, test part of the year, + 200 clean windows) NEVER observed that outcome while the cause was the truth
+# (18 observations or more), and only for laws comparing the node with OTHER meters (ADR-6). Everything else supports.
+laws:
+  L1_meter_consistency:
+    lineage: local
+    home_family: measurement
+    effects:
+      violated: {supports: [sensor_bias, sensor_drift, sensor_scale, falsified_reporting]}
+  L2_power_triangle:
+    lineage: local
+    home_family: measurement
+    effects:
+      violated: {supports: [sensor_bias, sensor_scale, falsified_reporting]}
+  L4_zone_balance_p:
+    lineage: independent
+    effects:
+      # study 2026-11-11 (sensor faults on both channels, 200 clean windows): violated never under sag or service
+      # fault; seen under demand steps, new loads (2) and PV ramps (1): those stay open (ADR-6, audited by a test)
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: grid_voltage_event, service_connection_fault
+      violated: {supports: [falsified_reporting, sensor_scale, sensor_bias, sensor_drift],
+                 eliminates: [grid_voltage_event, service_connection_fault],
+                 channels: power, except: [grid_voltage_event, service_connection_fault]}
+      verified: {supports: [demand_change, benign_new_load, benign_pv_ramp], channels: power}
+  L5_zone_balance_q:
+    lineage: independent
+    effects:
+      violated: {supports: [falsified_reporting, sensor_scale, sensor_bias], channels: power}
+  L6_branch_kvl:
+    lineage: independent
+    corroborates: true       # violated = the other meters agree the node's own reading is off (ADR-9)
+    effects:
+      # study: violated 18/18 under bias, drift, outage, service fault; 0/18 under sag, demand, new load, PV ramp, imbalance
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: benign_new_load, benign_pv_ramp, demand_change, grid_voltage_event, phase_imbalance
+      violated: {supports: [sensor_bias, sensor_drift, sensor_noise, service_connection_fault, outage, model_mismatch],
+                 eliminates: [grid_voltage_event, demand_change, benign_new_load, benign_pv_ramp, phase_imbalance],
+                 channels: v, except: [benign_new_load, benign_pv_ramp, demand_change, grid_voltage_event, phase_imbalance]}
+      # study: verified 0/18 under bias, drift, outage, service fault
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: sensor_bias, sensor_drift, service_connection_fault
+      verified: {eliminates: [sensor_bias, sensor_drift, service_connection_fault, outage], channels: v, except: [sensor_bias, sensor_drift, service_connection_fault]}
+  L7_voltage_sensitivity:
+    lineage: independent
+    corroborates: true       # violated = the other meters agree the node's own reading is off (ADR-9)
+    effects:
+      # study: violated 18/18 under bias, drift, outage, service fault; 0/18 under sag; seen once under a demand step
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: benign_new_load, benign_pv_ramp, grid_voltage_event, phase_imbalance
+      violated: {supports: [sensor_bias, sensor_drift, sensor_noise, service_connection_fault, outage],
+                 eliminates: [grid_voltage_event, benign_new_load, benign_pv_ramp, phase_imbalance], channels: v, except: [benign_new_load, benign_pv_ramp, grid_voltage_event, phase_imbalance]}
+      # study: verified 0/18 under bias, drift, outage, service fault
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: outage, sensor_bias, sensor_drift, service_connection_fault
+      verified: {eliminates: [sensor_bias, sensor_drift, service_connection_fault, outage], channels: v, except: [outage, sensor_bias, sensor_drift, service_connection_fault]}
+  L10_pv_bounds:
+    lineage: local
+    home_family: measurement
+    effects:
+      violated: {supports: [falsified_reporting, frozen_or_dropout, sensor_scale]}
+  L3_frequency:
+    lineage: independent
+    effects:
+      violated: {supports: [frozen_or_dropout, falsified_reporting, sensor_bias]}
+  L8_energy_register:
+    lineage: local
+    home_family: measurement
+    effects:
+      violated: {supports: [frozen_or_dropout, delay_or_replay, falsified_reporting]}
+  L12_thermal_loading:            # a rating, not a fault detector: an overload is a REAL event (consequence -> policy)
+    lineage: independent
+    effects:
+      violated: {supports: [transformer_overload, demand_change, phase_imbalance]}
+  # reasoning-8 (contract 2.4.0): not yet in a power study, so they SUPPORT only (ADR-6); sub-project 4 measures them
+  L14_battery_energy_balance:
+    lineage: local
+    home_family: measurement
+    effects:
+      violated: {supports: [falsified_reporting]}
+  L15_charge_availability:
+    lineage: local
+    home_family: asset
+    effects:
+      violated: {supports: [battery_charge_failure]}
+  L16_backup_supply:
+    lineage: local
+    home_family: asset
+    effects:
+      violated: {supports: [battery_discharge_failure, outage]}
+      # law_power_injected.json (2026-11-14): never verified under 24 discharge failures: a served backup load during
+      # an outage rules the discharge failure out (same family: a local law may)
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: battery_discharge_failure
+      verified: {eliminates: [battery_discharge_failure], except: [battery_discharge_failure]}
+  L17_pv_neighbours:
+    lineage: independent
+    effects:
+      violated: {supports: [pv_underperformance]}
+      # law_power_injected.json: never verified under 18 shading events; PV per kWp like the neighbours' rules it out
+      # v3 study (2026-11-25, law_power_v3 / check_power_v3): no longer backed, supports only: pv_underperformance
+      verified: {eliminates: [pv_underperformance], except: [pv_underperformance]}
+  L18_data_completeness:
+    lineage: local
+    home_family: measurement
+    effects:
+      violated: {supports: [frozen_or_dropout]}
+  L13_device_limits:
+    lineage: local
+    home_family: measurement
+    effects:
+      violated: {supports: [sensor_scale, sensor_bias, falsified_reporting]}
+
+# The channels behind each physical relation a VERDICT may carry (ML owner's physics_checks; the phase suffix _l1/_l2/
+# _l3 is dropped). When the node context says the meter COMPUTES one of these channels from the others, the relation
+# can never fail and its result is ignored (Phase 1 report 4.1; found live 2026-11-10: on the published dataset S and
+# I are computed, so a "violated" S = V*I only reflects how a fault was injected).
+verdict_relations:
+  s_equals_vi: [v, i, s]
+  apparent_power: [v, i, s]
+  p_le_s: [p, s]
+  power_triangle: [p, q, s]
+
+# reasoning-8: the symptom screen of the law report (contract 2.4.0 LawReport.symptoms), "<finding>:<channel>" or
+# "<finding>:*" -> causes it SUPPORTS. Evidence from the suspect's own meter: it never rules anything out. A cause tied
+# to a channel is supported only by a symptom on that channel.
+symptoms:
+  "zero:v": [outage]
+  "repeats:v": [frozen_or_dropout]
+  "level_shift:v": [grid_voltage_event, transformer_overload, sensor_bias]
+  "ramp:v": [sensor_drift, grid_voltage_event]
+  "missing:*": [frozen_or_dropout]
+
+# reasoning-8: the alarm footprint (how many houses of the node's zone alarm in the same incident). Other houses'
+# detections, not measurements: it SUPPORTS only and never counts as an independent source.
+footprint:
+  footprint_single: [sensor_bias, sensor_drift, sensor_scale, frozen_or_dropout, outage, service_connection_fault,
+                     battery_charge_failure, battery_discharge_failure, pv_underperformance]
+  footprint_several: [outage]
+  footprint_zone: [grid_voltage_event, transformer_overload]

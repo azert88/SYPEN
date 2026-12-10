@@ -1,0 +1,8 @@
+{
+  "asset_id": "H12",
+  "channel": "v",
+  "start": "2026-07-14T17:00:00Z",
+  "end": "2026-07-14T17:15:00Z",
+  "scope_token": "scope.H12.feeder-F1.demo",
+  "idempotency_key": "X-17-2:v3"
+}

@@ -1,0 +1,41 @@
+# Fault generator (report 4.3, Table 7), made physically consistent: real and benign events go through the power flow.
+# Magnitudes follow the Phase 1 injector (energymind/inject.py) unless noted. Severities scale every effect.
+name: scenarios-1
+severities: [0.3, 0.6, 1.0]
+rate_per_day: 2.0
+min_steps: 3                 # 15-minute data: shorter report durations are clipped up to 45 min (recorded in labels)
+guard_steps: 4               # clean steps kept between incidents
+history_days: 8              # incidents start after this, so replay and load context have a past
+family_weights: {measurement: 0.45, physical: 0.35, benign: 0.20}
+durations_min:               # report Table 7
+  bias: [30, 180]
+  drift: [60, 180]
+  scale: [30, 120]
+  noise: [20, 120]
+  frozen: [10, 90]
+  dropout: [10, 60]
+  delay: [30, 120]
+  replay: [30, 120]
+  falsified: [60, 180]
+  voltage_sag: [10, 60]
+  outage: [15, 120]
+  demand_step: [30, 180]
+  duty_cycle: [60, 180]
+  phase_imbalance: [30, 120]
+  benign_new_load: [60, 180]
+  benign_pv_ramp: [60, 180]
+  service_connection_fault: [30, 180]
+magnitudes:
+  bias_frac: 0.08            # of the channel's median, x severity
+  drift_frac: 0.08
+  scale_frac: 0.5
+  noise_frac: 0.04
+  falsified_frac: 0.4        # coordinated ramp of current and powers, voltage unchanged
+  delay_steps: {0.3: 1, 0.6: 2, 1.0: 4}
+  replay_days: [1, 3]
+  sag_depth: 0.08            # slack voltage drop x severity (Phase 1 feeder experiment: -2..-8 %)
+  outage_residual: [0.17, 0.16]   # residual voltage fraction = a - b x severity
+  demand_step_frac: 0.6
+  benign_load_frac: 0.3      # a new appliance: smaller than a demand step (report: told apart only by context)
+  pv_ramp_depth: 0.6
+  service_drop_frac: 0.05    # voltage drop on the house's own service cable x severity

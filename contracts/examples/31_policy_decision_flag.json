@@ -1,0 +1,9 @@
+{
+  "request_id": "PR-I17-3-1",
+  "action_hash": "sha256:7542db26b96c30df8e8fc475f69d29f34f1ab11dce8959205d266d3dfa5185e1",
+  "outcome": "allow",
+  "authority": "auto",
+  "reason": "flag_sample: authority auto, min_conf 0.0",
+  "policy_version": "policy-1.0",
+  "expires_at": "2026-07-14T18:15:30Z"
+}

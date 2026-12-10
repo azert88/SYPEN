@@ -1,0 +1,9 @@
+# The case index's text encoder (sypen design 5.6). multilingual-e5-small: French, Arabic and English case text.
+# Not in fastembed's built-in list, so it is registered from its quantized ONNX build on Hugging Face (same model).
+model: intfloat/multilingual-e5-small
+hf_source: Xenova/multilingual-e5-small
+model_file: onnx/model_quantized.onnx
+dim: 384
+pooling: mean
+normalize: true
+cache_dir: data/models          # relative to the repository root; git-ignored. EM_MODELS_DIR overrides

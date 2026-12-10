@@ -1,0 +1,23 @@
+[project]
+name = "energymind-physics"
+version = "0.1.0"
+description = "EnergyMind physical-law engine (ours): checks the laws of physics_laws.md on any node context, with no dependency on the stand-in services."
+requires-python = ">=3.12"
+dependencies = ["energymind-contracts>=2.5.0", "numpy>=2", "pandas>=2.2", "httpx", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["energymind_physics*"]
+
+[tool.setuptools.package-data]
+energymind_physics = ["laws.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

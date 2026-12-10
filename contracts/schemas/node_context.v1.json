@@ -1,0 +1,1109 @@
+{
+  "$defs": {
+    "AssetType": {
+      "enum": [
+        "house",
+        "factory",
+        "farm",
+        "pv",
+        "storage",
+        "ev_charger",
+        "load",
+        "other"
+      ],
+      "title": "AssetType",
+      "type": "string"
+    },
+    "Boundary": {
+      "additionalProperties": false,
+      "description": "The nearest upstream measuring point and the assets it fully covers (laws L4, L5).",
+      "properties": {
+        "meter_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Meter Id",
+          "type": "string"
+        },
+        "zone_members": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:\\-]+$",
+            "type": "string"
+          },
+          "title": "Zone Members",
+          "type": "array"
+        },
+        "fully_metered": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True = every zone member has its own meter",
+          "title": "Fully Metered"
+        }
+      },
+      "required": [
+        "meter_id"
+      ],
+      "title": "Boundary",
+      "type": "object"
+    },
+    "Branch": {
+      "additionalProperties": false,
+      "description": "A line, transformer or switch. Impedances in ohm, referred to the node's voltage level.",
+      "properties": {
+        "branch_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "type": {
+          "pattern": "^(line|trafo|switch)$",
+          "title": "Type",
+          "type": "string"
+        },
+        "from_bus": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "From Bus",
+          "type": "string"
+        },
+        "to_bus": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "To Bus",
+          "type": "string"
+        },
+        "r_ohm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "R Ohm"
+        },
+        "x_ohm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "X Ohm"
+        },
+        "length_km": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Length Km"
+        },
+        "max_i_a": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "thermal rating (lines)",
+          "title": "Max I A"
+        },
+        "sn_kva": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "rating (transformers)",
+          "title": "Sn Kva"
+        },
+        "in_service": {
+          "default": true,
+          "title": "In Service",
+          "type": "boolean"
+        },
+        "closed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "switches only",
+          "title": "Closed"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "default": {
+            "source": "inventory",
+            "inferred": false,
+            "uncertainty": null
+          }
+        }
+      },
+      "required": [
+        "branch_id",
+        "type",
+        "from_bus",
+        "to_bus"
+      ],
+      "title": "Branch",
+      "type": "object"
+    },
+    "BusRef": {
+      "additionalProperties": false,
+      "properties": {
+        "bus_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Bus Id",
+          "type": "string"
+        },
+        "vn_kv": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vn Kv"
+        }
+      },
+      "required": [
+        "bus_id"
+      ],
+      "title": "BusRef",
+      "type": "object"
+    },
+    "ChannelKind": {
+      "enum": [
+        "instantaneous",
+        "mean",
+        "min",
+        "max",
+        "register"
+      ],
+      "title": "ChannelKind",
+      "type": "string"
+    },
+    "ExternalGrid": {
+      "additionalProperties": false,
+      "properties": {
+        "bus_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Bus Id",
+          "type": "string"
+        },
+        "vm_pu": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vm Pu"
+        }
+      },
+      "required": [
+        "bus_id"
+      ],
+      "title": "ExternalGrid",
+      "type": "object"
+    },
+    "LoadModel": {
+      "additionalProperties": false,
+      "description": "ZIP load: shares of constant impedance, current and power (law L9).",
+      "properties": {
+        "z_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Z Percent",
+          "type": "number"
+        },
+        "i_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "I Percent",
+          "type": "number"
+        },
+        "p_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "P Percent",
+          "type": "number"
+        }
+      },
+      "required": [
+        "z_percent",
+        "i_percent",
+        "p_percent"
+      ],
+      "title": "LoadModel",
+      "type": "object"
+    },
+    "MeasuredChannel": {
+      "additionalProperties": false,
+      "description": "One quantity a meter reports. Units and kind are declared, never guessed.",
+      "properties": {
+        "channel": {
+          "description": "v, i, p, q, s, pf, f, e_import, e_export, pv",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Channel",
+          "type": "string"
+        },
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit"
+        },
+        "kind": {
+          "$ref": "#/$defs/ChannelKind",
+          "default": "mean"
+        },
+        "net_of_pv": {
+          "default": false,
+          "description": "True if the value already subtracts PV generation",
+          "title": "Net Of Pv",
+          "type": "boolean"
+        },
+        "derived_from": {
+          "description": "channels the meter COMPUTES this one from (e.g. s from p, q); a law between a channel and its own sources can never fail and is not evaluated",
+          "items": {
+            "type": "string"
+          },
+          "title": "Derived From",
+          "type": "array"
+        }
+      },
+      "required": [
+        "channel",
+        "phase",
+        "unit"
+      ],
+      "title": "MeasuredChannel",
+      "type": "object"
+    },
+    "MeterClass": {
+      "additionalProperties": false,
+      "properties": {
+        "accuracy_percent": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accuracy Percent"
+        },
+        "q_pf_usable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "False = reactive power / power factor not trustworthy",
+          "title": "Q Pf Usable"
+        }
+      },
+      "title": "MeterClass",
+      "type": "object"
+    },
+    "MeterLocation": {
+      "additionalProperties": false,
+      "description": "Where a meter measures: at an asset (customer meter) or on a bus/branch (junction, feeder head, transformer).",
+      "properties": {
+        "asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "bus_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bus Id"
+        },
+        "branch_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Branch Id"
+        }
+      },
+      "title": "MeterLocation",
+      "type": "object"
+    },
+    "NodeAsset": {
+      "additionalProperties": false,
+      "description": "The node itself. Only `asset_id` and `asset_type` are required.",
+      "properties": {
+        "asset_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "asset_type": {
+          "$ref": "#/$defs/AssetType"
+        },
+        "bus_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bus Id"
+        },
+        "phase_connection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PhaseConnection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "feeder_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feeder Id"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "zone of its boundary meter",
+          "title": "Zone Id"
+        },
+        "equipment_class": {
+          "default": "",
+          "description": "for case retrieval compatibility, e.g. smart-3ph",
+          "title": "Equipment Class",
+          "type": "string"
+        },
+        "contracted_kw": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contracted Kw"
+        },
+        "breaker_a": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Breaker A"
+        },
+        "pv_kwp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pv Kwp"
+        },
+        "inverter_kva": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inverter Kva"
+        },
+        "battery_kwh": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "2.4.0: usable battery capacity, kWh",
+          "title": "Battery Kwh"
+        },
+        "load_model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoadModel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "latitude": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latitude"
+        },
+        "longitude": {
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Longitude"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "default": {
+            "source": "inventory",
+            "inferred": false,
+            "uncertainty": null
+          }
+        }
+      },
+      "required": [
+        "asset_id",
+        "asset_type"
+      ],
+      "title": "NodeAsset",
+      "type": "object"
+    },
+    "NodeMeter": {
+      "additionalProperties": false,
+      "properties": {
+        "meter_id": {
+          "description": "lineage token, e.g. 'meter:H12'; independence is judged on meters",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Meter Id",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/MeterLocation"
+        },
+        "role": {
+          "default": "customer",
+          "pattern": "^(customer|junction|feeder_head|transformer|pv|other)$",
+          "title": "Role",
+          "type": "string"
+        },
+        "direction": {
+          "default": "import_positive",
+          "pattern": "^(import_positive|export_positive)$",
+          "title": "Direction",
+          "type": "string"
+        },
+        "channels": {
+          "items": {
+            "$ref": "#/$defs/MeasuredChannel"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "cadence_s": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cadence S"
+        },
+        "meter_class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeterClass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gateway_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "meters on one gateway are one source",
+          "title": "Gateway Id"
+        },
+        "clock_source": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clock Source"
+        },
+        "firmware": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Firmware"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "default": {
+            "source": "inventory",
+            "inferred": false,
+            "uncertainty": null
+          }
+        }
+      },
+      "required": [
+        "meter_id",
+        "location"
+      ],
+      "title": "NodeMeter",
+      "type": "object"
+    },
+    "NodeNeighbour": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "meter_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Meter Id"
+        },
+        "relation": {
+          "$ref": "#/$defs/Relation"
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PhaseConnection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "same_zone": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Same Zone"
+        },
+        "r_common_ohm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "resistance of the supply path shared with the node",
+          "title": "R Common Ohm"
+        },
+        "x_common_ohm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "reactance of the supply path shared with the node",
+          "title": "X Common Ohm"
+        },
+        "electrical_distance_ohm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Electrical Distance Ohm"
+        },
+        "has_independent_meter": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Has Independent Meter"
+        },
+        "has_pv": {
+          "default": false,
+          "title": "Has Pv",
+          "type": "boolean"
+        },
+        "pv_kwp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "2.4.0: the neighbour's PV rating (L17)",
+          "title": "Pv Kwp"
+        },
+        "gateway_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gateway Id"
+        },
+        "inferred": {
+          "default": false,
+          "description": "True = edge not verified; evidence resting on it never rules out",
+          "title": "Inferred",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset_id",
+        "relation"
+      ],
+      "title": "NodeNeighbour",
+      "type": "object"
+    },
+    "Phase": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "total"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "PhaseConnection": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "3PH"
+      ],
+      "title": "PhaseConnection",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "default": "inventory",
+          "pattern": "^(survey|inventory|measured|inferred|derived)$",
+          "title": "Source",
+          "type": "string"
+        },
+        "inferred": {
+          "default": false,
+          "title": "Inferred",
+          "type": "boolean"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "relative, 0.05 = 5 %; None = unknown",
+          "title": "Uncertainty"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Relation": {
+      "enum": [
+        "CONNECTS_TO",
+        "SUPPLIES",
+        "MEASURES",
+        "SAME_FEEDER",
+        "SAME_PHASE",
+        "SAME_SECTION"
+      ],
+      "title": "Relation",
+      "type": "string"
+    },
+    "Unit": {
+      "enum": [
+        "V",
+        "A",
+        "W",
+        "var",
+        "VA",
+        "Hz",
+        "Wh",
+        "varh",
+        "1"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "ZoneSubgraph": {
+      "additionalProperties": false,
+      "description": "The node's zone as a small network, enough for a bounded what-if power flow.",
+      "properties": {
+        "buses": {
+          "items": {
+            "$ref": "#/$defs/BusRef"
+          },
+          "title": "Buses",
+          "type": "array"
+        },
+        "branches": {
+          "items": {
+            "$ref": "#/$defs/Branch"
+          },
+          "title": "Branches",
+          "type": "array"
+        },
+        "ext_grids": {
+          "items": {
+            "$ref": "#/$defs/ExternalGrid"
+          },
+          "title": "Ext Grids",
+          "type": "array"
+        },
+        "asset_buses": {
+          "additionalProperties": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:\\-]+$",
+            "type": "string"
+          },
+          "description": "asset_id -> bus_id",
+          "title": "Asset Buses",
+          "type": "object"
+        }
+      },
+      "title": "ZoneSubgraph",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Everything the graph knows around one node. Only `asset` is required (see the module docstring).",
+  "properties": {
+    "asset": {
+      "$ref": "#/$defs/NodeAsset"
+    },
+    "meters": {
+      "description": "the node's meters and every meter it refers to",
+      "items": {
+        "$ref": "#/$defs/NodeMeter"
+      },
+      "title": "Meters",
+      "type": "array"
+    },
+    "boundary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Boundary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "supply_path": {
+      "description": "ordered: node -> boundary meter -> transformer",
+      "items": {
+        "$ref": "#/$defs/Branch"
+      },
+      "title": "Supply Path",
+      "type": "array"
+    },
+    "neighbours": {
+      "description": "same zone and phase first",
+      "items": {
+        "$ref": "#/$defs/NodeNeighbour"
+      },
+      "title": "Neighbours",
+      "type": "array"
+    },
+    "zone": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ZoneSubgraph"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "topology_snapshot_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Topology Snapshot Id"
+    },
+    "snapshot_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Hash"
+    },
+    "valid_from": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid From"
+    }
+  },
+  "required": [
+    "asset"
+  ],
+  "title": "NodeContext",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/node_context.json",
+  "x-contract-version": "2.7.0"
+}

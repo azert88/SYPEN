@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "HypothesisKind": {
+      "description": "Closed list of causes the investigation can reason about.",
+      "enum": [
+        "grid_voltage_event",
+        "outage",
+        "demand_change",
+        "service_connection_fault",
+        "phase_imbalance",
+        "sensor_bias",
+        "sensor_drift",
+        "sensor_scale",
+        "sensor_noise",
+        "frozen_or_dropout",
+        "delay_or_replay",
+        "falsified_reporting",
+        "benign_new_load",
+        "benign_pv_ramp",
+        "transformer_overload",
+        "pv_underperformance",
+        "battery_charge_failure",
+        "battery_discharge_failure",
+        "model_mismatch"
+      ],
+      "title": "HypothesisKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "template_id": {
+      "description": "approved what-if template, never free code",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Template Id",
+      "type": "string"
+    },
+    "hypothesis": {
+      "$ref": "#/$defs/HypothesisKind"
+    },
+    "target_asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Target Asset Id",
+      "type": "string"
+    },
+    "bounded_parameters": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Bounded Parameters",
+      "type": "object"
+    },
+    "topology_snapshot_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Topology Snapshot Id",
+      "type": "string"
+    },
+    "scope_token": {
+      "title": "Scope Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "template_id",
+    "hypothesis",
+    "target_asset_id",
+    "topology_snapshot_id",
+    "scope_token"
+  ],
+  "title": "SimulationRequest",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/simulation_request.json",
+  "x-contract-version": "2.7.0"
+}

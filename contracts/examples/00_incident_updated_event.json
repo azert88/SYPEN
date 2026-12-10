@@ -1,0 +1,130 @@
+{
+  "event_id": "evt-I17-3",
+  "event_type": "incident.updated.v1",
+  "producer": "incident-coordinator",
+  "tenant_id": "demo",
+  "asset_id": "H12",
+  "correlation_id": "I17",
+  "event_time": "2026-07-14T17:00:00Z",
+  "produced_at": "2026-07-14T17:15:30Z",
+  "entity_id": "I17",
+  "entity_version": 3,
+  "content_hash": "sha256:e59286980136c062ba9411303b8f4c0a6a5fd6e9715ee0805e12822ce1f095db",
+  "schema_version": "1",
+  "payload": {
+    "schema_version": "investigation-request/2",
+    "idempotency_key": "I17:v3",
+    "scope_token": "scope.H12.feeder-F1.demo",
+    "incident": {
+      "incident_id": "I17",
+      "incident_version": 3,
+      "evidence_version": "sha256:2e2acb4dfd5ddca8eb43097e0dbd87ff0a840047653b38f9d10f64caa1c37013",
+      "node_ids": [
+        "H12"
+      ],
+      "feeder_id": "F1",
+      "opened_at": "2026-07-14T17:15:00Z",
+      "verdicts": [
+        {
+          "incident_id": "I17",
+          "node_id": "H12",
+          "start": "2026-07-14T17:00:00Z",
+          "end": "2026-07-14T17:15:00Z",
+          "probs": [
+            0.1,
+            0.45,
+            0.45
+          ],
+          "label": "unresolved",
+          "confidence": 0.45,
+          "channels": [
+            "v"
+          ],
+          "top_features": [
+            {
+              "feature": "v_mean_dev_7d",
+              "contribution": 0.31
+            }
+          ],
+          "physics_checks": [
+            {
+              "check_id": "apparent_power",
+              "supported": true,
+              "passed": true,
+              "observed": null,
+              "expected_lo": null,
+              "expected_hi": null,
+              "normalized_residual": 0.02,
+              "unit": null,
+              "note": ""
+            },
+            {
+              "check_id": "energy_counter",
+              "supported": false,
+              "passed": null,
+              "observed": null,
+              "expected_lo": null,
+              "expected_hi": null,
+              "normalized_residual": null,
+              "unit": null,
+              "note": "derived channel"
+            }
+          ],
+          "explanation": "Tension basse, demande normale ; biais capteur et défaut de branchement possibles.",
+          "model_version": "detector-v1",
+          "policy_version": "policy-1.0",
+          "proposed_action": "",
+          "window": {},
+          "window_id": "W44",
+          "content_hash": "sha256:2361ecde57ebc43f5434de3083662868b2402e0fb97e4ca94226f18e34bb6c3a",
+          "model_run_id": "M3",
+          "topology_snapshot_id": "G44",
+          "evidence_ids": [
+            "E92"
+          ],
+          "contradiction_ids": [],
+          "missing": [
+            "neighbour_voltage",
+            "upstream_voltage"
+          ],
+          "hypotheses": [
+            "sensor_bias:v",
+            "service_connection_fault",
+            "grid_voltage_event"
+          ],
+          "confidence_components": null,
+          "novel_regime": null,
+          "attribution": null
+        }
+      ],
+      "leads": [],
+      "feeder_evidence_ids": [
+        "E93"
+      ],
+      "topology_snapshot_id": "G44"
+    },
+    "constraints": {
+      "max_checks": 3,
+      "max_llm_calls": 8,
+      "deadline": "2026-07-14T17:18:30Z",
+      "allowed_tools": [
+        "get_asset_context",
+        "get_evidence",
+        "run_supported_check",
+        "simulate_hypothesis",
+        "retrieve_cases",
+        "propose_action",
+        "evaluate_laws"
+      ],
+      "allowed_actions": [
+        "flag_sample",
+        "advisory_estimate",
+        "quarantine_channel",
+        "request_inspection",
+        "recalibrate_meter",
+        "isolate_load"
+      ],
+      "policy_version": "policy-1.0"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "investigations": 4,
+ "tokens_p50": 33362.5,
+ "tokens_p95": 65018,
+ "calls_p50": 8.0,
+ "tokens_total": 150020,
+ "free_tier_investigations_per_day": 5,
+ "per_month": null,
+ "model": "openai/gpt-oss-120b",
+ "limits": {
+  "requests_per_minute": 30,
+  "requests_per_day": 1000,
+  "tokens_per_minute": 8000,
+  "tokens_per_day": 200000
+ },
+ "prices": {
+  "per_mtok_in": null,
+  "per_mtok_out": null,
+  "source": null
+ },
+ "audit": "audit.jsonl"
+}

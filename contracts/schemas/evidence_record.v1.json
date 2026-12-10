@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "evidence_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "kind": {
+      "description": "model_run | physics_check | feeder_check | simulation | case",
+      "title": "Kind",
+      "type": "string"
+    },
+    "produced_by": {
+      "description": "model_run_id / check version / service",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Produced By",
+      "type": "string"
+    },
+    "source_lineage": {
+      "description": "meters/windows it derives from; two records sharing lineage are NOT independent",
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "title": "Source Lineage",
+      "type": "array"
+    },
+    "window_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Window Id"
+    },
+    "content_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "summary": {
+      "additionalProperties": true,
+      "description": "small numeric facts, no raw series",
+      "title": "Summary",
+      "type": "object"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "kind",
+    "produced_by",
+    "source_lineage",
+    "content_hash",
+    "created_at"
+  ],
+  "title": "EvidenceRecord",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/evidence_record.json",
+  "x-contract-version": "2.7.0"
+}

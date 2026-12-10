@@ -1,0 +1,41 @@
+# The ML owner's injected dataset as a measurement source (hand-over 2026-11-12, external/lightgbm_ready/features_all_houses.parquet).
+# It states only what differs from dataset.yaml: the same 13 houses and the same feeder, with anomalies injected into the
+# readings. Engineered features (P_expected_W, rolling means, calendar terms, network_*, has_pv, pv_kwp, rated_kw) are
+# model inputs, not measurements: they are not mapped, so they are never served. Labels live in another file and are
+# refused by `never_read`.
+extends: dataset.yaml
+name: dataset-1-injected
+measured:
+  format: wide_table
+  path: ../data/lightgbm_ready/features_all_houses.parquet      # EMS_MEASURED_PATH overrides
+  node_column: house_id
+  time_column: timestamp
+channels:
+  map:                      # added to the default map
+    pv_energy:       {column: E_PV_kWh, channel: pv_energy, phase: total, unit: Wh, kind: register, scale: 1000}
+    grid_available:  {column: grid_available, channel: grid_available, phase: total, unit: "1", kind: instantaneous}
+    soc:             {column: battery_soc_percent, channel: soc, phase: total, unit: "1", kind: instantaneous, scale: 0.01}
+    batt_v:          {column: battery_voltage_v, channel: batt_v, phase: total, unit: V, kind: instantaneous}
+    batt_i:          {column: battery_current_a, channel: batt_i, phase: total, unit: A, kind: instantaneous}
+    p_charge:        {column: battery_charge_power_w, channel: p_charge, phase: total, unit: W}
+    p_discharge:     {column: battery_discharge_power_w, channel: p_discharge, phase: total, unit: W}
+    backup_demand:   {column: backup_load_demand_w, channel: backup_demand, phase: total, unit: W}
+    backup_served:   {column: backup_load_served_w, channel: backup_served, phase: total, unit: W}
+    unmet_backup:    {column: unmet_backup_demand_w, channel: unmet_backup, phase: total, unit: W}
+    backup_mode:     {column: backup_mode_active, channel: backup_mode, phase: total, unit: "1", kind: instantaneous}
+    transfer_switch: {column: transfer_switch_battery, channel: transfer_switch, phase: total, unit: "1", kind: instantaneous}
+    inverter_status: {column: inverter_status_code, channel: inverter_status, phase: total, unit: "1", kind: instantaneous}
+boundary:
+  simulated: []             # the table holds no transformer voltage or power: laws and checks that need them say so
+  map:
+    loading: {column: transformer_loading_percent, channel: loading, phase: total, unit: "1", scale: 0.01}
+calibration:
+  dir: data/work/calibration-injected
+  # about 2.3 % of the rows carry injected events (up to 236 V off in a learning window): without this a handful of
+  # windows widened L7's tolerance 1.58x (measured 2026-11-13). Samples further than 5 robust sigmas (MAD) from the
+  # median are left out of the learning (10 sigmas left per-node tolerances 1.5-2.9x wide); the guard (--guard-against) checks every node.
+  trim_mad_k: 5
+# What the source's data owner states about the equipment and is not in the inventory: the battery of every house that
+# reports one (anomaly injection report, section 5: "10.24 kWh LiFePO4, 5 kW inverter", an engineering assumption).
+assets:
+  battery_kwh: 10.24

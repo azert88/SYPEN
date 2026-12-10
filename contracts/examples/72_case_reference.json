@@ -1,0 +1,13 @@
+{
+  "case_id": "C17",
+  "case_version": 1,
+  "status": "approved",
+  "verified_cause": "sensor_bias",
+  "equipment_class": "smart-1ph",
+  "scope": "epoch:2026-Q4/equipment:smart-1ph",
+  "reviewer_id": "rev-02",
+  "reason": "",
+  "source_hash": "sha256:dfb3377a1b453d6fc88ea5c86e66469ffb5c513897306de92f826928eb4451aa",
+  "valid_until": "2026-08-13T17:15:30Z",
+  "origin": "reviewed"
+}

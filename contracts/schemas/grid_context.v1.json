@@ -1,0 +1,245 @@
+{
+  "$defs": {
+    "GridNeighbour": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "meter_id": {
+          "description": "lineage token 'meter:<id>'; independence is judged on meters",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Meter Id",
+          "type": "string"
+        },
+        "relation": {
+          "$ref": "#/$defs/Relation"
+        },
+        "electrical_distance_ohm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "impedance of the path; None = unknown",
+          "title": "Electrical Distance Ohm"
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phase"
+        },
+        "has_independent_meter": {
+          "title": "Has Independent Meter",
+          "type": "boolean"
+        },
+        "has_pv": {
+          "default": false,
+          "title": "Has Pv",
+          "type": "boolean"
+        },
+        "inferred": {
+          "default": false,
+          "description": "True = edge not verified; evidence resting on it never rules out",
+          "title": "Inferred",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset_id",
+        "meter_id",
+        "relation",
+        "has_independent_meter"
+      ],
+      "title": "GridNeighbour",
+      "type": "object"
+    },
+    "Relation": {
+      "enum": [
+        "CONNECTS_TO",
+        "SUPPLIES",
+        "MEASURES",
+        "SAME_FEEDER",
+        "SAME_PHASE",
+        "SAME_SECTION"
+      ],
+      "title": "Relation",
+      "type": "string"
+    },
+    "UpstreamRef": {
+      "additionalProperties": false,
+      "properties": {
+        "meter_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Meter Id"
+        },
+        "transformer_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "title": "Transformer Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transformer_id"
+      ],
+      "title": "UpstreamRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "asset_type": {
+      "description": "house | meter | transformer | feeder | pv | load",
+      "title": "Asset Type",
+      "type": "string"
+    },
+    "feeder_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Feeder Id",
+      "type": "string"
+    },
+    "section_id": {
+      "description": "assets behind the same line section share an outage scope",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Section Id",
+      "type": "string"
+    },
+    "transformer_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Transformer Id",
+      "type": "string"
+    },
+    "bus_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:\\-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bus Id"
+    },
+    "phases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Phases",
+      "type": "array"
+    },
+    "meter_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:\\-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Meter Ids",
+      "type": "array"
+    },
+    "pv_kwp": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Pv Kwp",
+      "type": "number"
+    },
+    "equipment_class": {
+      "default": "",
+      "description": "for case retrieval compatibility, e.g. smart-3ph",
+      "title": "Equipment Class",
+      "type": "string"
+    },
+    "upstream": {
+      "$ref": "#/$defs/UpstreamRef"
+    },
+    "neighbours": {
+      "items": {
+        "$ref": "#/$defs/GridNeighbour"
+      },
+      "title": "Neighbours",
+      "type": "array"
+    },
+    "topology_snapshot_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Topology Snapshot Id",
+      "type": "string"
+    },
+    "snapshot_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Snapshot Hash",
+      "type": "string"
+    },
+    "valid_from": {
+      "format": "date-time",
+      "title": "Valid From",
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "asset_type",
+    "feeder_id",
+    "section_id",
+    "transformer_id",
+    "meter_ids",
+    "upstream",
+    "topology_snapshot_id",
+    "snapshot_hash",
+    "valid_from"
+  ],
+  "title": "GridContext",
+  "type": "object",
+  "$id": "https://energymind.tn/schemas/v1/grid_context.json",
+  "x-contract-version": "2.7.0"
+}

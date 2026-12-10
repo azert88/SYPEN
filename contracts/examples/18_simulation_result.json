@@ -1,0 +1,11 @@
+{
+  "evidence_id": "E95",
+  "hypothesis": "grid_voltage_event",
+  "fit_residual": 0.12,
+  "explained_observations": [
+    "neighbour_voltage"
+  ],
+  "unexplained_observations": [],
+  "solver_status": "ok",
+  "sandbox": true
+}
