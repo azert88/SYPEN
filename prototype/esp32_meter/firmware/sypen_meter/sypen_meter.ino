@@ -119,9 +119,9 @@ void handleButton() {
 
 // <= 16 characters so it also fits the LCD
 const char *alarmText(const SypenOutput &o, const char *ok_text) {
-  if (o.alarm == SYPEN_ALARM_OVER) return "SURFACTURATION!";
-  if (o.alarm == SYPEN_ALARM_UNDER) return "SOUS-COMPTAGE!";
-  return o.active ? ok_text : "moteur arrete";
+  if (o.alarm == SYPEN_ALARM_OVER) return "OVER-BILLING!";
+  if (o.alarm == SYPEN_ALARM_UNDER) return "UNDER-BILLING!";
+  return o.active ? ok_text : "motor stopped";
 }
 
 void showOled(float v, float meter, const SypenOutput &o) {
@@ -132,17 +132,17 @@ void showOled(float v, float meter, const SypenOutput &o) {
   oled.print("SYPEN  "); oled.print(v, 2); oled.print(" V");
   if (!o.calibrated) {
     oled.setCursor(0, 20);
-    oled.print(o.t_on ? "Calibration..." : "Branchez le moteur");
+    oled.print(o.t_on ? "Calibrating..." : "Plug in the motor");
     oled.setCursor(0, 34);
     oled.print(det.calibrationProgress()); oled.print("/"); oled.print(SYPEN_CAL_SAMPLES);
   } else {
-    oled.setCursor(0, 14); oled.print("Compteur: "); oled.print(meter, 0); oled.print(" mA");
-    oled.setCursor(0, 26); oled.print("Ref IA  : "); oled.print(o.ref_mA, 0); oled.print(" mA");
-    oled.setCursor(0, 38); oled.print("IA min-max: "); oled.print(o.floor_mA, 0); oled.print("-");
+    oled.setCursor(0, 14); oled.print("Meter     : "); oled.print(meter, 0); oled.print(" mA");
+    oled.setCursor(0, 26); oled.print("AI ref    : "); oled.print(o.ref_mA, 0); oled.print(" mA");
+    oled.setCursor(0, 38); oled.print("AI min-max: "); oled.print(o.floor_mA, 0); oled.print("-");
     oled.print(o.ceil_mA, 0);
     oled.setCursor(0, 52);
     oled.setTextSize(1);
-    oled.print(alarmText(o, "OK - coherent"));
+    oled.print(alarmText(o, "OK - consistent"));
   }
   oled.display();
 }
@@ -152,9 +152,9 @@ void showLcd(float meter, const SypenOutput &o) {
   char l1[17], l2[17];
   if (!o.calibrated) {
     snprintf(l1, sizeof l1, "Calibration %2d/%d", det.calibrationProgress(), SYPEN_CAL_SAMPLES);
-    snprintf(l2, sizeof l2, "%-16s", o.t_on ? "Ne pas toucher" : "Moteur OFF");
+    snprintf(l2, sizeof l2, "%-16s", o.t_on ? "Do not touch" : "Motor OFF");
   } else {
-    snprintf(l1, sizeof l1, "C%5.0f  R%5.0fmA", meter, o.ref_mA);
+    snprintf(l1, sizeof l1, "M%5.0f  R%5.0fmA", meter, o.ref_mA);
     snprintf(l2, sizeof l2, "%-16s", alarmText(o, fraud ? "OK (test...)" : "OK"));
   }
   lcd->setCursor(0, 0); lcd->print(l1);
