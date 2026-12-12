@@ -254,12 +254,11 @@ flowchart TB
 | How the anomalies were generated | [Injection method (PDF)](docs/ml/EnergyMind_anomaly_injection_method.pdf) · [code](detector/training/scripts/inject_lib.py) |
 | Trained models and comparison | [Benchmark (PDF)](docs/ml/EnergyMind_model_benchmark_final.pdf) · [Why XGBoost](docs/report/why-xgboost.md) · [All models (PDF)](docs/ml/EnergyMind_model_benchmark_all_models.pdf) |
 | Explainability (SHAP and LIME) | [Explainability study](docs/ml/explainability.md) |
-| Business scope: deployment and cost | [12-week pilot plan](docs/report/pilot-plan.md) · [Actions and their value](docs/report/actions-and-value.md) |
+| Business scope: model, deployment and cost | [Business model](docs/report/business-model.md) · [12-week pilot plan](docs/report/pilot-plan.md) · [Actions and their value](docs/report/actions-and-value.md) |
 | Demo video | [3-minute demo](docs/video/sypen-4-goals.mp4) |
 | Bonus research paper | [Paper (PDF)](paper/main.pdf) |
 
 For engineers: [technical notes](docs/report/technical-notes.md) · [all reports](docs/REPORTS.md)
-
 ## Physical prototype
 
 <p align="center"><img src="prototype/esp32_meter/docs/prototype.png" alt="SYPEN physical prototype: a model house with an ESP32, an INA219 meter, a fan motor, an LCD, an OLED, a button, an LED and a buzzer" width="80%"><br>
