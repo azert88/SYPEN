@@ -242,6 +242,7 @@ flowchart TB
 | [`knowledge/`](knowledge) | Grid map, past cases and the Noosphere vault | 4 |
 | [`contracts/`](contracts) | The message formats all parts share | All |
 | [`results/`](results) | The measured numbers | All |
+| [`prototype/`](prototype/esp32_meter) | ESP32 physical prototype: on-board XGBoost reference meter | 1 |
 | [`docs/`](docs), [`paper/`](paper) | Reports and research paper | All |
 
 ## Reports
@@ -258,6 +259,13 @@ flowchart TB
 | Bonus research paper | [Paper (PDF)](paper/main.pdf) |
 
 For engineers: [technical notes](docs/report/technical-notes.md) · [all reports](docs/REPORTS.md)
+
+## Physical prototype
+
+<p align="center"><img src="prototype/esp32_meter/docs/prototype.png" alt="SYPEN physical prototype: a model house with an ESP32, an INA219 meter, a fan motor, an LCD, an OLED, a button, an LED and a buzzer" width="80%"><br>
+<em>A 5 V model house. An ESP32 runs three XGBoost models that predict, from the voltage alone, what the meter should read. Press the button and the meter reports three times the real consumption: the alarm fires.</em></p>
+
+Details, training data and results: [`prototype/esp32_meter`](prototype/esp32_meter).
 
 ## From prototype to the grid
 

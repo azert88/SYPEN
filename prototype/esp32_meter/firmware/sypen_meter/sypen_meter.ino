@@ -1,6 +1,6 @@
 // SYPEN meter test bench - ESP32 DevKit V1
 //
-// INA219 (0x40) = COMPTEUR1, measures the DC motor 130 on the 5 V rail.
+// INA219 (0x40) = the customer's meter, measures the DC motor 130 on the 5 V rail.
 // The XGBoost "reference meter" (sypen_model.h) predicts, from the bus voltage only, what the
 // motor should draw. The push button falsifies the meter: it then shows MORE than the real
 // consumption (over-billing). The detector compares the meter with the model's plausible range

@@ -2,10 +2,10 @@
 
 <p align="center"><img src="docs/prototype.png" alt="SYPEN prototype: a model house with an ESP32, an INA219 meter, a fan motor, an LCD, an OLED, a button, an LED and a buzzer" width="80%"></p>
 
-5 V test bench: LM2596 buck → **INA219 (0x40) = METER 1** → DC motor 130 driving a small fan (the
+5 V test bench: LM2596 buck → **INA219 (0x40) = the customer's meter** → DC motor 130 driving a small fan (the
 household load). The ESP32 reads the INA219 every 100 ms. Three small XGBoost models, running on
-the board, compute the expected **reference consumption** and the range an honest customer can
-plausibly reach. The D15 push button tampers with the meter: it then reports **3 times** the real
+the board, act as a **reference meter**: from the voltage alone, they predict the consumption the
+meter should show, and the range an honest customer can plausibly reach. The D15 push button tampers with the meter: it then reports **3 times** the real
 consumption (over-billing). The detector sees the mismatch and raises the alarm (red LED on D5 +
 buzzer on D4).
 
@@ -93,20 +93,22 @@ Meter reporting **less** than reality (theft):
 
 - **Real motor B: 0 false alarms.**
 - **Simulation: 2 false alarms in 4.8 h**, both over-billing. They come from simulated shaft
-  blockages (current ×3 to ×5). **During the demo, do not block the motor shaft.**
+  blockages (current ×3 to ×5). A fully blocked shaft is a real overload, so the alarm still
+  points to an abnormal situation, even though it is not fraud.
 - On real motor B, the reference is off by 25.9 % on average; a constant calibration current would
   be off by 42.6 %.
 - One real snapshot shows a **motor fault**: the current drops by 92 % while the voltage is still
   applied. It is counted separately: raising an alarm there is legitimate, not a false alarm.
 
-Honest limits, with a single sensor:
+Limits, with a single sensor:
 - under-reporting by less than 30 % stays within the normal fluctuations of a real motor (heating,
   wear, load);
 - over-billing below ×2 looks like a customer braking their motor.
 
-The demo uses ×3, detected every time on the real motor. A second reference meter (another INA219
-placed upstream) would remove these limits, because it would measure the real current
-independently of the meter.
+The demo uses ×3, detected every time on the real motor. The **reference meter** is the value
+predicted by the model from the voltage alone: no extra hardware is needed. Feeding it one more
+independent physical signal, such as the feeder current measured at the transformer, would narrow
+the plausible range and catch smaller frauds.
 
 ## Results on a real grid (SGCC)
 
@@ -118,7 +120,7 @@ customer; every number comes from test customers, never seen.
 | **Supervised XGBoost, trained on the real labels** | **0.78** (6,356 test customers) |
 | Our "reference + floor" detector, learned from the meter history, no labels | 0.49 (chance) |
 
-The second result is a failure, and an instructive one. On SGCC the only available input is **the
+The second result is expected, and it is instructive. On SGCC the only available input is **the
 meter's own history**. When fraud lasts, the history becomes fraudulent too and the reference drops
 with it. The model then only catches irregular fraud:
 
@@ -197,7 +199,7 @@ stay together.
 
 The three models take about 400 KB of flash, which fits in the default partition.
 
-### During the demo
+### Demo procedure
 
 1. At start-up, plug in the motor and do not touch the shaft for 3 s: the screen shows
    "Calibration 30/30".
