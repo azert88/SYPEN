@@ -15,7 +15,6 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-AI_agent-1C3C3C)
 ![Docker](https://img.shields.io/badge/Docker-one_command-2496ED?logo=docker&logoColor=white)
 
-[**Watch the 3-minute demo**](docs/video/sypen-4-goals.mp4) ·
 [**Run it**](#run-it-in-one-command) ·
 [**The four goals**](#the-four-challenge-goals) ·
 [**Results**](#results-measured) ·
@@ -150,7 +149,7 @@ trained on**, with normal events deliberately made to look like faults.
 | **193 of 201** | anomaly events found (96 %) |
 | **136 of 136** | grid events found: outages, undervoltages and overloads |
 | **11 of 11** | falsified-reading events found |
-| **79 %** precision, **84 %** recall | of alarms, for every 15-minute step |
+| **79 %** precision, **85 %** recall | of alarms, for every 15-minute step |
 | **0** | suspect features in the data-leakage audit |
 
 **What the trust layer adds**
@@ -255,10 +254,10 @@ flowchart TB
 | Trained models and comparison | [Benchmark (PDF)](docs/ml/EnergyMind_model_benchmark_final.pdf) · [Why XGBoost](docs/report/why-xgboost.md) · [All models (PDF)](docs/ml/EnergyMind_model_benchmark_all_models.pdf) |
 | Explainability (SHAP and LIME) | [Explainability study](docs/ml/explainability.md) |
 | Business scope: model, deployment and cost | [Business model](docs/report/business-model.md) · [12-week pilot plan](docs/report/pilot-plan.md) · [Actions and their value](docs/report/actions-and-value.md) |
-| Demo video | [3-minute demo](docs/video/sypen-4-goals.mp4) |
 | Bonus research paper | [Paper (PDF)](paper/main.pdf) |
 
 For engineers: [technical notes](docs/report/technical-notes.md) · [all reports](docs/REPORTS.md)
+
 ## Physical prototype
 
 <p align="center"><img src="prototype/esp32_meter/docs/prototype.png" alt="SYPEN physical prototype: a model house with an ESP32, an INA219 meter, a fan motor, an LCD, an OLED, a button, an LED and a buzzer" width="80%"><br>
