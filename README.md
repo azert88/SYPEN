@@ -60,7 +60,7 @@ flowchart LR
 
 | Usual anomaly detection | SYPEN |
 |---|---|
-| Raises an alarm and stops there | **Investigates each case**, using up to 11 checks and 17 physical laws of the grid |
+| Raises an alarm and stops there | **Investigates each case**, using up to 11 checks and 16 physical laws of the grid |
 | Gives a score | **Gives a reason** in plain words, plus the SHAP values behind the alarm |
 | Lets the AI's text be believed | **Checks the AI's explanation**: a number or claim with no evidence behind it is rejected |
 | Always answers | **Says "I don't know"**: when the evidence cannot decide, it does not guess |
