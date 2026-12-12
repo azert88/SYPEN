@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+firmware/host_test/*.exe
+firmware/host_test/*.pdb
+data/public/

@@ -1,0 +1,404 @@
+[
+  {
+    "source": "sim",
+    "threshold": 0.85,
+    "strictest_clean_val": 0.9,
+    "trees": {
+      "ref": 232,
+      "floor": 400
+    },
+    "sim_test": {
+      "false_alarms": 0,
+      "hours": 4.766555555555555,
+      "detection": [
+        {
+          "reported_fraction": 0.95,
+          "windows": 135,
+          "detected": 0,
+          "detection_rate": 0.0,
+          "median_delay_s": null
+        },
+        {
+          "reported_fraction": 0.9,
+          "windows": 135,
+          "detected": 0,
+          "detection_rate": 0.0,
+          "median_delay_s": null
+        },
+        {
+          "reported_fraction": 0.85,
+          "windows": 135,
+          "detected": 4,
+          "detection_rate": 0.02962962962962963,
+          "median_delay_s": 5.0
+        },
+        {
+          "reported_fraction": 0.8,
+          "windows": 135,
+          "detected": 29,
+          "detection_rate": 0.21481481481481482,
+          "median_delay_s": 3.7
+        },
+        {
+          "reported_fraction": 0.7,
+          "windows": 135,
+          "detected": 134,
+          "detection_rate": 0.9925925925925926,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.6,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.4,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.2,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.0,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        }
+      ]
+    },
+    "real_motor_B": {
+      "snapshots": 122,
+      "samples": 1342,
+      "ref_mape_pct": 42.748696553630765,
+      "const_ical_mape_pct": 42.567389027254634,
+      "honest_snapshots_with_alarm": 0,
+      "fault_snapshots_before_stop": 1,
+      "fault_snapshots_alarmed": 0,
+      "detection": [
+        {
+          "reported_fraction": 0.95,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.9,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.85,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.8,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.7,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.6,
+          "detected": 18,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.4,
+          "detected": 37,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.2,
+          "detected": 122,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.0,
+          "detected": 122,
+          "snapshots": 122
+        }
+      ]
+    }
+  },
+  {
+    "source": "real",
+    "threshold": 0.95,
+    "strictest_clean_val": 1.0,
+    "trees": {
+      "ref": 41,
+      "floor": 400
+    },
+    "sim_test": {
+      "false_alarms": 540,
+      "hours": 4.766555555555555,
+      "detection": [
+        {
+          "reported_fraction": 0.95,
+          "windows": 135,
+          "detected": 106,
+          "detection_rate": 0.7851851851851852,
+          "median_delay_s": 0.0
+        },
+        {
+          "reported_fraction": 0.9,
+          "windows": 135,
+          "detected": 129,
+          "detection_rate": 0.9555555555555556,
+          "median_delay_s": 0.0
+        },
+        {
+          "reported_fraction": 0.85,
+          "windows": 135,
+          "detected": 133,
+          "detection_rate": 0.9851851851851852,
+          "median_delay_s": 0.0
+        },
+        {
+          "reported_fraction": 0.8,
+          "windows": 135,
+          "detected": 134,
+          "detection_rate": 0.9925925925925926,
+          "median_delay_s": 0.0
+        },
+        {
+          "reported_fraction": 0.7,
+          "windows": 135,
+          "detected": 134,
+          "detection_rate": 0.9925925925925926,
+          "median_delay_s": 0.0
+        },
+        {
+          "reported_fraction": 0.6,
+          "windows": 135,
+          "detected": 134,
+          "detection_rate": 0.9925925925925926,
+          "median_delay_s": 0.0
+        },
+        {
+          "reported_fraction": 0.4,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.0
+        },
+        {
+          "reported_fraction": 0.2,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.0
+        },
+        {
+          "reported_fraction": 0.0,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.0
+        }
+      ]
+    },
+    "real_motor_B": {
+      "snapshots": 122,
+      "samples": 1342,
+      "ref_mape_pct": 18.419407905181597,
+      "const_ical_mape_pct": 42.567389027254634,
+      "honest_snapshots_with_alarm": 0,
+      "fault_snapshots_before_stop": 1,
+      "fault_snapshots_alarmed": 0,
+      "detection": [
+        {
+          "reported_fraction": 0.95,
+          "detected": 18,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.9,
+          "detected": 37,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.85,
+          "detected": 37,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.8,
+          "detected": 37,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.7,
+          "detected": 73,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.6,
+          "detected": 122,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.4,
+          "detected": 122,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.2,
+          "detected": 122,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.0,
+          "detected": 122,
+          "snapshots": 122
+        }
+      ]
+    }
+  },
+  {
+    "source": "both",
+    "threshold": 0.84,
+    "strictest_clean_val": 0.89,
+    "trees": {
+      "ref": 163,
+      "floor": 400
+    },
+    "sim_test": {
+      "false_alarms": 0,
+      "hours": 4.766555555555555,
+      "detection": [
+        {
+          "reported_fraction": 0.95,
+          "windows": 135,
+          "detected": 0,
+          "detection_rate": 0.0,
+          "median_delay_s": null
+        },
+        {
+          "reported_fraction": 0.9,
+          "windows": 135,
+          "detected": 0,
+          "detection_rate": 0.0,
+          "median_delay_s": null
+        },
+        {
+          "reported_fraction": 0.85,
+          "windows": 135,
+          "detected": 3,
+          "detection_rate": 0.022222222222222223,
+          "median_delay_s": 4.1000000000000005
+        },
+        {
+          "reported_fraction": 0.8,
+          "windows": 135,
+          "detected": 18,
+          "detection_rate": 0.13333333333333333,
+          "median_delay_s": 2.7
+        },
+        {
+          "reported_fraction": 0.7,
+          "windows": 135,
+          "detected": 134,
+          "detection_rate": 0.9925925925925926,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.6,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.4,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.2,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.0,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        }
+      ]
+    },
+    "real_motor_B": {
+      "snapshots": 122,
+      "samples": 1342,
+      "ref_mape_pct": 25.30800454842706,
+      "const_ical_mape_pct": 42.567389027254634,
+      "honest_snapshots_with_alarm": 0,
+      "fault_snapshots_before_stop": 1,
+      "fault_snapshots_alarmed": 0,
+      "detection": [
+        {
+          "reported_fraction": 0.95,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.9,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.85,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.8,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.7,
+          "detected": 31,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.6,
+          "detected": 37,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.4,
+          "detected": 111,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.2,
+          "detected": 122,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.0,
+          "detected": 122,
+          "snapshots": 122
+        }
+      ]
+    }
+  }
+]

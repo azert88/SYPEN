@@ -1,0 +1,279 @@
+{
+  "features": [
+    "t_on",
+    "dv1",
+    "v_minus_vcal",
+    "vmean_minus_vcal",
+    "vmin_minus_vcal",
+    "v_minus_vmean"
+  ],
+  "source": "both",
+  "sim_sessions": {
+    "train": 210,
+    "val": 45,
+    "test": 45
+  },
+  "real_motor": "Zenodo 4314249 (F.A.I.R. brushed DC motor), train/val = session A (temporal 80/20), test = session B",
+  "threshold": {
+    "ratio": 0.85,
+    "ratio_high": 2.0,
+    "strictest_clean_val": [
+      0.9,
+      1.95
+    ],
+    "min_ton": 5,
+    "n_confirm": 5,
+    "n_clear": 10
+  },
+  "real_weight_selection_on_validation": [
+    {
+      "real_weight": 5.0,
+      "val_score": 0.25584045584045584
+    },
+    {
+      "real_weight": 20.0,
+      "val_score": 0.4844700273271702
+    },
+    {
+      "real_weight": 60.0,
+      "val_score": 0.49344729344729343
+    }
+  ],
+  "results": {
+    "source": "both",
+    "real_weight": 60.0,
+    "val_score": 0.49344729344729343,
+    "threshold": [
+      0.85,
+      2.0
+    ],
+    "strictest_clean_val": [
+      0.9,
+      1.95
+    ],
+    "trees": {
+      "ref": 276,
+      "floor": 400,
+      "ceiling": 400
+    },
+    "sim_test": {
+      "false_alarms": 2,
+      "hours": 4.766555555555555,
+      "detection": [
+        {
+          "reported_fraction": 0.9,
+          "windows": 135,
+          "detected": 0,
+          "detection_rate": 0.0,
+          "median_delay_s": null
+        },
+        {
+          "reported_fraction": 0.8,
+          "windows": 135,
+          "detected": 29,
+          "detection_rate": 0.21481481481481482,
+          "median_delay_s": 3.7
+        },
+        {
+          "reported_fraction": 0.7,
+          "windows": 135,
+          "detected": 134,
+          "detection_rate": 0.9925925925925926,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.6,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.4,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 0.0,
+          "windows": 135,
+          "detected": 135,
+          "detection_rate": 1.0,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 1.1,
+          "windows": 135,
+          "detected": 1,
+          "detection_rate": 0.007407407407407408,
+          "median_delay_s": 5.800000000000001
+        },
+        {
+          "reported_fraction": 1.2,
+          "windows": 135,
+          "detected": 1,
+          "detection_rate": 0.007407407407407408,
+          "median_delay_s": 5.5
+        },
+        {
+          "reported_fraction": 1.3,
+          "windows": 135,
+          "detected": 3,
+          "detection_rate": 0.022222222222222223,
+          "median_delay_s": 5.5
+        },
+        {
+          "reported_fraction": 1.5,
+          "windows": 135,
+          "detected": 5,
+          "detection_rate": 0.037037037037037035,
+          "median_delay_s": 5.5
+        },
+        {
+          "reported_fraction": 2.0,
+          "windows": 135,
+          "detected": 20,
+          "detection_rate": 0.14814814814814814,
+          "median_delay_s": 4.6000000000000005
+        },
+        {
+          "reported_fraction": 2.5,
+          "windows": 135,
+          "detected": 105,
+          "detection_rate": 0.7777777777777778,
+          "median_delay_s": 0.4
+        },
+        {
+          "reported_fraction": 3.0,
+          "windows": 135,
+          "detected": 121,
+          "detection_rate": 0.8962962962962963,
+          "median_delay_s": 0.4
+        }
+      ]
+    },
+    "real_motor_B": {
+      "snapshots": 122,
+      "samples": 1342,
+      "ref_mape_pct": 25.873315787764607,
+      "const_ical_mape_pct": 42.567389027254634,
+      "honest_snapshots_with_alarm": 0,
+      "fault_snapshots_before_stop": 1,
+      "fault_snapshots_alarmed": 0,
+      "detection": [
+        {
+          "reported_fraction": 0.9,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.8,
+          "detected": 1,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.7,
+          "detected": 37,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.6,
+          "detected": 119,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.4,
+          "detected": 122,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 0.0,
+          "detected": 122,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 1.1,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 1.2,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 1.3,
+          "detected": 0,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 1.5,
+          "detected": 1,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 2.0,
+          "detected": 85,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 2.5,
+          "detected": 85,
+          "snapshots": 122
+        },
+        {
+          "reported_fraction": 3.0,
+          "detected": 122,
+          "snapshots": 122
+        }
+      ]
+    }
+  },
+  "export": {
+    "ref": {
+      "base_score": 0.9674414,
+      "n_trees": 276,
+      "n_nodes": 13624,
+      "flash_bytes_approx": 123168
+    },
+    "floor": {
+      "base_score": -0.0037029556,
+      "n_trees": 400,
+      "n_nodes": 15662,
+      "flash_bytes_approx": 141758
+    },
+    "ceiling": {
+      "base_score": 1.8441181,
+      "n_trees": 400,
+      "n_nodes": 15074,
+      "flash_bytes_approx": 136466
+    }
+  },
+  "gain_importance": {
+    "ref": {
+      "t_on": 280.90704345703125,
+      "dv1": 0.5014594197273254,
+      "v_minus_vcal": 35.32072830200195,
+      "vmean_minus_vcal": 17.779870986938477,
+      "vmin_minus_vcal": 1.548679232597351,
+      "v_minus_vmean": 2.0772526264190674
+    },
+    "floor": {
+      "t_on": 250.08370971679688,
+      "dv1": 0.014803584665060043,
+      "v_minus_vcal": 2.69167423248291,
+      "vmean_minus_vcal": 1.144777774810791,
+      "vmin_minus_vcal": 0.45367586612701416,
+      "v_minus_vmean": 0.23166553676128387
+    },
+    "ceiling": {
+      "t_on": 31.61471939086914,
+      "dv1": 1.4235284328460693,
+      "v_minus_vcal": 107.67791748046875,
+      "vmean_minus_vcal": 8.869681358337402,
+      "vmin_minus_vcal": 10.469786643981934,
+      "v_minus_vmean": 4.734714984893799
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "dataset": "SGCC (Zheng et al., IEEE TII 2018)",
+  "customers": 42372,
+  "days": 1034,
+  "thieves": 3615,
+  "split_customers": {
+    "train": {
+      "honest": 27174,
+      "thieves": 2486
+    },
+    "val": {
+      "honest": 5795,
+      "thieves": 561
+    },
+    "test": {
+      "honest": 5788,
+      "thieves": 568
+    }
+  },
+  "train_rows": 2391772,
+  "trees": {
+    "ref": 600,
+    "floor": 600
+  },
+  "forecast_test_honest": {
+    "ref_mae_kwh_day": 1.6542011499404907,
+    "yesterday_mae_kwh_day": 1.8008004426956177,
+    "honest_days_under_floor": 0.04845073688366759
+  },
+  "threshold_ratio_to_floor": 0.6330000162124634,
+  "injected_attacks_last_90_days": {
+    "scale_0.4": {
+      "auc": 0.6901181569334657,
+      "detected_at_30pct_days": 0.0,
+      "false_flag_rate": 0.0,
+      "customers": 2443
+    },
+    "scale_0.7": {
+      "auc": 0.514680603976141,
+      "detected_at_30pct_days": 0.0,
+      "false_flag_rate": 0.0,
+      "customers": 2443
+    },
+    "random_0.1_0.8": {
+      "auc": 0.9139468711844965,
+      "detected_at_30pct_days": 0.0,
+      "false_flag_rate": 0.0,
+      "customers": 2443
+    },
+    "zero_some_days": {
+      "auc": 0.9840414667685614,
+      "detected_at_30pct_days": 0.0012279983626688497,
+      "false_flag_rate": 0.0,
+      "customers": 2443
+    },
+    "cap": {
+      "auc": 0.6255710845844401,
+      "detected_at_30pct_days": 0.00040933278755628325,
+      "false_flag_rate": 0.0,
+      "customers": 2443
+    },
+    "mean_0.5": {
+      "auc": 0.5022696774213006,
+      "detected_at_30pct_days": 0.0,
+      "false_flag_rate": 0.0,
+      "customers": 2443
+    }
+  },
+  "real_thieves": {
+    "our_detector_auc_no_theft_labels": 0.49285361713919534,
+    "supervised_xgboost_auc": 0.7770423508570428
+  }
+}
