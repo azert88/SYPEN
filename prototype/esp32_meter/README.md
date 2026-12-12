@@ -1,6 +1,6 @@
 # SYPEN prototype: XGBoost reference meter on an ESP32
 
-<p align="center"><img src="docs/prototype.jpg" alt="SYPEN prototype: a model house with an ESP32, an INA219 meter, a fan motor, an LCD, an OLED, a button, an LED and a buzzer" width="80%"></p>
+<p align="center"><img src="docs/prototype.png" alt="SYPEN prototype: a model house with an ESP32, an INA219 meter, a fan motor, an LCD, an OLED, a button, an LED and a buzzer" width="80%"></p>
 
 5 V test bench: LM2596 buck → **INA219 (0x40) = METER 1** → DC motor 130 driving a small fan (the
 household load). The ESP32 reads the INA219 every 100 ms. Three small XGBoost models, running on
@@ -224,4 +224,4 @@ The serial port (115200 baud) sends one CSV line per sample (`real_mA`, `meter_m
 | `ml/verify_c.py`, `firmware/host_test/` | Python ↔ C++ equivalence test |
 | `firmware/sypen_meter/` | demo sketch, detector (`sypen_detector.h`), generated model (`sypen_model.h`) |
 | `firmware/logger/` | sketch that records real bench data |
-| `docs/prototype.jpg` | photo of the prototype |
+| `docs/prototype.png` | photo of the prototype |
